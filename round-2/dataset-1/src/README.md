@@ -166,7 +166,7 @@ The public entry point `data.py` delegates to `build_dataset.py`; running `.venv
 **3. Optional skill pool download** (provides the extra skill JSON for `live_source_pool_recheck`):
 
 ```bash
-.venv/bin/python /ai-inventor/.claude/skills/aii-hf-datasets/scripts/aii_hf_download_datasets.py google/boolq \
+.venv/bin/python ../../../tools/aii-hf-datasets/scripts/aii_hf_download_datasets.py google/boolq \
   --config default --split validation \
   --revision 35b264d03638db9f4ce671b711558bf7ff0f80d5 \
   --output-dir scratch/datasets
@@ -177,7 +177,7 @@ The build works without this file via the pinned parquet.
 **4. Mini and preview:**
 
 ```bash
-.venv/bin/python /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py --format exp_sel_data_out --input full_data_out.json
+.venv/bin/python ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py --format exp_sel_data_out --input full_data_out.json
 ```
 
 This writes `mini_data_out.json` and `preview_data_out.json` beside `full_data_out.json`. For the grouped schema it slices each dataset group's `examples` to the first 3 for mini and recursively truncates that mini for preview, retaining the dataset group and top-level metadata including nested `variant_classes`. `restore.sh` includes an equivalent fallback using `artifact_common.build_mini_payload` and `artifact_common.build_preview_payload`.
@@ -194,7 +194,7 @@ Exit 0 and `overall_pass` true on success. If live resources are absent, the val
 All three JSON outputs also pass the aii-json `exp_sel_data_out` schema validation. To check the full file:
 
 ```bash
-.venv/bin/python /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py --format exp_sel_data_out --file full_data_out.json
+.venv/bin/python ../../../tools/aii-json/scripts/aii_json_validate_schema.py --format exp_sel_data_out --file full_data_out.json
 ```
 
 The same check passes for `mini_data_out.json` and `preview_data_out.json`.

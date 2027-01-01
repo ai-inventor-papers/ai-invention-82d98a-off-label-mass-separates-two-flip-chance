@@ -14,7 +14,7 @@ export HF_HUB_CACHE="$PWD/scratch/hf/hub"
 # Recreate the optional skill-download pool JSON (used by source metadata and
 # live_source_pool_recheck); it is byte-identical to the pinned parquet rows.
 # The skill path is the permitted aii-skill script path form.
-.venv/bin/python /ai-inventor/.claude/skills/aii-hf-datasets/scripts/aii_hf_download_datasets.py \
+.venv/bin/python ../../../tools/aii-hf-datasets/scripts/aii_hf_download_datasets.py \
   google/boolq \
   --config default --split validation \
   --revision 35b264d03638db9f4ce671b711558bf7ff0f80d5 \

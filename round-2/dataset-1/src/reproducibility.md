@@ -43,7 +43,7 @@ The recorded final run used three commands in sequence on a CPU-only container w
 **Step 4b. Generate mini and preview files.** With `--format exp_sel_data_out`, the formatter produces `mini_data_out.json` (each dataset group's `examples` sliced to the first 3, full metadata including nested `variant_classes`) and `preview_data_out.json` (recursive preview truncation of that mini: strings truncated to 200 characters and lists recursively sliced to 3 items). Recorded wall-clock time was 0.051 seconds.
 
 ```bash
-.venv/bin/python /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py --format exp_sel_data_out --input full_data_out.json
+.venv/bin/python ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py --format exp_sel_data_out --input full_data_out.json
 ```
 
 **Step 4c. Validate.** The validator runs 26 checks (21 internal spec checks, 4 live rechecks against the downloaded resources, 1 report-integrity check) and writes `validation_report.json`. It checks the `exp_sel_data_out` grouped structure and nested `metadata.variant_classes` and `metadata.fold_k`. Recorded wall-clock time was 6.574 seconds.
@@ -57,7 +57,7 @@ All three JSON outputs also pass the aii-json `exp_sel_data_out` schema validati
 
 ```bash
 for f in full_data_out.json mini_data_out.json preview_data_out.json; do
-  .venv/bin/python /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py --format exp_sel_data_out --file "$f"
+  .venv/bin/python ../../../tools/aii-json/scripts/aii_json_validate_schema.py --format exp_sel_data_out --file "$f"
 done
 ```
 
@@ -66,7 +66,7 @@ The total rebuild, format, and validate sequence took about 13.5 seconds with a 
 **Optional skill pool download.** An optional step downloads the full BoolQ validation split as a JSON file for the live_source_pool_recheck validation check. The build works without this file; the validator skips that one live check with a warning and still runs all internal checks.
 
 ```bash
-.venv/bin/python /ai-inventor/.claude/skills/aii-hf-datasets/scripts/aii_hf_download_datasets.py google/boolq \
+.venv/bin/python ../../../tools/aii-hf-datasets/scripts/aii_hf_download_datasets.py google/boolq \
   --config default --split validation \
   --revision 35b264d03638db9f4ce671b711558bf7ff0f80d5 \
   --output-dir scratch/datasets
