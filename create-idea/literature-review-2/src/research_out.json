@@ -1,0 +1,218 @@
+{
+  "title": "Earlier work read for the ideas of round 2",
+  "summary": "- [1] Calibrating Large Language Models with Sample Consistency (Qing Lyu, Kumar Shridhar, Chaitanya Malaviya, Li Zhang, Yanai Elazar, Niket Tandon, Marianna Apidianaki, Mrinmaya Sachan, Chris Callison-Burch (2024)) — what it found: Derives confidence from the distribution of multiple randomly sampled generations using agreement, entropy-based and first-second-distance consistency metrics, evaluated across open and closed models on nine reasoning datasets. Reports that consistency-based calibration methods outperform existing post-hoc approaches, and that explanations, model scaling and larger sample sizes enhance calibration while instruction-tuning makes calibration harder; it samples 40 generations at temperature 0.4 and measures empirical agreement rates. — idea 1 (Off-label mass separates two flip-chance rules) comes close: Lyu et al. 2024 derive confidence from agreement, entropy, and first-second difference over 40 sampled generations at temperature 0.4 across nine datasets, but report empirical agreement rates without an exact per-item two-call flip law. This idea predicts the two-call disagreement from recorded label masses on a single pair of identical calls and isolates the off-label residual.; idea 2 (Conditional flip chance under valid-label retention) comes close: Lyu et al. (2024) build confidence from 40 generations at temperature 0.4 via agreement, entropy, and frequency of the most common answer across nine datasets, parsing final answers by regex. They report empirical agreement at a fixed sample count without conditioning on label coverage L or deriving the two-call conditional flip law.; idea 3 (Pooled label-class masses decide flip chance) comes close: Lyu et al. (2024) derive confidence from agreement, entropy and first-second difference over 40 generations at temperature 0.4 on nine datasets and find consistency calibration outperforms post-hoc methods. They report empirical agreement frequencies with parsed answers; this idea gives an exact per-item flip law from pooled class masses of both labels on two identical calls.\n- [2] Binary Agreement for Efficient Unsupervised Confidence Calibration of Reasoning LLMs (Thomas Zollo, Jimmy Wang, Richard Zemel (2026)) — what it found: Introduces BASC, treating agreement between an anchor response and one independent probe as a Bernoulli observation whose conditional mean is the anchor's latent self-consistency, and pools these observations across unlabeled queries so calibration uses as few as two responses per query and one at deployment. Reports that binary isotonic recalibration gives a distribution-free calibration guarantee with respect to latent self-consistency and that BASC substantially improves calibration with respect to correctness across 5 tasks and 9 reasoning models. — idea 2 (Conditional flip chance under valid-label retention) comes close: Zollo et al. (2026) treat anchor-probe agreement as a Bernoulli observation with a conditional mean latent self-consistency and pool unlabeled queries for calibration across five tasks and nine reasoning models. They do not condition on whether both outputs are valid labels or record per-call label coverage. This idea shows that validity filtering is a second Bernoulli retention event at rate L1*L2 that raises the flip chance among kept pairs to q = g/(L1*L2).\n- [3] Strength in Numbers: Estimating Confidence of Large Language Models by Prompt Agreement (Gwenyth Portillo Wightman, Alexandra DeLucia, Mark Dredze (2023)) — what it found: Compares generations across diverse prompts and uses response diversity as confidence across ten multiple-choice QA datasets with T0, FLAN-T5 and GPT-3. Reports that prompt-agreement confidence estimates are more calibrated than the log probability of the answer to a single prompt, and that more prompts yield finer-grained confidence estimates. — no idea names it as close.\n- [4] Methods to Estimate Large Language Model Confidence (Maia Kotelanski, Robert Gallo, Ashwin Nayak, Thomas Savage (2023)) — what it found: Evaluates Intrinsic Confidence, SC Agreement Frequency and CoT Response Length for GPT-4 on challenging clinical vignettes using Chain of Thought and Self-Consistency prompting. Reports that SC Agreement Frequency correlated with observed accuracy and yielded a higher AUC than intrinsic confidence and CoT response length, concluding SC agreement is the most useful confidence proxy while intrinsic confidence and CoT length are weaker. — no idea names it as close.",
+  "answer": "Derives confidence from the distribution of multiple randomly sampled generations using agreement, entropy-based and first-second-distance consistency metrics, evaluated across open and closed models on nine reasoning datasets. Reports that consistency-based calibration methods outperform existing post-hoc approaches, and that explanations, model scaling and larger sample sizes enhance calibration while instruction-tuning makes calibration harder; it samples 40 generations at temperature 0.4 and measures empirical agreement rates [1].\nIntroduces BASC, treating agreement between an anchor response and one independent probe as a Bernoulli observation whose conditional mean is the anchor's latent self-consistency, and pools these observations across unlabeled queries so calibration uses as few as two responses per query and one at deployment. Reports that binary isotonic recalibration gives a distribution-free calibration guarantee with respect to latent self-consistency and that BASC substantially improves calibration with respect to correctness across 5 tasks and 9 reasoning models [2].\nCompares generations across diverse prompts and uses response diversity as confidence across ten multiple-choice QA datasets with T0, FLAN-T5 and GPT-3. Reports that prompt-agreement confidence estimates are more calibrated than the log probability of the answer to a single prompt, and that more prompts yield finer-grained confidence estimates [3].\nEvaluates Intrinsic Confidence, SC Agreement Frequency and CoT Response Length for GPT-4 on challenging clinical vignettes using Chain of Thought and Self-Consistency prompting. Reports that SC Agreement Frequency correlated with observed accuracy and yielded a higher AUC than intrinsic confidence and CoT response length, concluding SC agreement is the most useful confidence proxy while intrinsic confidence and CoT length are weaker [4].\nProposes calibrating the probabilities associated with output tokens corresponding to binary labels using the inductive Venn-Abers predictor (IVAP). On BoolQ with Llama 2 it reports IVAP consistently outperforms temperature scaling for various label-token choices while achieving well-calibrated probabilities and maintaining predictive quality, and notes that smaller models may not output one of the specified labels [5].\nTests whether language model output probabilities are calibrated to numeric information within their contexts. Reports that even in simple settings the best LMs are poorly calibrated and show systematic biases from word identity, word order and word frequency, and that models do not allocate probability mass among valid options in a calibrated manner [6].\nEstimates yes-no response bias in language models to distinguish two theories, derives two datasets from existing world knowledge datasets and tests 16 open-weight LMs. Finds LMs often show response bias on yes-no questions but that it is highly variable and deviates from bias observed in humans, and presents a bias correction method that eliminates bias and improves model performance [7].\nAnalyzes a plug-in estimator of LLM self-consistency under a fixed compute budget B=mn with m prompts and n repeated calls. Models a binary prompt response with positive probability p(x) and 1-p(x), defines self-consistency error min{p,1-p}, and proves an expected squared error bound of 1/(8m) + 1/(pi n) + 1/(2nm), favoring a rough split m,n proportional to sqrt(B) [8].\nQuantitatively decomposes wrong-consensus agreement by splitting a pluralistic agreement index Gamma into a mechanical per-case answer-preference component and a preference-unexplained residual. On public GPT-4.1 per-run data reports coverage phi 0.81-0.93 on multiple-choice GPQA-Diamond versus 0.59-0.78 on open-domain AIME, and a controlled open-weight replication finds near-complete mechanical coverage (phi approximately 1) in all ten cells; agreement is graded evidence, not certification [9].\nGives a theoretical framework decomposing sampling-based test-time scaling reasoning error into estimation error and model error; under a Bernoulli sampling assumption it analyzes self-consistency and perplexity, finding self-consistency high estimation error with linear convergence and perplexity substantial modeling error. Introduces RPC, a hybrid, and reports reasoning performance comparable to self-consistency while improving confidence reliability and reducing sampling costs by 50% across seven benchmark datasets [10].\nProposes self-consistency, sampling a diverse set of reasoning paths instead of greedy decoding and selecting the most consistent answer by marginalizing over sampled paths. Reports gains on arithmetic and commonsense reasoning benchmarks, including GSM8K +17.9%, SVAMP +11.0%, AQuA +12.2%, StrategyQA +6.4% and ARC-challenge +3.9% [11].\nStudies whether language models can evaluate the validity of their own claims and predict which questions they will answer correctly. Reports that larger models are well-calibrated on diverse multiple choice and true/false questions when provided in the right format, and that P(True) self-evaluation after proposing answers shows encouraging performance, calibration and scaling [12].\nExamines calibration of QA probabilities for T5, BART and GPT-2, finding their probabilities on QA tasks are a relatively emphatic no. Demonstrates that calibration through fine-tuning, post-hoc probability modification, or adjustment of predicted outputs or inputs improves correlation with correctness [13].",
+  "sources": [
+    {
+      "index": 1,
+      "url": "https://arxiv.org/abs/2402.13904",
+      "title": "Calibrating Large Language Models with Sample Consistency",
+      "authors": [
+        "Qing Lyu",
+        "Kumar Shridhar",
+        "Chaitanya Malaviya",
+        "Li Zhang",
+        "Yanai Elazar",
+        "Niket Tandon",
+        "Marianna Apidianaki",
+        "Mrinmaya Sachan",
+        "Chris Callison-Burch"
+      ],
+      "year": 2024,
+      "summary": "Derives confidence from the distribution of multiple randomly sampled generations using agreement, entropy-based and first-second-distance consistency metrics, evaluated across open and closed models on nine reasoning datasets. Reports that consistency-based calibration methods outperform existing post-hoc approaches, and that explanations, model scaling and larger sample sizes enhance calibration while instruction-tuning makes calibration harder; it samples 40 generations at temperature 0.4 and measures empirical agreement rates."
+    },
+    {
+      "index": 2,
+      "url": "https://arxiv.org/abs/2604.19444",
+      "title": "Binary Agreement for Efficient Unsupervised Confidence Calibration of Reasoning LLMs",
+      "authors": [
+        "Thomas Zollo",
+        "Jimmy Wang",
+        "Richard Zemel"
+      ],
+      "year": 2026,
+      "summary": "Introduces BASC, treating agreement between an anchor response and one independent probe as a Bernoulli observation whose conditional mean is the anchor's latent self-consistency, and pools these observations across unlabeled queries so calibration uses as few as two responses per query and one at deployment. Reports that binary isotonic recalibration gives a distribution-free calibration guarantee with respect to latent self-consistency and that BASC substantially improves calibration with respect to correctness across 5 tasks and 9 reasoning models."
+    },
+    {
+      "index": 3,
+      "url": "https://aclanthology.org/2023.trustnlp-1.28.pdf",
+      "title": "Strength in Numbers: Estimating Confidence of Large Language Models by Prompt Agreement",
+      "authors": [
+        "Gwenyth Portillo Wightman",
+        "Alexandra DeLucia",
+        "Mark Dredze"
+      ],
+      "year": 2023,
+      "summary": "Compares generations across diverse prompts and uses response diversity as confidence across ten multiple-choice QA datasets with T0, FLAN-T5 and GPT-3. Reports that prompt-agreement confidence estimates are more calibrated than the log probability of the answer to a single prompt, and that more prompts yield finer-grained confidence estimates."
+    },
+    {
+      "index": 4,
+      "url": "https://arxiv.org/abs/2312.03733",
+      "title": "Methods to Estimate Large Language Model Confidence",
+      "authors": [
+        "Maia Kotelanski",
+        "Robert Gallo",
+        "Ashwin Nayak",
+        "Thomas Savage"
+      ],
+      "year": 2023,
+      "summary": "Evaluates Intrinsic Confidence, SC Agreement Frequency and CoT Response Length for GPT-4 on challenging clinical vignettes using Chain of Thought and Self-Consistency prompting. Reports that SC Agreement Frequency correlated with observed accuracy and yielded a higher AUC than intrinsic confidence and CoT response length, concluding SC agreement is the most useful confidence proxy while intrinsic confidence and CoT length are weaker."
+    },
+    {
+      "index": 5,
+      "url": "https://arxiv.org/abs/2407.01122",
+      "title": "Calibrated Large Language Models for Binary Question Answering",
+      "authors": [
+        "Patrizio Giovannotti",
+        "Alexander Gammerman"
+      ],
+      "year": 2024,
+      "summary": "Proposes calibrating the probabilities associated with output tokens corresponding to binary labels using the inductive Venn-Abers predictor (IVAP). On BoolQ with Llama 2 it reports IVAP consistently outperforms temperature scaling for various label-token choices while achieving well-calibrated probabilities and maintaining predictive quality, and notes that smaller models may not output one of the specified labels."
+    },
+    {
+      "index": 6,
+      "url": "https://arxiv.org/abs/2410.16007",
+      "title": "Language Model Probabilities are Not Calibrated in Numeric Contexts",
+      "authors": [
+        "Charles Lovering",
+        "Michael Krumdick",
+        "Viet Dac Lai",
+        "Seth Ebner",
+        "Nilesh Kumar",
+        "Varshini Reddy",
+        "Rik Koncel-Kedziorski",
+        "Chris Tanner"
+      ],
+      "year": 2024,
+      "summary": "Tests whether language model output probabilities are calibrated to numeric information within their contexts. Reports that even in simple settings the best LMs are poorly calibrated and show systematic biases from word identity, word order and word frequency, and that models do not allocate probability mass among valid options in a calibrated manner."
+    },
+    {
+      "index": 7,
+      "url": "https://doi.org/10.48448/z7an-n809",
+      "title": "Estimating and Correcting Yes-No Bias in Language Models",
+      "authors": [],
+      "year": 2025,
+      "summary": "Estimates yes-no response bias in language models to distinguish two theories, derives two datasets from existing world knowledge datasets and tests 16 open-weight LMs. Finds LMs often show response bias on yes-no questions but that it is highly variable and deviates from bias observed in humans, and presents a bias correction method that eliminates bias and improves model performance."
+    },
+    {
+      "index": 8,
+      "url": "https://arxiv.org/abs/2509.19489",
+      "title": "Estimating the Self-Consistency of LLMs",
+      "authors": [
+        "Robert Nowak"
+      ],
+      "year": 2025,
+      "summary": "Analyzes a plug-in estimator of LLM self-consistency under a fixed compute budget B=mn with m prompts and n repeated calls. Models a binary prompt response with positive probability p(x) and 1-p(x), defines self-consistency error min{p,1-p}, and proves an expected squared error bound of 1/(8m) + 1/(pi n) + 1/(2nm), favoring a rough split m,n proportional to sqrt(B)."
+    },
+    {
+      "index": 9,
+      "url": "https://arxiv.org/abs/2608.18795",
+      "title": "Decomposing Wrong-Consensus Agreement in LLM Self-Consistency",
+      "authors": [
+        "Lizhuo Zhang",
+        "Mengmeng Tang",
+        "Chenfeng Long",
+        "Xiaoyong Tang",
+        "Xiang Luo"
+      ],
+      "year": 2026,
+      "summary": "Quantitatively decomposes wrong-consensus agreement by splitting a pluralistic agreement index Gamma into a mechanical per-case answer-preference component and a preference-unexplained residual. On public GPT-4.1 per-run data reports coverage phi 0.81-0.93 on multiple-choice GPQA-Diamond versus 0.59-0.78 on open-domain AIME, and a controlled open-weight replication finds near-complete mechanical coverage (phi approximately 1) in all ten cells; agreement is graded evidence, not certification."
+    },
+    {
+      "index": 10,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/7e9afa9a02857bce4515247842471444-Paper-Conference.pdf",
+      "title": "A Theoretical Study on Bridging Internal Probability and Self-Consistency for LLM Reasoning",
+      "authors": [
+        "Zhi Zhou",
+        "Yuhao Tan",
+        "Zenan Li",
+        "Yuan Yao",
+        "Lan-Zhe Guo",
+        "Yu-Feng Li",
+        "Xiaoxing Ma"
+      ],
+      "year": 2025,
+      "summary": "Gives a theoretical framework decomposing sampling-based test-time scaling reasoning error into estimation error and model error; under a Bernoulli sampling assumption it analyzes self-consistency and perplexity, finding self-consistency high estimation error with linear convergence and perplexity substantial modeling error. Introduces RPC, a hybrid, and reports reasoning performance comparable to self-consistency while improving confidence reliability and reducing sampling costs by 50% across seven benchmark datasets."
+    },
+    {
+      "index": 11,
+      "url": "https://arxiv.org/abs/2203.11171",
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "authors": [
+        "Xuezhi Wang",
+        "Jason Wei",
+        "Dale Schuurmans",
+        "Quoc Le",
+        "Ed Chi",
+        "Sharan Narang",
+        "Aakanksha Chowdhery",
+        "Denny Zhou"
+      ],
+      "year": 2022,
+      "summary": "Proposes self-consistency, sampling a diverse set of reasoning paths instead of greedy decoding and selecting the most consistent answer by marginalizing over sampled paths. Reports gains on arithmetic and commonsense reasoning benchmarks, including GSM8K +17.9%, SVAMP +11.0%, AQuA +12.2%, StrategyQA +6.4% and ARC-challenge +3.9%."
+    },
+    {
+      "index": 12,
+      "url": "https://arxiv.org/abs/2207.05221",
+      "title": "Language Models (Mostly) Know What They Know",
+      "authors": [
+        "Saurav Kadavath",
+        "Tom Conerly",
+        "Amanda Askell",
+        "Tom Henighan",
+        "Dawn Drain",
+        "Ethan Perez",
+        "Nicholas Schiefer",
+        "Zac Hatfield-Dodds",
+        "Nova DasSarma",
+        "Eli Tran-Johnson",
+        "Scott Johnston",
+        "Sheer El-Showk",
+        "Andy Jones",
+        "Nelson Elhage",
+        "Tristan Hume",
+        "Anna Chen",
+        "Yuntao Bai",
+        "Sam Bowman",
+        "Stanislav Fort",
+        "Deep Ganguli",
+        "Danny Hernandez",
+        "Josh Jacobson",
+        "Jackson Kernion",
+        "Shauna Kravec",
+        "Liane Lovitt",
+        "Kamal Ndousse",
+        "Catherine Olsson",
+        "Sam Ringer",
+        "Tom Brown",
+        "Jack Clark",
+        "Nicholas Joseph",
+        "Ben Mann",
+        "Chris Olah",
+        "Jared Kaplan"
+      ],
+      "year": 2022,
+      "summary": "Studies whether language models can evaluate the validity of their own claims and predict which questions they will answer correctly. Reports that larger models are well-calibrated on diverse multiple choice and true/false questions when provided in the right format, and that P(True) self-evaluation after proposing answers shows encouraging performance, calibration and scaling."
+    },
+    {
+      "index": 13,
+      "url": "https://arxiv.org/abs/2012.00955",
+      "title": "How Can We Know When Language Models Know? On the Calibration of Language Models for Question Answering",
+      "authors": [
+        "Zhengbao Jiang",
+        "Jun Araki",
+        "Haibo Ding",
+        "Graham Neubig"
+      ],
+      "year": 2021,
+      "summary": "Examines calibration of QA probabilities for T5, BART and GPT-2, finding their probabilities on QA tasks are a relatively emphatic no. Demonstrates that calibration through fine-tuning, post-hoc probability modification, or adjustment of predicted outputs or inputs improves correlation with correctness."
+    }
+  ],
+  "follow_up_questions": [
+    "How does off-label token mass change the predicted flip chance between two identical binary calls?",
+    "How does conditioning on valid-label pairs change the measured flip chance between two identical calls?",
+    "Do pooled Yes and No token-class masses, rather than the emitted token's probability, fix two-call flips?"
+  ],
+  "origin": "program",
+  "origin_digest": "c8e6e51fced16dd9aff9d79b6c205b316f07313703a7aae80657ff8f74da2666"
+}
