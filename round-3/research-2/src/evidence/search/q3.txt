@@ -1,0 +1,103 @@
+Search: site:openrouter.ai changelog logprobs top_logprobs  [general via exa]
+Passed over: ddg_html: no results; ddgs failed: DDGSException; marginalia: no results
+Found: 9 results
+
+1. API Changelog - OpenRouter | Documentation
+   https://openrouter.ai/docs/changelog
+   API Changelog - OpenRouter | Documentation
+
+# API Changelog
+
+Changes to the OpenRouter API, generated from the OpenAPI specification on every release.
+
+Entries on this page are generated automatically...
+
+2. API Parameters - Complete Guide to Request Configuration
+   https://openrouter.ai/docs/api_reference/parameters
+   API Parameters - Complete Guide to Request Configuration
+
+# Parameters
+
+Sampling parameters shape the token generation process of the model. You may send any parameters from the following list, as wel...
+
+3. Parameter - OpenRouter | Documentation
+   https://openrouter.ai/docs/client-sdks/typescript/models/parameter
+   Parameter - OpenRouter | Documentation
+
+# Parameter
+
+## Example Usage
+
+```
+import { Parameter } from "@openrouter/sdk/models";
+
+let value: Parameter = "temperature";
+
+// Open enum: unrecognized values...
+
+4. Reasoning Tokens for Thinking Models
+   https://openrouter.ai/blog/announcements/reasoning-tokens-for-thinking-models/
+   Reasoning Tokens for Thinking Models
+
+# Reasoning Tokens for Thinking Models
+
+OpenRouter · 1/24/2025 · Updated 6/11/2026
+
+We’re excited to announce Reasoning Tokens, a new feature that lets you observ...
+
+5. OpenRouter API Reference - Complete Documentation
+   https://openrouter.ai/docs/api_reference/overview
+   OpenRouter API Reference - Complete Documentation
+
+# API Reference
+
+An overview of OpenRouter’s API
+
+OpenRouter’s request and response schemas are very similar to OpenAI’s APIs, with a few small diffe...
+
+6. Parameter - OpenRouter | Documentation
+   https://openrouter.ai/docs/client-sdks/python/components/parameter
+   Parameter - OpenRouter | Documentation
+
+# Parameter
+
+## Example Usage
+
+```
+from openrouter.components import Parameter
+
+# Open enum: unrecognized values are captured as UnrecognizedStr
+value: Paramete...
+
+7. Claude 5.5 Migration Guide
+   https://openrouter.ai/docs/cookbook/evaluate-and-optimize/model-migrations/claude-5-5
+   Claude 5.5 Migration Guide
+
+# Claude 5.5 Migration Guide
+
+Migrate to Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5. Adaptive thinking by default with effort as the control, between_tools on...
+
+8. GPT-6 Migration Guide
+   https://openrouter.ai/docs/cookbook/evaluate-and-optimize/model-migrations/gpt-6
+   GPT-6 Migration Guide
+
+# GPT-6 Migration Guide
+
+Adopt async tool calling and mid-conversation reasoning effort changes with configuration_update for the GPT-6 model family
+
+## What’s New
+
+OpenAI’s GPT...
+
+9. Claude 5 Sonnet Migration Guide
+   https://openrouter.ai/docs/cookbook/evaluate-and-optimize/model-migrations/sonnet-5
+   Claude 5 Sonnet Migration Guide
+
+# Claude 5 Sonnet Migration Guide
+
+Migrate to Claude 5 Sonnet — sampling parameters removed, adaptive-only thinking, and the new xhigh effort level
+
+## What’s New
+
+See...
+

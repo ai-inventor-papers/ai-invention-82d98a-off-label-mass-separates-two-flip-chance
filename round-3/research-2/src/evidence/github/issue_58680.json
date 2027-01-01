@@ -1,0 +1,93 @@
+{
+  "url": "https://api.github.com/repos/vllm-project/vllm/issues/58680",
+  "repository_url": "https://api.github.com/repos/vllm-project/vllm",
+  "labels_url": "https://api.github.com/repos/vllm-project/vllm/issues/58680/labels{/name}",
+  "comments_url": "https://api.github.com/repos/vllm-project/vllm/issues/58680/comments",
+  "events_url": "https://api.github.com/repos/vllm-project/vllm/issues/58680/events",
+  "html_url": "https://github.com/vllm-project/vllm/issues/58680",
+  "id": 5579722912,
+  "node_id": "I_kwDOI7xefs8AAAABTJPQoA",
+  "number": 58680,
+  "title": "[Bug]: Rust frontend: top_logprobs repeats the sampled token; prompt + max_tokens over max_model_len silently accepted",
+  "user": {
+    "login": "bluemelov1",
+    "id": 73552292,
+    "node_id": "MDQ6VXNlcjczNTUyMjky",
+    "avatar_url": "https://avatars.githubusercontent.com/u/73552292?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/bluemelov1",
+    "html_url": "https://github.com/bluemelov1",
+    "followers_url": "https://api.github.com/users/bluemelov1/followers",
+    "following_url": "https://api.github.com/users/bluemelov1/following{/other_user}",
+    "gists_url": "https://api.github.com/users/bluemelov1/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/bluemelov1/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/bluemelov1/subscriptions",
+    "organizations_url": "https://api.github.com/users/bluemelov1/orgs",
+    "repos_url": "https://api.github.com/users/bluemelov1/repos",
+    "events_url": "https://api.github.com/users/bluemelov1/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/bluemelov1/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 11025346078,
+      "node_id": "LA_kwDOI7xefs8AAAACkSluHg",
+      "url": "https://api.github.com/repos/vllm-project/vllm/labels/rust",
+      "name": "rust",
+      "color": "a83c09",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 1,
+  "created_at": "2026-09-25T07:32:28Z",
+  "updated_at": "2026-09-25T11:27:40Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "CONTRIBUTOR",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": null,
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### Your current environment\n\n- `vllm/vllm-openai:deepseekv41-flash-0909` (vLLM `0.1.dev20904+g179dd0fa9`, `vllm-rs` of the same build), DeepSeek-V4.1-Flash, TP8 on 8× RTX PRO 6000 Blackwell (sm_120).\n- Flags: `--tokenizer-mode deepseek_v41 --reasoning-parser deepseek_v41 --max-model-len 131072`.\n- `VLLM_USE_RUST_FRONTEND=1`. The same engine with `VLLM_USE_RUST_FRONTEND=0` is the control.\n- Each check ran twice on each frontend; every result reproduced.\n\n### 🐛 Describe the bug\n\nThe Rust frontend differs silently from the Python frontend in two places. Both return HTTP 200, so clients cannot tell.\n\n**1. `top_logprobs` repeats the sampled token.** `logprobs: true, top_logprobs: 3`, greedy:\n\n```\nRust:   top_logprobs = [Red -0.000267, Red -0.000267, Here -8.75]\nPython: top_logprobs = [Red -0.000272, Here -9.125, Three -9.50]\n```\n\nThe sampled token's entry seems to be prepended to the engine's top-k list without de-duplication. The list therefore holds k-1 distinct alternatives, and the sampled token is counted twice.\n\n**2. Requests over the context budget are accepted.** Two requests against `max_model_len 131072`:\n- a 123,454-token prompt with `max_tokens: 8192`;\n- a short prompt with `max_tokens: 200000`.\n\nRust returns 200 and silently clamps the output budget. Python returns 400 `This model's maximum context length is 131072 tokens. However, you requested 8192 output tokens and your prompt contains at least …`. With Rust, clients get a shorter completion than requested and no error. A prompt that alone exceeds the limit (134k tokens) is rejected with 400 on both frontends.\n\nAlso noted, documented rather than a bug: `n > 1` → 400 `Only n=1 is supported.` on Rust; Python returns n choices.\n\n### Expected\n\nMatch the Python frontend: de-duplicate `top_logprobs` (or not prepend the sampled token when it is already in the top-k), and reject `prompt_tokens + max_tokens > max_model_len` with the same 400.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/vllm-project/vllm/issues/58680/reactions",
+    "total_count": 1,
+    "+1": 1,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/vllm-project/vllm/issues/58680/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

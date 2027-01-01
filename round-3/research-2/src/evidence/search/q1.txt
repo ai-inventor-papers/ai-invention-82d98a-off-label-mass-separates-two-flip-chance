@@ -1,0 +1,108 @@
+Search: -9999.0 logprobs top_logprobs sentinel OpenRouter  [general via exa]
+Passed over: ddg_html: no results; ddgs failed: DDGSException; marginalia failed: ReadTimeout
+Found: 10 results
+
+1. Flaky logprobs with gpt-4o - Bugs - OpenAI Developer Community
+   https://community.openai.com/t/flaky-logprobs-with-gpt-4o/1152027
+   Flaky logprobs with gpt-4o - Bugs - OpenAI Developer Community
+
+# Flaky logprobs with gpt-4o 
+
+ jack.m March 25, 2025, 9:17pm 1 
+
+Logprobs are flaky with gpt-4o. Sometimes the logprob for the top toke...
+
+2. Log Probabilities | OpenRouterTeam/go-sdk | DeepWiki
+   https://deepwiki.com/OpenRouterTeam/go-sdk/5.3-log-probabilities
+   Log Probabilities | OpenRouterTeam/go-sdk | DeepWiki
+
+# Log Probabilities Copy link to header
+
+Relevant source files
+
+- .speakeasy/in.openapi.yaml
+- .speakeasy/out.openapi.yaml
+- docs/models/component...
+
+3. TokenLogProb in openrouter_api::types::chat - Rust
+   https://docs.rs/openrouter_api/latest/openrouter_api/types/chat/struct.TokenLogProb.html
+   TokenLogProb in openrouter_api::types::chat - Rust
+
+Source 
+
+#[non_exhaustive]
+
+pub struct TokenLogProb { pub token: String, pub logprob: f32, pub bytes: Option< Vec< u8>>, pub top_logprobs: Option< V...
+
+4. API Parameters - Complete Guide to Request Configuration
+   https://openrouter.ai/docs/api_reference/parameters
+   API Parameters - Complete Guide to Request Configuration
+
+# Parameters
+
+Sampling parameters shape the token generation process of the model. You may send any parameters from the following list, as wel...
+
+5. server: sanitize non-finite generation logprobs to -9999.0
+   https://github.com/NVIDIA/hyperflare-inference/pull/999
+   # server: sanitize non-finite generation logprobs to -9999.0
+
+- State: open
+- Author: nodelike
+- Created: 2026-12-12T02:11:31Z
+- Updated: 2026-12-12T02:40:24Z
+- Repository: NVIDIA/hyperflare-inference...
+
+6. scripts/analysis/probe_model_capabilities.py
+   https://github.com/IINemo/thinkbooster/blob/main/scripts/analysis/probe_model_capabilities.py
+   # scripts/analysis/probe_model_capabilities.py
+
+- Branch: main
+- Repository: IINemo/thinkbooster
+
+---
+
+```python
+#!/usr/bin/env python3
+"""Probe model capabilities: logprobs support (with actual retur...
+
+7. [Bug]: Most top_logprobs returned are -9999, but only on amd/rocm. · Issue #19305 · vllm-project/vllm
+   https://github.com/vllm-project/vllm/issues/19305
+   # Issue: vllm-project/vllm #19305
+
+- Repository: vllm-project/vllm | A high-throughput and memory-efficient inference and serving engine for LLMs | 75K stars | Python
+
+## [Bug]: Most top_logprobs retu...
+
+8. Logprob Value of -9999 in API Responses - Feedback - OpenAI Developer Community
+   https://community.openai.com/t/logprob-value-of-9999-in-api-responses/1127867
+   Logprob Value of -9999 in API Responses - Feedback - OpenAI Developer Community
+
+# Logprob Value of -9999 in API Responses 
+
+ marigandarillas8 February 23, 2025, 8:50pm 1 
+
+Hi everyone,
+
+I’ve noticed ...
+
+9. Some Incredible Code
+   https://cephalochromoscope.net/b29f21e3-cfb5-409f-ab14-8a83419867e0
+   # Some Incredible Code
+
+ The content below is some of the most incredible code we've ever had the privilege of coming across. 
+
+#!/usr/bin/env python3 """Fetch GLM 5.2 OpenRouter continuation/top-logp...
+
+10. API Error Handling and Debugging - Complete Guide
+   https://openrouter.ai/docs/api_reference/errors-and-debugging
+   API Error Handling and Debugging - Complete Guide
+
+# Errors and Debugging
+
+API Errors and Debugging
+
+For errors, OpenRouter returns a JSON response with the following shape:
+
+```
+type ErrorResponse = ...
+

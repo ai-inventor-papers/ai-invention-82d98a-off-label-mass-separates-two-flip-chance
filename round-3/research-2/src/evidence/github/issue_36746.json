@@ -1,0 +1,143 @@
+{
+  "url": "https://api.github.com/repos/vllm-project/vllm/issues/36746",
+  "repository_url": "https://api.github.com/repos/vllm-project/vllm",
+  "labels_url": "https://api.github.com/repos/vllm-project/vllm/issues/36746/labels{/name}",
+  "comments_url": "https://api.github.com/repos/vllm-project/vllm/issues/36746/comments",
+  "events_url": "https://api.github.com/repos/vllm-project/vllm/issues/36746/events",
+  "html_url": "https://github.com/vllm-project/vllm/pull/36746",
+  "id": 4056117649,
+  "node_id": "PR_kwDOI7xefs7JmgUZ",
+  "number": 36746,
+  "title": "[Bugfix] Deduplicate sampled token in top_logprobs output",
+  "user": {
+    "login": "mvanhorn",
+    "id": 455140,
+    "node_id": "MDQ6VXNlcjQ1NTE0MA==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/455140?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/mvanhorn",
+    "html_url": "https://github.com/mvanhorn",
+    "followers_url": "https://api.github.com/users/mvanhorn/followers",
+    "following_url": "https://api.github.com/users/mvanhorn/following{/other_user}",
+    "gists_url": "https://api.github.com/users/mvanhorn/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/mvanhorn/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/mvanhorn/subscriptions",
+    "organizations_url": "https://api.github.com/users/mvanhorn/orgs",
+    "repos_url": "https://api.github.com/users/mvanhorn/repos",
+    "events_url": "https://api.github.com/users/mvanhorn/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/mvanhorn/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 5135047172,
+      "node_id": "LA_kwDOI7xefs8AAAABMhKaBA",
+      "url": "https://api.github.com/repos/vllm-project/vllm/labels/bug",
+      "name": "bug",
+      "color": "d73a4a",
+      "default": true,
+      "description": "Something isn't working",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 7197733874,
+      "node_id": "LA_kwDOI7xefs8AAAABrQSz8g",
+      "url": "https://api.github.com/repos/vllm-project/vllm/labels/ready",
+      "name": "ready",
+      "color": "ededed",
+      "default": false,
+      "description": "ONLY add when PR is ready to merge/full CI is needed",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 8068298936,
+      "node_id": "LA_kwDOI7xefs8AAAAB4Oh4uA",
+      "url": "https://api.github.com/repos/vllm-project/vllm/labels/v1",
+      "name": "v1",
+      "color": "9810B3",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 8918469173,
+      "node_id": "LA_kwDOI7xefs8AAAACE5UKNQ",
+      "url": "https://api.github.com/repos/vllm-project/vllm/labels/cpu",
+      "name": "cpu",
+      "color": "db7cce",
+      "default": false,
+      "description": "Related to CPU backends",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 10292436636,
+      "node_id": "LA_kwDOI7xefs8AAAACZXoenA",
+      "url": "https://api.github.com/repos/vllm-project/vllm/labels/mrv2",
+      "name": "mrv2",
+      "color": "7E1A2D",
+      "default": false,
+      "description": "Model Runner V2 specific",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 11025346078,
+      "node_id": "LA_kwDOI7xefs8AAAACkSluHg",
+      "url": "https://api.github.com/repos/vllm-project/vllm/labels/rust",
+      "name": "rust",
+      "color": "a83c09",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 22,
+  "created_at": "2026-03-11T06:10:08Z",
+  "updated_at": "2026-12-20T04:50:26Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "CONTRIBUTOR",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "active_lock_reason": null,
+  "draft": false,
+  "pull_request": {
+    "url": "https://api.github.com/repos/vllm-project/vllm/pulls/36746",
+    "html_url": "https://github.com/vllm-project/vllm/pull/36746",
+    "diff_url": "https://github.com/vllm-project/vllm/pull/36746.diff",
+    "patch_url": "https://github.com/vllm-project/vllm/pull/36746.patch",
+    "merged_at": null
+  },
+  "body": "## Purpose\n\nFixes #36660\n\nWhen the sampled token is already among the top-k logprobs (common for greedy or near-greedy decoding), `compute_topk_logprobs()` returns the same token twice - once as the sampled token (column 0) and once in the top-k list. This causes duplicate entries in the API response's `top_logprobs` field.\n\n## Root Cause\n\nIn `vllm/v1/worker/gpu/sample/logprob.py`, lines 103-106:\n\n```python\nlogprob_token_ids = sampled_token_ids.unsqueeze(-1)  # [batch, 1]\nif num_logprobs > 0:\n    topk_indices = torch.topk(logits, num_logprobs, dim=-1).indices\n    logprob_token_ids = torch.cat((logprob_token_ids, topk_indices), dim=1)\n```\n\nThe sampled token is prepended, then `topk` tokens are appended without checking for overlap.\n\n## Fix\n\n- Request `num_logprobs + 1` from `torch.topk` (one extra to account for potential duplicate)\n- Identify the first occurrence of the sampled token in the top-k results\n- Remove it using a stable sort that preserves the original ranking order\n- Slice to exactly `num_logprobs` entries\n\nThis handles both cases correctly:\n- **Sampled token IS in top-k:** removed from top-k, leaving exactly `num_logprobs` unique additional entries\n- **Sampled token is NOT in top-k:** no removal needed, the extra entry is simply sliced off\n\n## Test Plan\n\n- Verified with `ruff check` and `ruff format` (passes)\n- The fix uses only standard PyTorch operations (`topk`, `gather`, `sort`) with no new dependencies\n- Existing logprob tests in `tests/v1/sample/test_logprobs.py` cover the end-to-end behavior\n- Manual verification: with `top_logprobs=5` and greedy sampling, the sampled token should appear only once in the response\n\n## AI assistance\n\nAI assistance was used on this PR, including the port onto current main and the merge conflict resolutions.\n\nThis does not duplicate an open PR. The only other open PR that mentions #36660 is #60718, which fixes a different bug (#60357, vocab ranks for `logprob_token_ids`). The two overlap in the rank plumbing, so whichever lands second will need a rebase.\n\n## Test Result\n\nOn the merged tree, CPU only:\n\n- `ruff check .` and `ruff format --check` on the changed Python files: pass\n- `pytest tests/v1/sample/test_logprobs_cpu_dedup.py -q --noconftest`: 11 passed\n- A scratch CPU run of `compute_prompt_logprobs_with_chunking` with stubbed kernels, chunked and with split top-k blocks, matched one unchunked pass\n- `cargo test -p vllm-engine-core-client logprobs`: 11 passed\n\nNot run: the GPU tests in `tests/v1/sample/test_logprobs.py`, and model evals. Both need an accelerator.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/vllm-project/vllm/issues/36746/reactions",
+    "total_count": 3,
+    "+1": 2,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 1
+  },
+  "timeline_url": "https://api.github.com/repos/vllm-project/vllm/issues/36746/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null
+}

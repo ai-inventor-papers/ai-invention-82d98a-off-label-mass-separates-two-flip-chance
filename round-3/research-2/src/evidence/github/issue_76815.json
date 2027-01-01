@@ -1,0 +1,110 @@
+{
+  "url": "https://api.github.com/repos/vllm-project/vllm/issues/76815",
+  "repository_url": "https://api.github.com/repos/vllm-project/vllm",
+  "labels_url": "https://api.github.com/repos/vllm-project/vllm/issues/76815/labels{/name}",
+  "comments_url": "https://api.github.com/repos/vllm-project/vllm/issues/76815/comments",
+  "events_url": "https://api.github.com/repos/vllm-project/vllm/issues/76815/events",
+  "html_url": "https://github.com/vllm-project/vllm/pull/76815",
+  "id": 7180964338,
+  "node_id": "PR_kwDOI7xefs8AAAABZAHK1w",
+  "number": 76815,
+  "title": "[Bugfix][Frontend] Filter chat/Responses top_logprobs by rank <= k",
+  "user": {
+    "login": "ayush-bothra",
+    "id": 160741168,
+    "node_id": "U_kgDOCZS3MA",
+    "avatar_url": "https://avatars.githubusercontent.com/u/160741168?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/ayush-bothra",
+    "html_url": "https://github.com/ayush-bothra",
+    "followers_url": "https://api.github.com/users/ayush-bothra/followers",
+    "following_url": "https://api.github.com/users/ayush-bothra/following{/other_user}",
+    "gists_url": "https://api.github.com/users/ayush-bothra/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/ayush-bothra/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/ayush-bothra/subscriptions",
+    "organizations_url": "https://api.github.com/users/ayush-bothra/orgs",
+    "repos_url": "https://api.github.com/users/ayush-bothra/repos",
+    "events_url": "https://api.github.com/users/ayush-bothra/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/ayush-bothra/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 5135047172,
+      "node_id": "LA_kwDOI7xefs8AAAABMhKaBA",
+      "url": "https://api.github.com/repos/vllm-project/vllm/labels/bug",
+      "name": "bug",
+      "color": "d73a4a",
+      "default": true,
+      "description": "Something isn't working",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 5135047180,
+      "node_id": "LA_kwDOI7xefs8AAAABMhKaDA",
+      "url": "https://api.github.com/repos/vllm-project/vllm/labels/documentation",
+      "name": "documentation",
+      "color": "0075ca",
+      "default": true,
+      "description": "Improvements or additions to documentation",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 6579171167,
+      "node_id": "LA_kwDOI7xefs8AAAABiCYvXw",
+      "url": "https://api.github.com/repos/vllm-project/vllm/labels/frontend",
+      "name": "frontend",
+      "color": "80D2AC",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 9,
+  "created_at": "2026-12-22T09:55:18Z",
+  "updated_at": "2026-12-29T06:25:48Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "NONE",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "active_lock_reason": null,
+  "draft": false,
+  "pull_request": {
+    "url": "https://api.github.com/repos/vllm-project/vllm/pulls/76815",
+    "html_url": "https://github.com/vllm-project/vllm/pull/76815",
+    "diff_url": "https://github.com/vllm-project/vllm/pull/76815.diff",
+    "patch_url": "https://github.com/vllm-project/vllm/pull/76815.patch",
+    "merged_at": null
+  },
+  "body": "\n\n### Motivation\n\nPart of #72314 (Python chat, Responses, and `renderer.md` split; Rust and derender paths are tracked separately as agreed on the issue).\n\n**Root cause:** For each output position, `append_logprobs_for_next_position` in `vllm/logprobs.py` stores the sampled token first followed by ranks `1..k`. When non-greedy sampling picks a token with `rank > k`, the position holds `k + 1` candidates: `[sampled (rank > k), rank 1, ..., rank k]`.\n\nPreviously:\n- `/v1/chat/completions` (`OpenAIServingChat._get_top_logprobs`) sliced `itertools.islice(logprobs.items(), chat_top_logprobs_limit(...))`.\n- `/v1/responses` (`OpenAIServingResponses._topk_logprobs`) iterated `enumerate(logprobs.items())` and broke at `i >= top_logprobs`.\n\nBoth returned `[sampled, rank 1, ..., rank k-1]`, dropping the true `k`-th most likely token and listing a token outside the top `k`. With `top_logprobs=1`, every non-argmax sample reported the sampled token as the most likely token.\n\n### Modifications\n\n- `vllm/entrypoints/generate/base/serving.py`:\n  - Update `chat_top_logprobs_limit` docstring to reflect `rank <= top_logprobs` selection.\n  - Add shared `iter_chat_top_logprobs(logprobs, top_logprobs, return_all=False)` helper that yields all entries when `limit is None` (`top_logprobs=-1` or `return_all=True`), nothing when `limit <= 0`, and otherwise up to `limit` entries with `lp.rank is None or lp.rank <= limit` (`lp.rank is None` narrows `int | None` for `ty`).\n- `vllm/entrypoints/openai/chat_completion/serving.py`: Use `iter_chat_top_logprobs` in `_get_top_logprobs`.\n- `vllm/entrypoints/openai/responses/serving.py`: Use `iter_chat_top_logprobs` in `_topk_logprobs`.\n- `docs/serving/online_serving/renderer.md`: Update the `/v1/chat/completions` description from \"keeps the first k\" to \"keeps candidates with `rank <= k` up to k\".\n- `tests/entrypoints/unit_tests/openai/test_top_logprobs_rank.py`: Add regression tests covering sampled token outside top-`k` (`rank=3`, `k=2` → `[\"a\", \"b\"]` for both Chat and Responses), inside top-`k` (`rank=1`, `k=2` → `[\"a\", \"b\"]`), and `top_logprobs=-1` (returns all `[\"c\", \"a\", \"b\"]`).\n\n`/v1/completions` and `vllm/logprobs.py` are unchanged.\n\n### Result\n\n- Both `/v1/chat/completions` and `/v1/responses` return the true `k` most likely tokens when non-greedy sampling picks a token with `rank > k`.\n- Sampled tokens inside top-`k`, `top_logprobs=-1`, and `logprob_token_ids` behave identically to before.\n- Reproduction on `main` returned `['c', 'a']`; with this PR it returns `['a', 'b']`.\n- New regression tests pass on commit `65e4a028b9`:\n\n<details>\n<summary>Pytest summaries</summary>\n\n`VLLM_TARGET_DEVICE=cpu .venv/bin/python -m pytest tests/entrypoints/unit_tests/openai/test_top_logprobs_rank.py`\n```text\n3 passed, 4 warnings in 1.26s\n```\n\n`VLLM_TARGET_DEVICE=cpu .venv/bin/python -m pytest tests/entrypoints/unit_tests/openai/chat_completion/ tests/entrypoints/unit_tests/openai/responses/` (run before extracting the test file)\n```text\n745 passed, 1 xfailed, 117 warnings in 286.23s (0:04:46)\n```\n</details>\n\n---\n\n### Details\n\n- Scope is intentionally limited to Python Chat, Python Responses, and `docs/serving/online_serving/renderer.md` as agreed in #72314; Rust `chat_top_logprob_entries` and derender paths are left for the companion PR.\n- All `pre-commit` hooks pass (`ruff check`, `ruff format`, `ty`, `typos`, `markdownlint-cli2`, `check-test-tethering`, `check-dead-code`, etc.).\n\n---\n\n<details>\n<summary> Pull Request Checklist </summary>\n\n- [x] I used vLLM's `/pr-checklist` skill. (Mandatory for agents, optional for humans).\n- [x] AI assistance was used during the creation of this PR.\n\n- [x] **Design Fit:** Minimizes impact on core components, reuses existing functionality, and justifies added complexity.\n- [x] **Testing and Validation:** Validates the change and ensures any added tests are meaningful and reliable, with CI coverage or documented CI resource constraints and validation performed outside CI.\n- [x] **Code Quality and Style:** Keeps code and comments clear and concise, and updates relevant documentation and examples.\n- [x] **Pull Request Contents:** Includes a brief summary and relevant links, supports claims with evidence, explains root causes and implementation trade-offs, and follows the contributing guide.\n</details>\n\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/vllm-project/vllm/issues/76815/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/vllm-project/vllm/issues/76815/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null
+}

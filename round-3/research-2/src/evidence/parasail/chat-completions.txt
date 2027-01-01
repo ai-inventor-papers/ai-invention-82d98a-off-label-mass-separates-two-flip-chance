@@ -1,0 +1,447 @@
+URL: https://docs.parasail.io/parasail-docs/api-reference/chat-completions
+Type: HTML
+Length: 12516 chars
+
+--- Content ---
+
+For the complete documentation index, see [llms.txt](https://docs.parasail.io/parasail-docs/llms.txt). Markdown versions of documentation pages are available by appending `.md` to page URLs.
+
+Skip to content
+
+Copy
+
+On this page
+
+# Chat Completions
+
+OpenAI-compatible chat completions API for serverless and dedicated model inference.
+
+Parasail provides a fully OpenAI-compatible chat completions endpoint. Point your existing OpenAI SDK at Parasail's base URL—no code changes needed beyond the URL and API key.
+
+## Endpoint compatibility matrix
+
+The table below shows which Parasail products serve each OpenAI-compatible endpoint. All endpoints share the same base URL (`https://api.parasail.io/v1`) and the same bearer-token authentication.
+
+Endpoint
+
+Serverless
+
+Dedicated
+
+`POST /v1/chat/completions`
+
+Yes
+
+Yes
+
+`POST /v1/completions`
+
+Yes
+
+Yes
+
+`POST /v1/embeddings`
+
+Yes
+
+Yes
+
+`POST /v1/responses`
+
+Yes
+
+Not documented
+
+`GET /v1/models`
+
+Yes
+
+Yes
+
+This repository documents Responses API usage for the standard gateway and serverless docs. Dedicated Responses API support is not documented.
+
+Decision models use the separate [System One API](/parasail-docs/api-reference/systemone), which isn't OpenAI-compatible. It accepts `state` and `questions` instead of chat messages and requires a model server that supports `/v1/systemone`.
+
+## Endpoint
+
+Copy
+    
+    
+    POST https://api.parasail.io/v1/chat/completions
+
+## Authentication
+
+All requests use bearer-token authentication. Pass your API key in the `Authorization` header:
+
+Copy
+    
+    
+    Authorization: Bearer <PARASAIL_API_KEY>
+
+The OpenAI SDK reads this from the `api_key` argument. See [Authentication](/parasail-docs/api-reference/authentication) for how to create and store a key.
+
+## Request
+
+### Python (OpenAI SDK)
+
+### cURL
+
+## Request parameters
+
+Parameter
+
+Type
+
+Default
+
+Description
+
+`model`
+
+string
+
+required
+
+Served model ID. Copy it from the [Serverless models catalog](/parasail-docs/products/overview/models) (for example, `parasail-llama-32-3b-instruct`) or from your endpoint's status page. A Hugging Face repository name is not automatically a served ID.
+
+`messages`
+
+array
+
+required
+
+Array of message objects with `role` and `content`
+
+`temperature`
+
+float
+
+1.0
+
+Controls randomness (0 = greedy decoding)
+
+`top_p`
+
+float
+
+1.0
+
+Nucleus sampling probability mass
+
+`top_k`
+
+int
+
+-1
+
+Limits token selection to top-k tokens (pass in `extra_body`)
+
+`max_tokens`
+
+int
+
+None
+
+Maximum tokens to generate
+
+`repetition_penalty`
+
+float
+
+1.0
+
+Penalizes repeated tokens
+
+`presence_penalty`
+
+float
+
+0.0
+
+Increases likelihood of new tokens
+
+`frequency_penalty`
+
+float
+
+0.0
+
+Penalizes frequently occurring tokens
+
+`seed`
+
+int
+
+None
+
+Fixed seed for reproducible results
+
+`stream`
+
+boolean
+
+false
+
+Stream tokens as they're generated
+
+`tools`
+
+array
+
+None
+
+Tool/function definitions for function calling
+
+`tool_choice`
+
+string
+
+"auto"
+
+`"auto"`, `"required"`, `"none"`, or specific tool
+
+These fields follow the OpenAI schema. For exhaustive field semantics, see the [OpenAI chat completions reference](https://platform.openai.com/docs/api-reference/chat/create). For sampling-parameter guidance, see [full parameter details](/parasail-docs/api-reference/parameters).
+
+## Message roles
+
+Role
+
+Description
+
+`system`
+
+Sets the model's behavior and persona
+
+`user`
+
+The user's input
+
+`assistant`
+
+The model's previous response (for multi-turn conversations)
+
+## Response
+
+A successful request returns a `chat.completion` object. The response shape matches OpenAI:
+
+Field
+
+Description
+
+`id`
+
+Unique identifier for the completion
+
+`choices[].message.content`
+
+The generated text
+
+`choices[].finish_reason`
+
+Why generation stopped (`stop`, `length`, `tool_calls`)
+
+`usage`
+
+Prompt, completion, and total token counts
+
+See the [OpenAI response object reference](https://platform.openai.com/docs/api-reference/chat/object) for every field.
+
+## Streaming
+
+Set `stream: true` to receive tokens as they are generated. The response is a stream of server-sent events. Each event's data is a `chat.completion.chunk` object whose `choices[].delta` carries the incremental content; the stream ends with a `data: [DONE]` line.
+
+Handle three chunk shapes when consuming the stream:
+
+  * A chunk's `delta` may carry no `content`—for example, the first chunk typically carries only the assistant `role`. Read `delta.content` defensively.
+
+  * The last data chunk before `[DONE]` is a usage-only chunk: it has an empty `choices` list and a populated `usage` object with `prompt_tokens`, `completion_tokens`, and `total_tokens`. Parasail sends this chunk on every successful stream, whether or not you pass `stream_options: {"include_usage": true}`. It is a normal part of the stream, not an error—no retry or exception handling is needed for it—but guard `chunk.choices` before indexing so the empty list doesn't raise `IndexError`.
+
+  * Read `chunk.usage` independently of `chunk.choices`; both can be checked on the same chunk.
+
+
+
+
+## Error responses
+
+Errors use OpenAI-compatible status codes and a JSON body with an `error` object (`message`, `type`, `code`).
+
+Status Code
+
+Description
+
+`400`
+
+Malformed request—invalid JSON, missing required field, or unsupported parameter value
+
+`401`
+
+Missing or invalid API key
+
+`403`
+
+API key lacks access to the requested model or resource
+
+`404`
+
+Model or endpoint not found
+
+`429`
+
+Rate limit or quota exceeded—back off and retry
+
+`500`
+
+Internal server error—retry with exponential backoff
+
+## Chat completions vs text completions
+
+Parasail supports both endpoints:
+
+  * `/v1/chat/completions`—for dialog-based interactions (chatbots, assistants)
+
+  * `/v1/completions`—for single-prompt completion (translation, code generation, email drafting)
+
+
+
+
+## Model availability
+
+List the model IDs visible to your organization:
+
+Listing a model doesn't grant permission to run it: a Read-only key can list models but cannot run inference. The list also doesn't tell you whether a model supports tool calling, vision, or structured output. See the [model selection guide](/parasail-docs/guides/model-recommendations) before choosing a model for one of those tasks.
+
+## Next steps
+
+  * [Chat completions guide](/parasail-docs/guides/chat-completions)—messages, roles, base vs instruct models, chat templates
+
+  * [Tool/function calling guide](/parasail-docs/guides/tool-function-calling)—function calling tutorial
+
+  * [Structured output guide](/parasail-docs/guides/structured-output)—JSON-formatted responses
+
+  * [Parameters reference](/parasail-docs/api-reference/parameters)—sampling parameters in depth
+
+  * [Serverless overview](/parasail-docs/products/overview)—using third-party tools like Cline and AnythingLLM
+
+
+
+
+[PreviousAuthentication](/parasail-docs/api-reference/authentication)[NextResponses API](/parasail-docs/api-reference/responses-api)
+
+Last updated 17 days ago
+
+  * Endpoint compatibility matrix
+  * Endpoint
+  * Authentication
+  * Request
+  * Python (OpenAI SDK)
+  * cURL
+  * Request parameters
+  * Message roles
+  * Response
+  * Streaming
+  * Error responses
+  * Chat completions vs text completions
+  * Model availability
+  * Next steps
+
+
+
+Copy
+    
+    
+    import os
+    from openai import OpenAI
+    
+    client = OpenAI(
+        base_url="https://api.parasail.io/v1",
+        api_key=os.environ["PARASAIL_API_KEY"],
+    )
+    
+    response = client.chat.completions.create(
+        model="parasail-llama-32-3b-instruct",
+        messages=[
+            {"role": "system", "content": "You are a helpful assistant."},
+            {"role": "user", "content": "What is the capital of New York?"}
+        ],
+        max_completion_tokens=1024,
+        temperature=0.7
+    )
+    
+    print(response.choices[0].message.content)
+
+Copy
+    
+    
+    curl https://api.parasail.io/v1/chat/completions \
+      -H "Authorization: Bearer $PARASAIL_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "model": "parasail-llama-32-3b-instruct",
+        "messages": [
+          {"role": "system", "content": "You are a helpful assistant."},
+          {"role": "user", "content": "What is the capital of New York?"}
+        ],
+        "max_tokens": 1024,
+        "temperature": 0.7
+      }'
+
+Copy
+    
+    
+    {
+      "id": "chatcmpl-abc123",
+      "object": "chat.completion",
+      "created": 1727900000,
+      "model": "parasail-llama-32-3b-instruct",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Albany is the capital of New York."
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 24,
+        "completion_tokens": 9,
+        "total_tokens": 33
+      }
+    }
+
+Copy
+    
+    
+    stream = client.chat.completions.create(
+        model="parasail-llama-32-3b-instruct",
+        messages=[{"role": "user", "content": "Write a haiku about the sea."}],
+        stream=True,
+    )
+    
+    text = ""
+    usage = None
+    
+    for chunk in stream:
+        if chunk.usage is not None:
+            usage = chunk.usage
+        if not chunk.choices:
+            continue  # usage-only final chunk
+        delta = chunk.choices[0].delta
+        if delta.content:
+            text += delta.content
+            print(delta.content, end="", flush=True)
+    
+    print()
+    if usage is not None:
+        print(
+            f"Tokens: {usage.total_tokens} "
+            f"(prompt {usage.prompt_tokens}, completion {usage.completion_tokens})"
+        )
+
+Copy
+    
+    
+    curl https://api.parasail.io/v1/models \
+      -H "Authorization: Bearer $PARASAIL_API_KEY"
+

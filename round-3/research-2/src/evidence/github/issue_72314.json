@@ -1,0 +1,87 @@
+{
+  "url": "https://api.github.com/repos/vllm-project/vllm/issues/72314",
+  "repository_url": "https://api.github.com/repos/vllm-project/vllm",
+  "labels_url": "https://api.github.com/repos/vllm-project/vllm/issues/72314/labels{/name}",
+  "comments_url": "https://api.github.com/repos/vllm-project/vllm/issues/72314/comments",
+  "events_url": "https://api.github.com/repos/vllm-project/vllm/issues/72314/events",
+  "html_url": "https://github.com/vllm-project/vllm/issues/72314",
+  "id": 6836828011,
+  "node_id": "I_kwDOI7xefs8AAAABl4G3aw",
+  "number": 72314,
+  "title": "[Bug]: chat/Responses `top_logprobs` lists the sampled token instead of the k-th most likely token when sampling picks a token outside the top k",
+  "user": {
+    "login": "xinxuxin",
+    "id": 127476761,
+    "node_id": "U_kgDOB5kkGQ",
+    "avatar_url": "https://avatars.githubusercontent.com/u/127476761?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/xinxuxin",
+    "html_url": "https://github.com/xinxuxin",
+    "followers_url": "https://api.github.com/users/xinxuxin/followers",
+    "following_url": "https://api.github.com/users/xinxuxin/following{/other_user}",
+    "gists_url": "https://api.github.com/users/xinxuxin/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/xinxuxin/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/xinxuxin/subscriptions",
+    "organizations_url": "https://api.github.com/users/xinxuxin/orgs",
+    "repos_url": "https://api.github.com/users/xinxuxin/repos",
+    "events_url": "https://api.github.com/users/xinxuxin/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/xinxuxin/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 15,
+  "created_at": "2026-12-07T02:41:31Z",
+  "updated_at": "2026-12-22T09:58:31Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "CONTRIBUTOR",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### Your current environment\n\n`main` at 4de1ead663 (code path is backend-independent; reproduced at the serving-helper level on CPU).\n\n### 🐛 Describe the bug\n\nFor each output position the engine's logprobs entry holds the sampled token first, then ranks 1..k (`append_logprobs_for_next_position` in `vllm/logprobs.py`). When non-greedy sampling picks a token whose vocabulary rank is above k, the entry has k + 1 candidates: `{sampled (rank r > k), rank 1, ..., rank k}`.\n\n`/v1/chat/completions` (`_get_top_logprobs`, via `chat_top_logprobs_limit`) and `/v1/responses` (`_topk_logprobs`) keep the first k entries in that order, so they return `[sampled, rank 1, ..., rank k-1]`: the real k-th most likely token is dropped and a token that is not among the k most likely is listed. With `top_logprobs=1`, every non-argmax sample reports the sampled token as the single most likely token. The Rust chat path (`chat_top_logprob_entries`) and chat derender apply the same cut. `/v1/completions` is not affected: its legacy `logprobs` contract is \"up to logprobs + 1\" and includes the sampled token on purpose.\n\nThe OpenAI spec defines chat `top_logprobs` as the \"number of most likely tokens to return at each token position\" and the response field as \"List of the most likely tokens and their log probability, at this token position\"; Responses uses the same wording. `docs/serving/online_serving/renderer.md` currently documents the chat behaviour as \"keeps the first k\", which describes the mechanics but not the spec's meaning.\n\nWhy it matters: evaluation code that samples with temperature > 0 and reads `top_logprobs` (LLM-as-judge score distributions, calibration, classification by top-k) gets a wrong distribution whenever the sampled token falls outside the top k. Greedy decoding never hits it, so the existing parity tests (greedy) don't catch it.\n\nMinimal reproduction (uses the real engine helper to build one position for `top_logprobs=2` where sampling picked \"c\", the 3rd most likely token):\n\n```python\nfrom vllm.entrypoints.openai.chat_completion.serving import OpenAIServingChat\nfrom vllm.logprobs import append_logprobs_for_next_position, create_sample_logprobs\n\nlogprobs = create_sample_logprobs(flat_logprobs=False)\nappend_logprobs_for_next_position(\n    logprobs, token_ids=[30, 10, 20], logprobs=[-2.0, -0.5, -1.0],\n    decoded_tokens=[\"c\", \"a\", \"b\"], rank=3, num_logprobs=2,\n)\nserving = OpenAIServingChat.__new__(OpenAIServingChat)\nserving.return_tokens_as_token_ids = False\nout = serving._create_chat_logprobs(\n    token_ids=[30], top_logprobs=logprobs, tokenizer=None, num_output_top_logprobs=2\n)\nprint([t.token for t in out.content[0].top_logprobs])  # ['c', 'a']; expected ['a', 'b']\n```\n\nProposed fix: for chat and Responses, keep the candidates whose `rank <= top_logprobs` (at most `top_logprobs` of them), unchanged for `top_logprobs=-1` and `logprob_token_ids`; apply the same rule in chat derender, the generate derender output mode, and the Rust chat path so they stay in parity; leave completions as is. I have a branch with this change and regression tests for each path (Python +52/−30 non-test lines across the shared helper, chat, Responses, derender, scale-out, Rust, and the two doc sentences) and can open a PR if this direction is acceptable. Does changing the documented chat cut sound right to you, or is the sampled-first behaviour intended?\n\n### Before submitting a new issue...\n\n- [x] Make sure you already searched for relevant issues.\n\nSearched: `top_logprobs sampled`, `top_logprobs rank`, `top_logprobs most likely`, `chat_top_logprobs_limit`, `_topk_logprobs`. Related but different: #36746 (sampler-side dedup of a sampled token that is inside top k), #58680 (Rust repeated sampled token), #61141 (Responses `top_logprobs=-1`), #42259 (logprob semantics RFC), #59518 (introduced the shared chat cut and documented it).\n\nAI coding assistants were used to find and reproduce this; the reproduction and the spec wording were checked.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/vllm-project/vllm/issues/72314/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/vllm-project/vllm/issues/72314/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

@@ -1,0 +1,49 @@
+URL: https://docs.vllm.ai/en/stable/api/vllm/sampling_params/
+Type: HTML
+Pattern: logprobs\+1|most likely tokens|top_k = 0|min_p = 0.0|top_p = 1.0|temperature = 1.0 (6 matches in 58374 chars)
+
+--- Content ---
+
+49036:...s of specific label tokens.
+
+###  `` `logprobs = None` `class-attribute` `instance-attribute` ¶
+
+Number of log probabilities to return per output token. When set to `None`, no probability is returned. If set to a non-`None` value, the result includes the log probabilities of the specified number of most likely tokens, as well as the chosen tokens. Note that the implementation follows the OpenAI API: The API will always return the log probability of the sampled token, so there may be up to `logprobs+1` elements in the response. When set to -1, return all `vocab_size` log probabilities.
+
+###  `` `max_tokens = 16` `class-attribute` `instance-attribute` ¶
+
+Maximum number of tokens to generate per output sequence.
+
+###  `` `min_p = 0.0` `class-attribute` `instance-attribute` ¶
+
+Represents the minimum probability for a token to be considered, relative to the probability of the most likely token. Must be in [0, 1]. Set to 0 to disable this.
+
+###  `` `min_tokens = 0` `class-attribute` `instance-attribute` ¶
+
+Minimum number of tokens...
+--
+54779:... interval above the engine-level `--stream-interval`. Values below engine setting are clamped up to it. The first and final outputs are always emitted immediately.
+
+###  `` `structured_outputs = None` `class-attribute` `instance-attribute` ¶
+
+Parameters for configuring structured outputs.
+
+###  `` `temperature = 1.0` `class-attribute` `instance-attribute` ¶
+
+Controls the randomness of the sampling. Lower values make the model more deterministic, while higher values make the model more random. Zero means greedy sampling.
+
+###  `` `thinking_token_budget = None` `class-attribute` `instance-attribute` ¶
+
+Maximum number of tokens allowed for thinking operations.
+
+###  `` `top_k = 0` `class-attribute` `instance-attribute` ¶
+
+Controls the number of top tokens to consider. Set to 0 (or -1) to consider all tokens.
+
+###  `` `top_p = 1.0` `class-attribute` `instance-attribute` ¶
+
+Controls the cumulative probability of the top tokens to consider. Must be in (0, 1]. Set to 1 to consider all tokens.
+
+###  `` `trace_decode_token_ids = None` `class-attribute` `instance-attribute` ¶
+
+If provided, forces the engine to emit this predetermi...

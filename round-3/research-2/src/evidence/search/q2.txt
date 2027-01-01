@@ -1,0 +1,44 @@
+Search: OpenRouter top_logprobs sampled token normalization logprobs  [general via ddgs]
+Passed over: ddg_html: no results
+Found: 10 results
+
+1. OpenRouter · GitHub
+   /go/v1/AU9VMZViGOKLazekfAEj8graOMo85_FhdH4UCI82gh0eAPJ-FAtHR5NLUhe5t46jeGsaqh3XFGdaK8OLyVXSSOw00mk9oUlq26CxJp8lV-6RB8MmlFSoO_4JTTacTSRYYyPyqP84zpSW_WPOo_8rBZgb6q5ZGTOaGn_5OfWFBlQaooVZkjgH3iG9H6zTxbrMXSr4Mx_V1GBuVxL9o1P4fM8GTKRESFhXPd5VMZ4_m5P9XeGnAQ
+   …most likely tokens to return at each token position, each with an associated log probability. logprobs must be set to true if this parameter is used....
+
+2. Include sampled OpenRouter label logprob by NotXf1le · Pull Request #18 · NotXf1le/choosekit · GitHub
+   /go/v1/AU9VMZViGOKLazekfAEj8graOMo85_FhdH4UCI82hShSjVnkYHWjO6qE8sIcEOw39rPAk4SYJytxED3Quur42yFHos8r_7orCrjY9HuIbjRuTF5AhAgzYdOIrH8Ng9s7RjVMvfy3A65IXIQw-whpssApr-6z6qKCZTsUhCPIf3_EqnFLKhyqrF_PJa2_o9MWqp7M_q-FeBolb2o8Vx0vCQ
+   Include the sampled token's logprob when its choice label is absent from top_logprobs. Reject conflicting logprobs when the label appears in both places....
+
+3. openrouter package - github.com/revrost/go-openrouter - Go Packages
+   /go/v1/AU9VMZViGOKLazekfAEj8graOMo85_FhdH4UCI82hhecufls1F_yQ0TXpHZ8zky5hqQHRD-6fJ_yu0ekn470kvT5lR0Bfwi-z8D9Qf6bw_5YS7HYAWMjnSKF0GWPiXdmioAWQG_buw59Xn_mUI1b4TVwQiVytCjfR7BEQyAwU0tHDJ8xIrkZaD9Y0kXUrpx_u9Fv3ggl0F9Z9enr77KOj7ONAvCrBg
+   LogProbs bool json:"logprobs,omitempty" // TopLogProbs is an integer between 0 and 5 specifying the number of most likely tokens to return at each // token position, each with an…...
+
+4. Understanding LLM Logprobs. | Thinking Sand
+   /go/v1/AU9VMZViGOKLazekfAEj8graOMo85_FhdH4UCI82h1Jw_efK6UdIdbUgb3NAEis3W31JmmS2rPZFp7SRUApmu4ow3HQfTKI9cEDbrWQeaabQIbPvWMByAL_YCfbgh4IeuPadipKyVqzb9Wvau-9byawBmz0jOB8CerdzuRjCHJx-ukkplcnd0x-iBoiK8AgRXi3ecmWZW5vfrnIBHSFcJSAv5gwhtgTkLABoM9h_JRliAK1OoLxEpU_BDw
+   April 7, 2025 - Whether to return log probabilities of the output tokens or not. If true, returns the log probabilities of each output token returned in…...
+
+5. [BUG]: Chat completions `logprobs` / `top_logprobs` don't follow the OpenAI spec (`top_logprobs: 0` returns nothing, N returns up to N+1) · Issue #7917 · modular/modular · GitHub
+   /go/v1/AU9VMZViGOKLazekfAEj8graOMo85_FhdH4UCI82iZjaVEtffFvtsGYH7vP6JwVS_aeWb2BjHavLaXVAhkNNO2ckpiB779YeE5yRgtg8XOzOia1Y2kezqpVxlM0elEpHKqnuoMe6QO5MhCU9I_WdnIW2qpTAwuBlgHBfL0iBSD8TtrkdqUuVocuT2lYUC9vwhA_nNX83vknyp2Ce_iU-MQA
+   1 month ago - The sampled token is always added to the top-N dict. pipelines/lib/log_probabilities.py (~L228) does this for every request....
+
+6. Using logprobs
+   /go/v1/AU9VMZViGOKLazekfAEj8graOMo85_FhdH4UCI82isIxAhyg5ywJHXj2_c9fC1cpGlnBmQnORuQ5vMou_5ZbKcMeLJWQiRkLviQSvp7bCdhpLQ7Z8s9un22GgYWGvZ7PBXNwEe9iGs2sENL_Tpmp_dWsLZhosODb8jEcPx-OowHiHCxdcKqWrc0ui-wPXRIR4_msWzdPb6ff5j2GT4jIRQSwSpd0RjVIERh-Ebuiw_8C
+   December 20, 2023 - …tokens to return at each token position, each with an associated log probability. logprobs must be set to true if this parameter is used....
+
+7. Peek Inside Your LLM: Building a Token-Probability Analyzer with Ollama’s New logprobs | by Rafał Kędziorski | Medium
+   /go/v1/AU9VMZViGOKLazekfAEj8graOMo85_FhdH4UCI82jDLJ1C5HPFNqZPvKxn0xgDNmn_5r_c9EPkA1QxpLzIPiQIGJiQeqzLV2m2LoeYegcxmgIU_CNVZhvDnskyNBsRBmg6sqkjcD68FB3iuhA1febT6F5MQ_hiJCCeR-1DbBYMMMnb0173OW_dZ-dBJ7gTwfsMrOiDM9b8cVQgvOLjFmwHnx_ym90q5JhgK5751E8rx2T1nBfZ4jbZBmMGK0iYO4h0iujnXiMXpBT7BZfnc3DeG3T66PEn19GqkaNUD-9tfOquE5dx0MAp695kRGRDgFyvydKKhFc4EG
+   November 16, 2025 - To get human-friendly percentages for a subset of candidates, you can exponentiate and normalize those logprobs across the returned tokens....
+
+8. GitHub - josephgodwinkimani/openrouter-web: User-friendly LLM chat application that works with the OpenRouter API - currently only works with predefined free models · GitHub
+   /go/v1/AU9VMZViGOKLazekfAEj8graOMo85_FhdH4UCI82jc0s6iqGO9V6b1LvnsNuXT3V2itMDATa__Kv4-xniCeyJkKwqtIic0wE5O635NE4f2whszAf4LEgxGl5K6SEDk-E5mgrCQD3M2ITnsioOy2W8ErfM_PUOubUoCKsTjUO_SVKz8z8aQMtn64G9BkT0KbtB8QlBYEiPHTwACLPY3Nd6YyXUk6W3wI
+   Max Tokens: Maximum number of tokens to generate · Logprobs: Return log probabilities of output tokens...
+
+9. GitHub - justinchiu/openlogprobs: Extract full next-token probabilities via language model APIs · GitHub
+   /go/v1/AU9VMZViGOKLazekfAEj8graOMo85_FhdH4UCI82kIM19ysQcQyTCPZITej7e9J46VOQuq6qXSpTWYQdPm3szFZO4naTIkVc0ZaWea2Of_b8xyjOHn9WswQnJoF9Yy8GI5ubLXwLg32d6adx96YIQf8dWt5l1QPJSuKdDuX0U0_Z0gXU2GjOWLAOpH9L1dourNzlKk9v01EGi_8XAg
+   This allows us to estimate the probability of any token relative to the most likely token....
+
+10. LogProbs. LogProbs is one of the basic skills for… | by Sai Krishna Dammalapati | Medium
+   /go/v1/AU9VMZViGOKLazekfAEj8graOMo85_FhdH4UCI82kbJUUbFMSOQyPrJI3hfoh44Srka3BwwEi-1RGOCGWqxEr2O12FXQLiHQjS6KPugQWV0iOvY7ue8_0TulHh5E4e3px4TcjGefbW3G2Sf95gv0_HiEaBvtuNi3HVbzaxZuxV35eUpIznAVtMBe4CyyiQeV2z1vRjIL6gAq2xsvZdRXLWUg8DNaeNqB-5xQ5QY
+   March 21, 2025 - for idx, tops in enumerate(content.top_logprobs): · LogProbs LogProbs is one of the basic skills for a Prompt Engineer to have....
+

@@ -1,0 +1,99 @@
+{
+  "url": "https://api.github.com/repos/vllm-project/vllm/issues/77576",
+  "repository_url": "https://api.github.com/repos/vllm-project/vllm",
+  "labels_url": "https://api.github.com/repos/vllm-project/vllm/issues/77576/labels{/name}",
+  "comments_url": "https://api.github.com/repos/vllm-project/vllm/issues/77576/comments",
+  "events_url": "https://api.github.com/repos/vllm-project/vllm/issues/77576/events",
+  "html_url": "https://github.com/vllm-project/vllm/pull/77576",
+  "id": 7250307397,
+  "node_id": "PR_kwDOI7xefs8AAAABZ3Z7cA",
+  "number": 77576,
+  "title": "[Bugfix][Rust Frontend] List only the top_logprobs most likely tokens in chat logprobs",
+  "user": {
+    "login": "Baiiiiiiiiii",
+    "id": 94792611,
+    "node_id": "U_kgDOBaZrow",
+    "avatar_url": "https://avatars.githubusercontent.com/u/94792611?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Baiiiiiiiiii",
+    "html_url": "https://github.com/Baiiiiiiiiii",
+    "followers_url": "https://api.github.com/users/Baiiiiiiiiii/followers",
+    "following_url": "https://api.github.com/users/Baiiiiiiiiii/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Baiiiiiiiiii/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Baiiiiiiiiii/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Baiiiiiiiiii/subscriptions",
+    "organizations_url": "https://api.github.com/users/Baiiiiiiiiii/orgs",
+    "repos_url": "https://api.github.com/users/Baiiiiiiiiii/repos",
+    "events_url": "https://api.github.com/users/Baiiiiiiiiii/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Baiiiiiiiiii/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 5135047172,
+      "node_id": "LA_kwDOI7xefs8AAAABMhKaBA",
+      "url": "https://api.github.com/repos/vllm-project/vllm/labels/bug",
+      "name": "bug",
+      "color": "d73a4a",
+      "default": true,
+      "description": "Something isn't working",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 11025346078,
+      "node_id": "LA_kwDOI7xefs8AAAACkSluHg",
+      "url": "https://api.github.com/repos/vllm-project/vllm/labels/rust",
+      "name": "rust",
+      "color": "a83c09",
+      "default": false,
+      "description": "",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-24T16:00:18Z",
+  "updated_at": "2026-12-30T14:10:41Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "CONTRIBUTOR",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "active_lock_reason": null,
+  "draft": false,
+  "pull_request": {
+    "url": "https://api.github.com/repos/vllm-project/vllm/pulls/77576",
+    "html_url": "https://github.com/vllm-project/vllm/pull/77576",
+    "diff_url": "https://github.com/vllm-project/vllm/pull/77576.diff",
+    "patch_url": "https://github.com/vllm-project/vllm/pull/77576.patch",
+    "merged_at": null
+  },
+  "body": "\n\n### Motivation\n\nPart of #72314 (the Rust chat part; ayush-bothra's #76815 is the Python part).\n\nWith `top_logprobs = k`, the engine returns, per position, the sampled token first and then ranks 1 to k. When the sampled token ranks below the top k, the Rust chat formatter (`chat_top_logprob_entries`) still keeps the first k entries. So it lists the sampled token and drops rank k. For example, with `top_logprobs: 2` and the rank-3 token `C` sampled, the row is `[C, A, B]` and chat returns `[C, A]`, not `[A, B]`. OpenAI defines chat `top_logprobs` as the most likely tokens at each position. This needs non-greedy sampling, or greedy decoding where `logit_bias`, `allowed_token_ids`, penalties or `bad_words` change the pick, because logprobs are raw by default.\n\nIn #72314 the filer (xinxuxin) proposed the rule `rank <= top_logprobs` for chat, Responses, chat derender and the generate derender output mode, with completions unchanged. #76815 applies it to Python chat and Responses. The Rust Responses path already lists ranked candidates since #74875.\n\n### Modifications\n\n- `rust/src/server/src/routes/openai/utils/logprobs.rs`: after it drops the repeated sampled token, `chat_top_logprob_entries` keeps only tokens ranked within `top_logprobs`, still up to `top_logprobs`. The order stays the engine's, like `iter_chat_top_logprobs` in #76815: a sampled token that ranks within k stays first. A sampled token that is also a top-k candidate counts by its candidate rank. Its own rank can be higher, because the engine counts tied logits in it. Python's logprob dict keeps the candidate rank too. Rust Responses (#74875) lists the same tokens in rank order; chat keeps Python chat's order. `-1` (also what `logprob_token_ids` maps to) keeps every candidate, as before. The non-streaming, streaming and beam search chat paths all use this function.\n- One new unit test, with the exact engine rows for `top_logprobs = 2`.\n\n### Result\n\n| `top_logprobs: 2`, sampled token | main | this PR |\n|---|---|---|\n| `C`, rank 3 | `[C, A]` | `[A, B]` |\n| `B`, rank 2 | `[B, A]` | `[B, A]` |\n| `B`, rank-2 candidate, vocab rank 3 (tied) | `[B, A]` | `[B, A]` |\n| `C`, rank 3, with `top_logprobs: -1` | `[C, A, B]` | `[C, A, B]` |\n\nThe new test, with the same command on main 835655410c (new test only) and on this PR:\n\n```text\n$ cargo nextest run --manifest-path rust/Cargo.toml -p vllm-server --locked --no-fail-fast --build-jobs 4 chat_top_logprobs_keep_only\n\n# main 835655410c + the new test\n        FAIL [   0.026s] (1/1) vllm-server routes::openai::utils::logprobs::tests::chat_top_logprobs_keep_only_candidates_ranked_within_top_logprobs\n  left: [\"C\", \"A\"]\n right: [\"A\", \"B\"]\n     Summary [   0.075s] 1 test run: 0 passed, 1 failed, 990 skipped\n\n# this PR\n        PASS [   0.021s] (1/1) vllm-server routes::openai::utils::logprobs::tests::chat_top_logprobs_keep_only_candidates_ranked_within_top_logprobs\n     Summary [   0.027s] 1 test run: 1 passed, 990 skipped\n```\n\nOn this PR (9838b06398). Narrowed from `.buildkite/scripts/run-rust-frontend-cargo-ci.sh`, which runs them on `--workspace`:\n\n```text\n$ cargo nextest run --manifest-path rust/Cargo.toml -p vllm-text -p vllm-server -p vllm-cmd --locked --no-fail-fast --build-jobs 4\nSummary [  22.456s] 1332 tests run: 1332 passed, 1 skipped\n$ cargo clippy --manifest-path rust/Cargo.toml -p vllm-text -p vllm-server -p vllm-cmd --all-targets --all-features --locked -j 4 -- -D warnings   # ok\n$ cargo fmt --manifest-path rust/Cargo.toml --all -- --check   # ok\n```\n\nEnd to end on a CPU engine (Qwen/Qwen3-0.6B, engine code at main 835655410c): greedy, `top_logprobs: 2`, and `allowed_token_ids` set to the rank-4 token `Paris`, so the forced token ranks below the top 2:\n\n| Frontend | `top_logprobs` |\n|---|---|\n| Rust, main | `[Paris, The]` |\n| Rust, this PR | `[The, France]` |\n| Python, main | `[Paris, The]` |\n\n`The` and `France` are ranks 1 and 2 of the same position without `allowed_token_ids`.\n\nEach of these breaks fails at least one test: cutting before the rank filter, `<` instead of `<=`, applying the rank cut to `-1`, skipping the sampled entry the way Responses does (wrong order), dropping the dedupe, and using the sampled token's own rank when it is also a candidate.\n\nUpdate after bzsuni's review (05576d8499): `chat_top_logprob_entries` now checks an entry's own rank before the candidate lookup. The lookup scanned the row once for every distinct token, so `top_logprobs: -1` took time quadratic in the row length. The output is unchanged: on 50,000 random rows and six values of `top_logprobs`, it returns the same list as at 9838b06398. One position with 32,000 distinct tokens and `top_logprobs: -1`, with `vllm-server` built at opt-level 3 (median of 5 runs): main 4.7 ms, 9838b06398 1237 ms, this commit 3.9 ms. The three commands above pass on this commit too (1332 passed, 1 skipped), and each break above still fails a test.\n\n---\n\n### Details\n\n- Please merge this after #76815, so both frontends change together. Until then they differ only when the sampled token ranks below the top k.\n- The result matches `iter_chat_top_logprobs` in #76815 on the same engine rows as the unit test (the four rows of the table above), checked with its code at 65e4a028b9.\n- Derender needs the same rule and has to land together with #76815, or `test_chat_derender_matches_coupled_chat` fails. That is `vllm/renderers/online_derenderer.py`; I offered that change in #76815. The generate `output_mode: \"derender\"` path in `vllm/entrypoints/scale_out/token_in_token_out/serving.py` needs it too and is in no PR yet. The Rust frontend serves neither.\n- Docs: #76815 updates the chat sentence in `renderer.md`. This PR changes no docs.\n- The filer asked maintainers to confirm the `renderer.md` behaviour change. That is still open in #72314.\n- Not a duplicate. Other open PRs on this file: #73648 changes `chat_top_logprob_entries` to take a slice of entries for beam search with `allowed_token_ids`, so whichever lands second rebases. #68909, #75655 and #63607 change completions paths only.\n\nAI assistance (Claude) was used to write the fix, the test and this description. I reviewed every changed line and ran the tests above.\n\n---\n\n<details>\n<summary> Pull Request Checklist </summary>\n\n- [x] I used vLLM's `/pr-checklist` skill. (Mandatory for agents, optional for humans).\n- [x] AI assistance was used during the creation of this PR.\n\n- [x] **Design Fit:** Minimizes impact on core components, reuses existing functionality, and justifies added complexity.\n- [x] **Testing and Validation:** Validates the change and ensures any added tests are meaningful and reliable, with CI coverage or documented CI resource constraints and validation performed outside CI.\n- [x] **Code Quality and Style:** Keeps code and comments clear and concise, and updates relevant documentation and examples.\n- [x] **Pull Request Contents:** Includes a brief summary and relevant links, supports claims with evidence, explains root causes and implementation trade-offs, and follows the contributing guide.\n</details>\n\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/vllm-project/vllm/issues/77576/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/vllm-project/vllm/issues/77576/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null
+}

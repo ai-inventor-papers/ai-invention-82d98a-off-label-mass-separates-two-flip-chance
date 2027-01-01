@@ -1,0 +1,128 @@
+Search: Parasail inference engine vLLM version logprobs_mode max_logprobs top_logprobs  [general via exa]
+Passed over: ddg_html: no results; ddgs failed: DDGSException; marginalia failed: ReadTimeout
+Found: 10 results
+
+1. Parameters | Parasail
+   https://docs.parasail.io/parasail-docs/api-reference/parameters
+   Parameters | Parasail
+
+# Parameters
+
+Sampling parameters for the Parasail chat completions and text completions APIs.
+
+Parasail supports all parameters that vLLM supports. These parameters control the...
+
+2. vllm/sampling_params.py
+   https://github.com/vllm-project/vllm/blob/main/vllm/sampling_params.py
+   # vllm/sampling_params.py
+
+- Branch: main
+- Repository: vllm-project/vllm
+
+---
+
+```python
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+"""...
+
+3. [Sampler] Introduce logprobs mode for logging
+   https://github.com/vllm-project/vllm/pull/21398
+   # [Sampler] Introduce logprobs mode for logging
+
+- State: merged
+- Author: houseroad
+- Created: 2025-07-22T18:32:27Z
+- Updated: 2025-08-08T17:08:02Z
+- Repository: vllm-project/vllm
+- Number: #21398
+- ...
+
+4. logprobs - vLLM
+   https://docs.vllm.ai/en/latest/api/vllm/v1/engine/logprobs/
+   logprobs - vLLM
+
+# `` `vllm.v1.engine.logprobs` ¶
+
+Classes:
+
+- `LogprobsProcessor` – 
+
+## `` `LogprobsProcessor` `dataclass` ¶
+
+Methods:
+
+- `pop_prompt_logprobs` – 
+
+Pop and return all request prompt ...
+
+5. sampling_params - vLLM
+   https://docs.vllm.ai/en/latest/api/vllm/sampling_params/
+   sampling_params - vLLM
+
+# `` `vllm.sampling_params` ¶
+
+Sampling parameters for text generation.
+
+Classes:
+
+- `BeamSearchParams` – 
+
+Beam search parameters for text generation.
+- `RepetitionDetectionPa...
+
+6. Parasail (llmstxt/parasail_io_parasail-docs_llms-full_txt) | Context7
+   https://context7.com/llmstxt/parasail_io_parasail-docs_llms-full_txt
+   Parasail (llmstxt/parasail_io_parasail-docs_llms-full_txt) | Context7
+
+# Parasail
+
+https://docs.parasail.io/parasail-docs/llms-full.txt
+
+Parasail provides businesses with affordable, high-performance ...
+
+7. [Sampler] Support returning all logprobs or logits
+   https://github.com/vllm-project/vllm/pull/21792
+   # [Sampler] Support returning all logprobs or logits
+
+- State: merged
+- Author: 22quinn
+- Created: 2025-07-28T23:30:55Z
+- Updated: 2025-08-04T10:04:12Z
+- Repository: vllm-project/vllm
+- Number: #21792...
+
+8. [V1] Logprobs and prompt logprobs support by afeldman-nm · Pull Request #9880 · vllm-project/vllm · GitHub
+   https://github.com/vllm-project/vllm/pull/9880
+   [V1] Logprobs and prompt logprobs support by afeldman-nm · Pull Request #9880 · vllm-project/vllm · GitHub
+
+# [V1] Logprobs and prompt logprobs support - #9880
+
+Merged
+
+vllm-project:main vllm-project/...
+
+9. [Frontend] SamplingParams.logprobs_format: return logprobs as "objects" or "arrays"
+   https://github.com/vllm-project/vllm/pull/60915
+   # [Frontend] SamplingParams.logprobs_format: return logprobs as "objects" or "arrays"
+
+- State: open
+- Author: hao-aaron
+- Created: 2026-10-09T20:02:26Z
+- Updated: 2026-12-11T05:08:17Z
+- Repository: v...
+
+10. tests/v1/sample/test_logprobs.py
+   https://github.com/vllm-project/vllm/blob/main/tests/v1/sample/test_logprobs.py
+   # tests/v1/sample/test_logprobs.py
+
+- Branch: main
+- Repository: vllm-project/vllm
+
+---
+
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+
+imp...
+

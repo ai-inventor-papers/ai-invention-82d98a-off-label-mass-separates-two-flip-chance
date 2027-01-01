@@ -1,0 +1,397 @@
+{
+  "valid": true,
+  "file_errors": [],
+  "schema_errors": [],
+  "content_warnings": [],
+  "files_found": {
+    "research_out.json": {
+      "exists": true,
+      "path": "research_out.json",
+      "source_count": 37,
+      "size": 80557
+    }
+  },
+  "source_count": 37,
+  "checked_at": "2027-01-01T14:28:51.186702+00:00",
+  "passage_check_scope": "Case/whitespace-normalized text occurrence at the page read (fetch_url when set), with archive fallback. Not claim entailment, locator verification, or author/year verification. status=error means unverified, not a misquotation; status=not_checked means the checker did not answer, which is not a verdict on the source.",
+  "passages": [
+    {
+      "source_index": 2,
+      "source_url": "https://openrouter.ai/docs/api_reference/parameters",
+      "quote": "An integer between 0 and 20 specifying the number of most likely tokens to return at each token position, each with an associated log probability. logprobs must be set to true if this parameter is used.",
+      "locator": "Top Logprobs section",
+      "status": "valid",
+      "context": "...lities of each output token returned. ## top logprobs * key: `top_logprobs` * optional, **integer** an integer between 0 and 20 specifying the number of most likely tokens to return at each token position, each with an associated log probability. logprobs must be set to true if this parameter is used. ## response format * key: `response_format` * optional, **map** forces the model to produce specifi...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 4,
+      "source_url": "https://openrouter.ai/docs/api_reference/overview",
+      "quote": "This means that `choices` is always an array, even if the model only returns one completion.",
+      "locator": "CompletionsResponse format paragraph",
+      "status": "valid",
+      "context": "...roviders to comply with the [openai chat api](https://platform.openai.com/docs/api-reference/chat). this means that `choices` is always an array, even if the model only returns one completion. each choice will contain a `delta` property if a stream was requested and a `message` property othe...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 7,
+      "source_url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create.md",
+      "quote": "An integer between 0 and 20 specifying the maximum number of most likely tokens to return at each token position, each with an associated log probability. In some cases, the number of returned tokens may be fewer than requested. `logprobs` must be set to `true` if this parameter is used.",
+      "locator": "Request body: top_logprobs field",
+      "status": "valid",
+      "context": "...type of the custom tool. always `custom`. \\- `\"custom\"` \\- `top_logprobs: optional integer or null` an integer between 0 and 20 specifying the maximum number of most likely tokens to return at each token position, each with an associated log probability. in some cases, the number of returned tokens may be fewer than requested. `logprobs` must be set to `true` if this parameter is used. `minimum: 0`, `maximum: 20` \\- `top_p: optional number or null (default: 1)` an alternative to samp...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 7,
+      "source_url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create.md",
+      "quote": "The log probability of this token, if it is within the top 20 most likely tokens. Otherwise, the value `-9999.0` is used to signify that the token is very unlikely.",
+      "locator": "Response: ChatCompletionChoiceLogprobs content/refusal and top item logprob field description",
+      "status": "valid",
+      "context": "...presentation. can be `null` if there is no bytes representation for the token. \\- `logprob: number` the log probability of this token, if it is within the top 20 most likely tokens. otherwise, the value `-9999.0` is used to signify that the token is very unlikely. \\- `top_logprobs: array of object { token, bytes, logprob }` list of the most likely tokens and the...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 7,
+      "source_url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create.md",
+      "quote": "List of the most likely tokens and their log probability, at this token position. The number of entries may be fewer than the requested `top_logprobs`.",
+      "locator": "Response: top_logprobs array description",
+      "status": "valid",
+      "context": "...gnify that the token is very unlikely. \\- `top_logprobs: array of object { token, bytes, logprob }` list of the most likely tokens and their log probability, at this token position. the number of entries may be fewer than the requested `top_logprobs`. \\- `token: string` the token. \\- `bytes: array of number or null` a list of integers representing t...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 8,
+      "source_url": "https://docs.vllm.ai/en/stable/configuration/engine_args/",
+      "quote": "The default value comes the default for the OpenAI Chat Completions API. -1 means no cap, i.e. all (output_length * vocab_size) logprobs are allowed to be returned and it may cause OOM.",
+      "locator": "--max-logprobs option section",
+      "status": "valid",
+      "context": "...ingparams`](../../api/vllm/sampling_params/#vllm.sampling_params.samplingparams \" samplingparams\"). the default value comes the default for the openai chat completions api. -1 means no cap, i.e. all (output_length * vocab_size) logprobs are allowed to be returned and it may cause oom. default: `20` #### `--logprobs-mode`¶ possible choices: `processed_logits`, `processed_logprobs`, `...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 8,
+      "source_url": "https://docs.vllm.ai/en/stable/configuration/engine_args/",
+      "quote": "Raw means the values before applying any logit processors, like bad words. Processed means the values after applying all processors, including temperature and top_k/top_p.",
+      "locator": "--logprobs-mode option section",
+      "status": "valid",
+      "context": "...gprobs. supported mode: 1) raw_logprobs, 2) processed_logprobs, 3) raw_logits, 4) processed_logits. raw means the values before applying any logit processors, like bad words. processed means the values after applying all processors, including temperature and top_k/top_p. note: for prompt_logprobs, processed__and raw__ yield identical results because prompt tokens do no...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 9,
+      "source_url": "https://docs.vllm.ai/en/stable/api/vllm/sampling_params/",
+      "quote": "Number of log probabilities to return per output token. When set to `None`, no probability is returned. If set to a non-`None` value, the result includes the log probabilities of the specified number of most likely tokens, as well as the chosen tokens. Note that the implementation follows the OpenAI API: The API will always return the log probability of the sampled token, so there may be up to `logprobs+1` elements in the response. When set to -1, return all `vocab_size` log probabilities.",
+      "locator": "logprobs class attribute entry",
+      "status": "valid",
+      "context": "...ilities of specific label tokens. ### `` `logprobs = none` `class-attribute` `instance-attribute` ¶ number of log probabilities to return per output token. when set to `none`, no probability is returned. if set to a non-`none` value, the result includes the log probabilities of the specified number of most likely tokens, as well as the chosen tokens. note that the implementation follows the openai api: the api will always return the log probability of the sampled token, so there may be up to `logprobs+1` elements in the response. when set to -1, return all `vocab_size` log probabilities. ### `` `max_tokens = 16` `class-attribute` `instance-attribute` ¶ maximum number of tokens to gener...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 10,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/v1/worker/gpu/sample/logprob.py",
+      "quote": "Ids of the `k` largest logits in each row, largest first.",
+      "locator": "function _topk_token_ids docstring",
+      "status": "valid",
+      "context": "...block_size, ) return logprobs def _topk_token_ids(logits: torch.tensor, k: int) -> torch.tensor: \"\"\"ids of the `k` largest logits in each row, largest first. `k` is the largest number of logprobs any request in the batch asks for, and `torch.topk` orders ti...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 10,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/v1/worker/gpu/sample/logprob.py",
+      "quote": "# Fast path: no request asked for custom logprob_token_ids.\n        logprob_token_ids = sampled_token_ids.unsqueeze(-1)\n        if num_logprobs > 0:\n            topk_indices = _topk_token_ids(logits, num_logprobs)\n            logprob_token_ids = torch.cat((logprob_token_ids, topk_indices), dim=1)",
+      "locator": "function compute_topk_scores, fast path max_per_req_token_ids == 0",
+      "status": "valid",
+      "context": "...sors: assert num_logprobs >= 0 batch_size, vocab_size = logits.shape if max_per_req_token_ids == 0: # fast path: no request asked for custom logprob_token_ids. logprob_token_ids = sampled_token_ids.unsqueeze(-1) if num_logprobs > 0: topk_indices = _topk_token_ids(logits, num_logprobs) logprob_token_ids = torch.cat((logprob_token_ids, topk_indices), dim=1) if logits_mode: scores = logits.gather(-1, logprob_token_ids).to(torch.float32) else: scores = comp...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 10,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/v1/worker/gpu/sample/logprob.py",
+      "quote": "# Column 0: always the sampled token, always valid.\n    sampled = tl.load(sampled_token_ids_ptr + batch_idx)\n    tl.store(out_token_ids_ptr + batch_idx * out_token_ids_stride, sampled)\n    tl.store(out_valid_mask_ptr + batch_idx * out_valid_mask_stride, 1)",
+      "locator": "kernel _fill_logprob_token_ids_kernel, column 0 initialization",
+      "status": "valid",
+      "context": "...oken_ids_stride, num_topk: tl.constexpr, padded_cols: tl.constexpr, ): batch_idx = tl.program_id(0) # column 0: always the sampled token, always valid. sampled = tl.load(sampled_token_ids_ptr + batch_idx) tl.store(out_token_ids_ptr + batch_idx * out_token_ids_stride, sampled) tl.store(out_valid_mask_ptr + batch_idx * out_valid_mask_stride, 1) req_state_idx = tl.load(expanded_idx_mapping_ptr + batch_idx) num_custom = tl.load(num_per_req_toke...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 11,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/v1/worker/gpu/sample/sampler.py",
+      "quote": "logprobs_tensors = compute_topk_scores(\n                logits,\n                num_logprobs,\n                sampled,\n                cu_num_logits,\n                logprob_token_ids_state=self.logprob_token_ids_state,\n                expanded_idx_mapping=input_batch.expanded_idx_mapping,\n                max_per_req_token_ids=max_per_req_token_ids,\n                logits_mode=self.logprobs_mode in (\"raw_logits\", \"processed_logits\"),",
+      "locator": "Sampler.__call__ compute_topk_scores call",
+      "status": "valid",
+      "context": "...] != idx_mapping_np.shape[0] cu_num_logits = cu_num_logits_np.tolist() if expanded_logits else none logprobs_tensors = compute_topk_scores( logits, num_logprobs, sampled, cu_num_logits, logprob_token_ids_state=self.logprob_token_ids_state, expanded_idx_mapping=input_batch.expanded_idx_mapping, max_per_req_token_ids=max_per_req_token_ids, logits_mode=self.logprobs_mode in (\"raw_logits\", \"processed_logits\"), ) else: logprobs_tensors = none # 1 sampled token per request, except chunked-prefill requests # (s...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 12,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/v1/worker/gpu/sample/states.py",
+      "quote": "num_logprobs = sampling_params.logprobs\n        if num_logprobs is None:\n            num_logprobs = NO_LOGPROBS\n        elif num_logprobs == -1:\n            num_logprobs = self.vocab_size",
+      "locator": "SamplingStates request-state setup: num_logprobs assignment",
+      "status": "valid",
+      "context": "... seed is none: seed = np.random.randint(_np_int64_min, _np_int64_max) self.seeds.np[req_idx] = seed num_logprobs = sampling_params.logprobs if num_logprobs is none: num_logprobs = no_logprobs elif num_logprobs == -1: num_logprobs = self.vocab_size self.num_logprobs[req_idx] = num_logprobs return temperature != 0.0 and ( temperature != 1.0 or min...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 13,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/logprobs.py",
+      "quote": "# We do not need a special case for the sampled token\n    # being in the topk, since inserting duplicated data\n    # into a dictionary twice is the same as doing it once.\n    topk_ranks = range(1, num_logprobs + 1)\n    ranks = itertools.chain((rank,), topk_ranks)",
+      "locator": "append_logprobs_for_next_position",
+      "status": "valid",
+      "context": "...: \"\"\"appends logprobs for the next position.\"\"\" if num_logprobs == -1: num_logprobs = len(logprobs) # we do not need a special case for the sampled token # being in the topk, since inserting duplicated data # into a dictionary twice is the same as doing it once. topk_ranks = range(1, num_logprobs + 1) ranks = itertools.chain((rank,), topk_ranks) if isinstance(request_logprobs, flatlogprobs): request_logprobs.append_fast(token_ids, logprobs, ra...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 14,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/v1/engine/logprobs.py",
+      "quote": "\"\"\"Appends `[n, S]` engine rows, cut to the requested width, with the\n        `[n]` ranks of their sampled tokens.\"\"\"",
+      "locator": "_append_rows docstring",
+      "status": "valid",
+      "context": "...: int, token_ids: np.ndarray, logprobs: np.ndarray, ranks: np.ndarray, detokenize: bool, ) -> none: \"\"\"appends `[n, s]` engine rows, cut to the requested width, with the `[n]` ranks of their sampled tokens.\"\"\" width = token_ids.shape[1] if num_logprobs == -1 else num_logprobs + 1 token_ids, logprobs = token_...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 14,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/v1/engine/logprobs.py",
+      "quote": "width = token_ids.shape[1] if num_logprobs == -1 else num_logprobs + 1\n        token_ids, logprobs = token_ids[:, :width], logprobs[:, :width]",
+      "locator": "_append_rows width cut",
+      "status": "valid",
+      "context": "... `[n, s]` engine rows, cut to the requested width, with the `[n]` ranks of their sampled tokens.\"\"\" width = token_ids.shape[1] if num_logprobs == -1 else num_logprobs + 1 token_ids, logprobs = token_ids[:, :width], logprobs[:, :width] decoded = ( self._decode_rows(token_ids, container) if detokenize and self.tokenizer is not none el...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 15,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/sampling_params.py",
+      "quote": "\"\"\"Number of log probabilities to return per output token. When set to\n    `None`, no probability is returned. If set to a non-`None` value, the\n    result includes the log probabilities of the specified number of most\n    likely tokens, as well as the chosen tokens. Note that the implementation\n    follows the OpenAI API: The API will always return the log probability of\n    the sampled token, so there may be up to `logprobs+1` elements in the\n    response. When set to -1, return all `vocab_size` log probabilities.\"\"\"",
+      "locator": "SamplingParams.logprobs docstring",
+      "status": "valid",
+      "context": "... per output sequence before eos or `stop_token_ids` can be generated\"\"\" logprobs: int | none = none \"\"\"number of log probabilities to return per output token. when set to `none`, no probability is returned. if set to a non-`none` value, the result includes the log probabilities of the specified number of most likely tokens, as well as the chosen tokens. note that the implementation follows the openai api: the api will always return the log probability of the sampled token, so there may be up to `logprobs+1` elements in the response. when set to -1, return all `vocab_size` log probabilities.\"\"\" prompt_logprobs: int | none = none \"\"\"number of log probabilities to return per prompt token. when ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 16,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/config/model.py",
+      "quote": "max_logprobs: int = Field(default=20, ge=-1)\n    \"\"\"Maximum number of log probabilities to return when `logprobs` is\n    specified in `SamplingParams`. The default value comes the default for the\n    OpenAI Chat Completions API. -1 means no cap, i.e. all (output_length *\n    vocab_size) logprobs are allowed to be returned and it may cause OOM.\"\"\"\n    logprobs_mode: LogprobsMode = \"raw_logprobs\"\n    \"\"\"Indicates the content returned in the logprobs and prompt_logprobs.\n    Supported mode:\n    1) raw_logprobs, 2) processed_logprobs, 3) raw_logits, 4) processed_logits.\n    Raw means the values before applying any logit processors, like bad words.\n    Processed means the values after applying all processors, including\n    temperature and top_k/top_p.\n    Note: for prompt_logprobs, processed_* and raw_* yield identical results\n    because prompt tokens do not go through sampling processors.\n    \"\"\"",
+      "locator": "ModelConfig max_logprobs and logprobs_mode fields/docstrings",
+      "status": "valid",
+      "context": "...pling_mask: bool = false \"\"\"whether to return the post-processing token support for each sample.\"\"\" max_logprobs: int = field(default=20, ge=-1) \"\"\"maximum number of log probabilities to return when `logprobs` is specified in `samplingparams`. the default value comes the default for the openai chat completions api. -1 means no cap, i.e. all (output_length * vocab_size) logprobs are allowed to be returned and it may cause oom.\"\"\" logprobs_mode: logprobsmode = \"raw_logprobs\" \"\"\"indicates the content returned in the logprobs and prompt_logprobs. supported mode: 1) raw_logprobs, 2) processed_logprobs, 3) raw_logits, 4) processed_logits. raw means the values before applying any logit processors, like bad words. processed means the values after applying all processors, including temperature and top_k/top_p. note: for prompt_logprobs, processed_* and raw_* yield identical results because prompt tokens do not go through sampling processors. \"\"\" use_fp64_gumbel: bool = false \"\"\"whether to use fp64 (instead of fp32) random noise for gumbel-max ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 17,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/entrypoints/generate/base/serving.py",
+      "quote": "\"\"\"How many of a position's logprob candidates `/v1/chat/completions`\n    returns, in the engine's order (sampled token first): the first\n    `top_logprobs`, none when it is unset, and all of them (`None`) for\n    `top_logprobs=-1` or `logprob_token_ids` (`return_all`). Shared with\n    chat derender so the two cannot drift.\"\"\"",
+      "locator": "chat_top_logprobs_limit docstring",
+      "status": "valid",
+      "context": "...ut def chat_top_logprobs_limit( top_logprobs: int | none, return_all: bool = false ) -> int | none: \"\"\"how many of a position's logprob candidates `/v1/chat/completions` returns, in the engine's order (sampled token first): the first `top_logprobs`, none when it is unset, and all of them (`none`) for `top_logprobs=-1` or `logprob_token_ids` (`return_all`). shared with chat derender so the two cannot drift.\"\"\" if return_all or top_logprobs == -1: return none return top_logprobs or 0 def completion_top_logpro...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 18,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/entrypoints/openai/chat_completion/protocol.py",
+      "quote": "class ChatCompletionLogProb(OpenAIBaseModel):\n    token: str\n    logprob: float = -9999.0\n    bytes: list[int] | None = None\n\n\nclass ChatCompletionLogProbsContent(ChatCompletionLogProb):\n    # Workaround: redefine fields name cache so that it's not\n    # shared with the super class.\n    field_names: ClassVar[set[str] | None] = None\n    top_logprobs: list[ChatCompletionLogProb] = Field(default_factory=list)",
+      "locator": "ChatCompletionLogProb and ChatCompletionLogProbsContent classes",
+      "status": "valid",
+      "context": "...a = handler(self) if len(data.get(\"tool_calls\", [])) == 0: data.pop(\"tool_calls\", none) return data class chatcompletionlogprob(openaibasemodel): token: str logprob: float = -9999.0 bytes: list[int] | none = none class chatcompletionlogprobscontent(chatcompletionlogprob): # workaround: redefine fields name cache so that it's not # shared with the super class. field_names: classvar[set[str] | none] = none top_logprobs: list[chatcompletionlogprob] = field(default_factory=list) class chatcompletionlogprobs(openaibasemodel): content: list[chatcompletionlogprobscontent] | none ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 18,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/entrypoints/openai/chat_completion/protocol.py",
+      "quote": "# Default sampling parameters for chat completion requests\n    _DEFAULT_SAMPLING_PARAMS: ClassVar[dict] = {\n        \"repetition_penalty\": 1.0,\n        \"presence_penalty\": 0.0,\n        \"frequency_penalty\": 0.0,\n        \"temperature\": 1.0,\n        \"top_p\": 1.0,\n        \"top_k\": 0,\n        \"min_p\": 0.0,\n    }",
+      "locator": "ChatCompletionRequest._DEFAULT_SAMPLING_PARAMS",
+      "status": "valid",
+      "context": "...utput_tokens_param=max_output_tokens_param, return_token_offsets=bool(self.return_token_offsets), ) # default sampling parameters for chat completion requests _default_sampling_params: classvar[dict] = { \"repetition_penalty\": 1.0, \"presence_penalty\": 0.0, \"frequency_penalty\": 0.0, \"temperature\": 1.0, \"top_p\": 1.0, \"top_k\": 0, \"min_p\": 0.0, } def to_beam_search_params( self, max_tokens: int, default_sampling_params: dict ) -> beamsearchpara...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 18,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/entrypoints/openai/chat_completion/protocol.py",
+      "quote": "logprobs=(\n                self.top_logprobs\n                if self.logprobs and not self.logprob_token_ids\n                else None\n            ),",
+      "locator": "ChatCompletionRequest.to_sampling_params logprobs/logprob_token_ids mapping",
+      "status": "valid",
+      "context": "...ams, watermarking=self.watermarking, seed=self.seed, stop=self.stop, stop_token_ids=stop_token_ids, logprobs=( self.top_logprobs if self.logprobs and not self.logprob_token_ids else none ), prompt_logprobs=prompt_logprobs, logprob_token_ids=self.logprob_token_ids or none, ignore_eos=self....",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 19,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/entrypoints/openai/chat_completion/serving.py",
+      "quote": "def _get_top_logprobs(\n        self,\n        logprobs: dict[int, Logprob],\n        top_logprobs: int | None,\n        tokenizer: TokenizerLike | None,\n        should_return_as_token_id: bool,\n        return_all: bool = False,\n    ) -> list[ChatCompletionLogProb]:\n        return [\n            ChatCompletionLogProb(\n                token=(\n                    token := self._get_decoded_token(\n                        p[1],\n                        p[0],\n                        tokenizer,\n                        return_as_token_id=should_return_as_token_id,\n                    )\n                ),\n                logprob=max(p[1].logprob, -9999.0),\n                bytes=list(token.encode(\"utf-8\", errors=\"replace\")),\n            )\n            for p in itertools.islice(\n                logprobs.items(), chat_top_logprobs_limit(top_logprobs, return_all)\n            )\n        ]",
+      "locator": "_get_top_logprobs islice and clamp",
+      "status": "valid",
+      "context": "...t_token_ids, finish_reason=choice.finish_reason, is_streaming=false, delta=false, ) return response def _get_top_logprobs( self, logprobs: dict[int, logprob], top_logprobs: int | none, tokenizer: tokenizerlike | none, should_return_as_token_id: bool, return_all: bool = false, ) -> list[chatcompletionlogprob]: return [ chatcompletionlogprob( token=( token := self._get_decoded_token( p[1], p[0], tokenizer, return_as_token_id=should_return_as_token_id, ) ), logprob=max(p[1].logprob, -9999.0), bytes=list(token.encode(\"utf-8\", errors=\"replace\")), ) for p in itertools.islice( logprobs.items(), chat_top_logprobs_limit(top_logprobs, return_all) ) ] def _create_chat_logprobs( self, token_ids: genericsequence[int], top_logprobs: genericsequence[dic...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 19,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/entrypoints/openai/chat_completion/serving.py",
+      "quote": "step_token = step_top_logprobs[token_id]\n                step_decoded = step_token.decoded_token\n\n                logprobs_content.append(\n                    ChatCompletionLogProbsContent(\n                        token=self._get_decoded_token(\n                            step_token,\n                            token_id,\n                            tokenizer,\n                            should_return_as_token_id,\n                        ),\n                        logprob=max(step_token.logprob, -9999.0),\n                        bytes=(\n                            None\n                            if step_decoded is None\n                            else list(step_decoded.encode(\"utf-8\", errors=\"replace\"))\n                        ),",
+      "locator": "_create_chat_logprobs present-token branch, step_token lookup and content/top building",
+      "status": "valid",
+      "context": "...pletionlogprobscontent( token=token, bytes=list(token.encode(\"utf-8\", errors=\"replace\")), ) ) else: step_token = step_top_logprobs[token_id] step_decoded = step_token.decoded_token logprobs_content.append( chatcompletionlogprobscontent( token=self._get_decoded_token( step_token, token_id, tokenizer, should_return_as_token_id, ), logprob=max(step_token.logprob, -9999.0), bytes=( none if step_decoded is none else list(step_decoded.encode(\"utf-8\", errors=\"replace\")) ), top_logprobs=self._get_top_logprobs( step_top_logprobs, num_output_top_logprobs, tokenizer, should_...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 20,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/entrypoints/openai/chat_completion/api_router.py",
+      "quote": "if isinstance(generator, ErrorResponse):\n        return JSONResponse(\n            content=generator.model_dump(), status_code=generator.error.code\n        )\n\n    elif isinstance(generator, ChatCompletionResponse):\n        return JSONResponse(\n            content=generator.model_dump(),\n            headers=metrics_header(metrics_header_format),\n        )",
+      "locator": "create_chat_completion ErrorResponse and ChatCompletionResponse JSONResponse model_dump branches",
+      "status": "valid",
+      "context": "...pport chat completions api\") generator = await handler.create_chat_completion(request, raw_request) if isinstance(generator, errorresponse): return jsonresponse( content=generator.model_dump(), status_code=generator.error.code ) elif isinstance(generator, chatcompletionresponse): return jsonresponse( content=generator.model_dump(), headers=metrics_header(metrics_header_format), ) args = getattr(raw_request.app.state, \"args\", none) keep_alive_interval = getattr(args, \"sse_keep_a...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 23,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.9.2/vllm/v1/sample/sampler.py",
+      "quote": "# NOTE(woosuk): Use the original logits (before any penalties or\n        # temperature scaling) for the top-k logprobs.\n        # This is different from the V0 sampler, which uses the logits that\n        # is used for sampling (after penalties and temperature scaling).\n        # TODO(rob): provide option for logprobs post sampling.\n        # See https://vllm-dev.slack.com/archives/C07UUL8E61Z/p1735907856007919 # noqa: E501",
+      "locator": "Sampler.forward NOTE on original logits",
+      "status": "valid",
+      "context": "...) def forward( self, logits: torch.tensor, sampling_metadata: samplingmetadata, ) -> sampleroutput: # note(woosuk): use the original logits (before any penalties or # temperature scaling) for the top-k logprobs. # this is different from the v0 sampler, which uses the logits that # is used for sampling (after penalties and temperature scaling). # todo(rob): provide option for logprobs post sampling. # see https://vllm-dev.slack.com/archives/c07uul8e61z/p1735907856007919 # noqa: e501 num_logprobs = sampling_metadata.max_num_logprobs if num_logprobs is not none: raw_logprobs = self....",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 23,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.9.2/vllm/v1/sample/sampler.py",
+      "quote": "# Concatenate together with the topk.\n        indices = torch.cat((token_ids, topk_indices), dim=1)\n        logprobs = torch.cat((token_logprobs, topk_logprobs), dim=1)",
+      "locator": "Sampler.gather_logprobs concatenation of sampled then topk",
+      "status": "valid",
+      "context": "...en_ids) # compute the ranks of the actual token. token_ranks = (logprobs >= token_logprobs).sum(-1) # concatenate together with the topk. indices = torch.cat((token_ids, topk_indices), dim=1) logprobs = torch.cat((token_logprobs, topk_logprobs), dim=1) # use int32 to reduce the tensor size. indices = indices.to(torch.int32) return logprobstensors(ind...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 24,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.9.2/vllm/entrypoints/openai/serving_chat.py",
+      "quote": "def _get_top_logprobs(\n            self, logprobs: dict[int, Logprob], top_logprobs: Optional[int],\n            tokenizer: AnyTokenizer,\n            should_return_as_token_id: bool) -> list[ChatCompletionLogProb]:\n        return [\n            ChatCompletionLogProb(token=(token := self._get_decoded_token(\n                p[1],\n                p[0],\n                tokenizer,\n                return_as_token_id=should_return_as_token_id)),\n                                  logprob=max(p[1].logprob, -9999.0),\n                                  bytes=list(\n                                      token.encode(\"utf-8\", errors=\"replace\")))\n            for i, p in enumerate(logprobs.items())\n            if top_logprobs and i < top_logprobs\n        ]",
+      "locator": "OpenAIServingChat._get_top_logprobs first-k enumerate filter",
+      "status": "valid",
+      "context": "...robs(final_res.prompt_logprobs), kv_transfer_params=final_res.kv_transfer_params, ) return response def _get_top_logprobs( self, logprobs: dict[int, logprob], top_logprobs: optional[int], tokenizer: anytokenizer, should_return_as_token_id: bool) -> list[chatcompletionlogprob]: return [ chatcompletionlogprob(token=(token := self._get_decoded_token( p[1], p[0], tokenizer, return_as_token_id=should_return_as_token_id)), logprob=max(p[1].logprob, -9999.0), bytes=list( token.encode(\"utf-8\", errors=\"replace\"))) for i, p in enumerate(logprobs.items()) if top_logprobs and i < top_logprobs ] def _create_chat_logprobs( self, token_ids: genericsequence[int], top_logprobs: genericsequence[opt...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 25,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/pulls/21398",
+      "quote": "So we can specify logprobs mode to log different content in the logprobs in the response.",
+      "locator": "Body, Purpose paragraph",
+      "status": "valid",
+      "context": "...ation update, such as updating `supported_models.md` and `examples` for a new model.\\n\\n## purpose\\nso we can specify logprobs mode to log different content in the logprobs in the response.\\nwe have four modes supported at this moment, \\\"raw_logprobs\\\", \\\"processed_logprobs\\\", \\\"raw_logit...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 26,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/issues/9453",
+      "quote": "I would like vLLM's logprob to be consistent with OpenAI's behavior because logprob should reflect the ideal probability of a token being sampled, independent of the sampling parameters.",
+      "locator": "Body, bug description opening paragraph",
+      "status": "valid",
+      "context": "...s are set, the logprob of the next token under the same context remains unchanged in openai.\\r\\n\\r\\ni would like vllm's logprob to be consistent with openai's behavior because logprob should reflect the ideal probability of a token being sampled, independent of the sampling parameters. additionally, when setting `top_p: 0.0001`, only the first token in `top_logprobs` is correct, whil...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 27,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/issues/72314",
+      "quote": "For each output position the engine's logprobs entry holds the sampled token first, then ranks 1..k (`append_logprobs_for_next_position` in `vllm/logprobs.py`).",
+      "locator": "Body, Describe the bug first paragraph",
+      "status": "valid",
+      "context": "...s backend-independent; reproduced at the serving-helper level on cpu).\\n\\n### 🐛 describe the bug\\n\\nfor each output position the engine's logprobs entry holds the sampled token first, then ranks 1..k (`append_logprobs_for_next_position` in `vllm/logprobs.py`). when non-greedy sampling picks a token whose vocabulary rank is above k, the entry has k + 1 candid...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 27,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/issues/72314",
+      "quote": "`/v1/chat/completions` (`_get_top_logprobs`, via `chat_top_logprobs_limit`) and `/v1/responses` (`_topk_logprobs`) keep the first k entries in that order, so they return `[sampled, rank 1, ..., rank k-1]`: the real k-th most likely token is dropped and a token that is not among the k most likely is listed.",
+      "locator": "Body, Describe the bug second paragraph",
+      "status": "valid",
+      "context": "... rank is above k, the entry has k + 1 candidates: `{sampled (rank r > k), rank 1, ..., rank k}`.\\n\\n`/v1/chat/completions` (`_get_top_logprobs`, via `chat_top_logprobs_limit`) and `/v1/responses` (`_topk_logprobs`) keep the first k entries in that order, so they return `[sampled, rank 1, ..., rank k-1]`: the real k-th most likely token is dropped and a token that is not among the k most likely is listed. with `top_logprobs=1`, every non-argmax sample reports the sampled token as the single most likely ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 28,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/issues/76815",
+      "quote": "Both returned `[sampled, rank 1, ..., rank k-1]`, dropping the true `k`-th most likely token and listing a token outside the top `k`.",
+      "locator": "Body, Motivation Previously section",
+      "status": "valid",
+      "context": "...ponses._topk_logprobs`) iterated `enumerate(logprobs.items())` and broke at `i >= top_logprobs`.\\n\\nboth returned `[sampled, rank 1, ..., rank k-1]`, dropping the true `k`-th most likely token and listing a token outside the top `k`. with `top_logprobs=1`, every non-argmax sample reported the sampled token as the most likely token....",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 28,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/issues/76815",
+      "quote": "With `top_logprobs=1`, every non-argmax sample reported the sampled token as the most likely token.",
+      "locator": "Body, Motivation Previously section",
+      "status": "valid",
+      "context": "....., rank k-1]`, dropping the true `k`-th most likely token and listing a token outside the top `k`. with `top_logprobs=1`, every non-argmax sample reported the sampled token as the most likely token.\\n\\n### modifications\\n\\n- `vllm/entrypoints/generate/base/serving.py`:\\n - update `chat_top_logprob...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 29,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/issues/59518",
+      "quote": "The engine's per-position logprobs hold the sampled token first and then ranks `1..k`, so `k` distinct entries when the sampled token is in the top `k` and `k + 1` when it is not. `/v1/chat/completions` keeps the first `k` and `/v1/completions` the first `k + 1` (the OpenAI completions convention).",
+      "locator": "Body, Purpose first paragraph",
+      "status": "valid",
+      "context": "...#59513. builds on the generate logprobs shape from #58181 (merged); rebased on main, one commit.\\n\\nthe engine's per-position logprobs hold the sampled token first and then ranks `1..k`, so `k` distinct entries when the sampled token is in the top `k` and `k + 1` when it is not. `/v1/chat/completions` keeps the first `k` and `/v1/completions` the first `k + 1` (the openai completions convention). generate cut to `max(k, 1)` and derender passed that through, so `/v1/completions/derender` returne...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 30,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/issues/58680",
+      "quote": "The sampled token's entry seems to be prepended to the engine's top-k list without de-duplication. The list therefore holds k-1 distinct alternatives, and the sampled token is counted twice.",
+      "locator": "Body, bug item 1",
+      "status": "valid",
+      "context": "...ed -0.000267, here -8.75]\\npython: top_logprobs = [red -0.000272, here -9.125, three -9.50]\\n```\\n\\nthe sampled token's entry seems to be prepended to the engine's top-k list without de-duplication. the list therefore holds k-1 distinct alternatives, and the sampled token is counted twice.\\n\\n**2. requests over the context budget are accepted.** two requests against `max_model_len 131072...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 31,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/issues/77576",
+      "quote": "With `top_logprobs = k`, the engine returns, per position, the sampled token first and then ranks 1 to k.",
+      "locator": "Body, Motivation first sentence",
+      "status": "valid",
+      "context": "...### motivation\\n\\npart of #72314 (the rust chat part; ayush-bothra's #76815 is the python part).\\n\\nwith `top_logprobs = k`, the engine returns, per position, the sampled token first and then ranks 1 to k. when the sampled token ranks below the top k, the rust chat formatter (`chat_top_logprob_entries`) ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 32,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/issues/36746",
+      "quote": "The sampled token is prepended, then `topk` tokens are appended without checking for overlap.",
+      "locator": "Body, Root Cause paragraph",
+      "status": "valid",
+      "context": "..., dim=-1).indices\\n logprob_token_ids = torch.cat((logprob_token_ids, topk_indices), dim=1)\\n```\\n\\nthe sampled token is prepended, then `topk` tokens are appended without checking for overlap.\\n\\n## fix\\n\\n- request `num_logprobs + 1` from `torch.topk` (one extra to account for potential dup...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 35,
+      "source_url": "https://docs.parasail.io/parasail-docs/api-reference/parameters",
+      "quote": "Parasail supports all parameters that vLLM supports. These parameters control the randomness, diversity, and length of model outputs.",
+      "locator": "Sampling parameters intro",
+      "status": "valid",
+      "context": "...tion) # parameters sampling parameters for the parasail chat completions and text completions apis. parasail supports all parameters that vllm supports. these parameters control the randomness, diversity, and length of model outputs. ## sampling parameters ### `temperature` (default: 1.0) controls randomness in token selection. * h...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 36,
+      "source_url": "https://docs.parasail.io/parasail-docs/llms-full.txt",
+      "quote": "Parasail supports all parameters that vLLM supports. These parameters control the randomness, diversity, and length of model outputs.",
+      "locator": "API parameters / vLLM support sentence",
+      "status": "valid",
+      "context": "...count # parameters sampling parameters for the parasail chat completions and text completions apis. parasail supports all parameters that vllm supports. these parameters control the randomness, diversity, and length of model outputs. ## sampling parameters ### `temperature` (default: 1.0) controls randomness in token selection. * h...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 37,
+      "source_url": "https://docs.parasail.io/parasail-docs/api-reference/chat-completions",
+      "quote": "OpenAI-compatible chat completions API for serverless and dedicated model inference.",
+      "locator": "Page opening line",
+      "status": "valid",
+      "context": "...opy on this page 1. [api reference](/parasail-docs/api-reference/authentication) # chat completions openai-compatible chat completions api for serverless and dedicated model inference. parasail provides a fully openai-compatible chat completions endpoint. point your existing openai s...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 37,
+      "source_url": "https://docs.parasail.io/parasail-docs/api-reference/chat-completions",
+      "quote": "Parasail provides a fully OpenAI-compatible chat completions endpoint. Point your existing OpenAI SDK at Parasail's base URL—no code changes needed beyond the URL and API key.",
+      "locator": "Intro first paragraph",
+      "status": "valid",
+      "context": "...at completions openai-compatible chat completions api for serverless and dedicated model inference. parasail provides a fully openai-compatible chat completions endpoint. point your existing openai sdk at parasail's base url—no code changes needed beyond the url and api key. ## endpoint compatibility matrix the table below shows which parasail products serve each openai-co...",
+      "match_type": "exact"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "name": "v0.36.0",
+    "zipball_url": "https://api.github.com/repos/vllm-project/vllm/zipball/refs/tags/v0.36.0",
+    "tarball_url": "https://api.github.com/repos/vllm-project/vllm/tarball/refs/tags/v0.36.0",
+    "commit": {
+      "sha": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/770a0d5eab903ce8c34f7fd24334cb190dabae94"
+    },
+    "node_id": "REF_kwDOI7xefrFyZWZzL3RhZ3MvdjAuMzYuMA"
+  },
+  {
+    "name": "v0.36.0rc2",
+    "zipball_url": "https://api.github.com/repos/vllm-project/vllm/zipball/refs/tags/v0.36.0rc2",
+    "tarball_url": "https://api.github.com/repos/vllm-project/vllm/tarball/refs/tags/v0.36.0rc2",
+    "commit": {
+      "sha": "a0c6a959be5875d0f62c08537dc24b8fc2412b84",
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/a0c6a959be5875d0f62c08537dc24b8fc2412b84"
+    },
+    "node_id": "REF_kwDOI7xefrRyZWZzL3RhZ3MvdjAuMzYuMHJjMg"
+  },
+  {
+    "name": "v0.36.0rc1",
+    "zipball_url": "https://api.github.com/repos/vllm-project/vllm/zipball/refs/tags/v0.36.0rc1",
+    "tarball_url": "https://api.github.com/repos/vllm-project/vllm/tarball/refs/tags/v0.36.0rc1",
+    "commit": {
+      "sha": "89a179d9749db0b58f34f7e2fc4e230d5a7051de",
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/89a179d9749db0b58f34f7e2fc4e230d5a7051de"
+    },
+    "node_id": "REF_kwDOI7xefrRyZWZzL3RhZ3MvdjAuMzYuMHJjMQ"
+  },
+  {
+    "name": "v0.36.0rc0",
+    "zipball_url": "https://api.github.com/repos/vllm-project/vllm/zipball/refs/tags/v0.36.0rc0",
+    "tarball_url": "https://api.github.com/repos/vllm-project/vllm/tarball/refs/tags/v0.36.0rc0",
+    "commit": {
+      "sha": "86057816a993ee69884bd171e6dc5def9497b5ac",
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/86057816a993ee69884bd171e6dc5def9497b5ac"
+    },
+    "node_id": "REF_kwDOI7xefrRyZWZzL3RhZ3MvdjAuMzYuMHJjMA"
+  },
+  {
+    "name": "v0.35.0",
+    "zipball_url": "https://api.github.com/repos/vllm-project/vllm/zipball/refs/tags/v0.35.0",
+    "tarball_url": "https://api.github.com/repos/vllm-project/vllm/tarball/refs/tags/v0.35.0",
+    "commit": {
+      "sha": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/4cc0dd4cb95e7cbe783e2532778520cfda95b914"
+    },
+    "node_id": "REF_kwDOI7xefrFyZWZzL3RhZ3MvdjAuMzUuMA"
+  },
+  {
+    "name": "v0.35.0rc2",
+    "zipball_url": "https://api.github.com/repos/vllm-project/vllm/zipball/refs/tags/v0.35.0rc2",
+    "tarball_url": "https://api.github.com/repos/vllm-project/vllm/tarball/refs/tags/v0.35.0rc2",
+    "commit": {
+      "sha": "c16520179720fa8b49a6c0af2333fee21c33bafc",
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/c16520179720fa8b49a6c0af2333fee21c33bafc"
+    },
+    "node_id": "REF_kwDOI7xefrRyZWZzL3RhZ3MvdjAuMzUuMHJjMg"
+  },
+  {
+    "name": "v0.35.0rc1",
+    "zipball_url": "https://api.github.com/repos/vllm-project/vllm/zipball/refs/tags/v0.35.0rc1",
+    "tarball_url": "https://api.github.com/repos/vllm-project/vllm/tarball/refs/tags/v0.35.0rc1",
+    "commit": {
+      "sha": "76491c69304a0da39d7a99d591000285745a0206",
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/76491c69304a0da39d7a99d591000285745a0206"
+    },
+    "node_id": "REF_kwDOI7xefrRyZWZzL3RhZ3MvdjAuMzUuMHJjMQ"
+  },
+  {
+    "name": "v0.35.0rc0",
+    "zipball_url": "https://api.github.com/repos/vllm-project/vllm/zipball/refs/tags/v0.35.0rc0",
+    "tarball_url": "https://api.github.com/repos/vllm-project/vllm/tarball/refs/tags/v0.35.0rc0",
+    "commit": {
+      "sha": "6b013f57739fd3d7d3d009921b5391b27825cc49",
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/6b013f57739fd3d7d3d009921b5391b27825cc49"
+    },
+    "node_id": "REF_kwDOI7xefrRyZWZzL3RhZ3MvdjAuMzUuMHJjMA"
+  },
+  {
+    "name": "v0.34.1rc0",
+    "zipball_url": "https://api.github.com/repos/vllm-project/vllm/zipball/refs/tags/v0.34.1rc0",
+    "tarball_url": "https://api.github.com/repos/vllm-project/vllm/tarball/refs/tags/v0.34.1rc0",
+    "commit": {
+      "sha": "f2f9edcac30d128bc090a3c032e4ba125716a641",
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/f2f9edcac30d128bc090a3c032e4ba125716a641"
+    },
+    "node_id": "REF_kwDOI7xefrRyZWZzL3RhZ3MvdjAuMzQuMXJjMA"
+  },
+  {
+    "name": "v0.34.0",
+    "zipball_url": "https://api.github.com/repos/vllm-project/vllm/zipball/refs/tags/v0.34.0",
+    "tarball_url": "https://api.github.com/repos/vllm-project/vllm/tarball/refs/tags/v0.34.0",
+    "commit": {
+      "sha": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    "node_id": "REF_kwDOI7xefrFyZWZzL3RhZ3MvdjAuMzQuMA"
+  }
+]
