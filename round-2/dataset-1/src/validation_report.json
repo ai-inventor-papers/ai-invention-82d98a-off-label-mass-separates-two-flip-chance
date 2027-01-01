@@ -1,0 +1,970 @@
+{
+  "artifact_id": "dataset_iter2_dir2_1",
+  "artifact_type": "dataset",
+  "validation_status": "ok",
+  "generated_at_utc": "2027-01-01T11:53:08Z",
+  "validator": {
+    "script": "validate_dataset.py"
+  },
+  "overall_pass": true,
+  "checks": [
+    {
+      "name": "top_level_shape",
+      "expected": {
+        "top_keys": [
+          "datasets",
+          "metadata"
+        ],
+        "metadata": "dict",
+        "datasets": [
+          {
+            "dataset": "google/boolq",
+            "examples": 30
+          }
+        ],
+        "metadata.variant_classes": "dict",
+        "metadata.fold_k": 1
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "name": "metadata_identity",
+      "expected": {
+        "artifact_id": "dataset_iter2_dir2_1",
+        "artifact_type": "dataset",
+        "build_status": "ok",
+        "validation": {
+          "report_file": "validation_report.json"
+        }
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "name": "examples_count",
+      "expected": {
+        "examples_count": 30
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "examples_count_observed": 30
+      },
+      "pass": true
+    },
+    {
+      "name": "example_schema",
+      "expected": {
+        "rows": 30,
+        "key_order": [
+          "input",
+          "output",
+          "metadata_fold",
+          "metadata_item_id",
+          "metadata_row_index",
+          "metadata_question",
+          "metadata_passage",
+          "metadata_gold_answer_bool",
+          "metadata_gold_label",
+          "metadata_stratum",
+          "metadata_selection_rank",
+          "metadata_selection_hash",
+          "metadata_call_id_a",
+          "metadata_call_id_b",
+          "metadata_prompt_a",
+          "metadata_prompt_b",
+          "metadata_prompt_sha256_a",
+          "metadata_prompt_sha256_b",
+          "metadata_prompt_bytes_a",
+          "metadata_prompt_bytes_b",
+          "metadata_prompts_byte_identical"
+        ],
+        "rules": "21 exact keys in order; input/output str; output in {Yes,No}; metadata_fold int 0; item_id str; row_index/rank/bytes int; question/passage nonempty str; gold_answer_bool actual bool; gold_label/stratum in {Yes,No}; selection_hash and prompt sha256 hex64; call ids/prompts str; prompts_byte_identical True"
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "rows_checked": 30
+      },
+      "pass": true
+    },
+    {
+      "name": "strata_and_gold",
+      "expected": {
+        "output_Yes": 15,
+        "output_No": 15,
+        "gold_answer_bool_True": 15,
+        "gold_answer_bool_False": 15,
+        "rule": "output == metadata_gold_label == metadata_stratum; output=='Yes' iff gold_answer_bool is True"
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "output_Yes_observed": 15,
+        "output_No_observed": 15,
+        "gold_answer_bool_True_observed": 15,
+        "gold_answer_bool_False_observed": 15
+      },
+      "pass": true
+    },
+    {
+      "name": "unique_ids_and_order",
+      "expected": {
+        "rows": 30,
+        "unique_item_ids": 30,
+        "unique_row_index": 30,
+        "row_index_range": [
+          0,
+          3269
+        ],
+        "item_id_equals_str_row_index": true,
+        "item_ids_set_equals_selection_item_ids": true,
+        "selection_item_ids_sorted_numeric": true,
+        "row_index_strictly_increasing": true
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "name": "selection_metadata",
+      "expected": {
+        "fields": {
+          "seed": "boolq-offlabel-30",
+          "n": 30,
+          "gold_yes": 15,
+          "gold_no": 15,
+          "fold_k": 1,
+          "fold_flag": 0,
+          "hash_ties": 0,
+          "hash_tie_details": [],
+          "rule_text": "Item id is the zero-based validation row index as a decimal string; seed is boolq-offlabel-30; within each stratum order row ids by SHA-256(<seed>:<row>), take the first 15 gold Yes ids and the first 15 gold No ids; N=30; fold k=1 (SHA-256 number modulo 1 gives the single fold, no held-out split)."
+        },
+        "hash_formula_nonempty": true,
+        "fold_rule_nonempty": true,
+        "item_ids": "list of decimal strings, no leading zeros, numeric ascending",
+        "selection_strata": {
+          "Yes": 15,
+          "No": 15
+        },
+        "strata_sorted_numeric": true,
+        "union_equals_item_ids": true
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "selection_strata_sizes_observed": {
+          "Yes": 15,
+          "No": 15
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "source_metadata",
+      "expected": {
+        "fields": {
+          "repo": "google/boolq",
+          "config": "default",
+          "split": "validation",
+          "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+          "license": "cc-by-sa-3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "license_text": "BoolQ is released under the Creative Commons Share-Alike 3.0 license.",
+          "paper_url": "https://arxiv.org/abs/1905.10044",
+          "source_repository_url": "https://github.com/google-research-datasets/boolean-questions",
+          "rows_total": 3270,
+          "gold_yes": 2033,
+          "gold_no": 1237,
+          "passage_max_chars": 4781,
+          "passage_min_chars": 38,
+          "fields": [
+            "question",
+            "answer",
+            "passage"
+          ],
+          "full_pool_fingerprint_sha256": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524",
+          "row_order": "native validation order with row_index 0..3269",
+          "dataset_parquet_file": {
+            "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+            "path_in_repo": "data/validation-00000-of-00001.parquet",
+            "sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8",
+            "size_bytes": 1257630
+          },
+          "dataset_card": {
+            "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+            "path_in_repo": "README.md",
+            "sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+            "size_bytes": 6570,
+            "local_copy": "provenance/boolq_card_at_revision.md"
+          },
+          "skill_download_file": {
+            "path": "scratch/datasets/full_google_boolq_default_validation.json",
+            "sha256": "4804db2df1aa9256002c00f228ddf63a3f269d0b69f1f6e6e9f9007aeb5f21d0",
+            "size_bytes": 2133121,
+            "row_count": 3270
+          }
+        },
+        "field_types": {
+          "question": "string",
+          "answer": "boolean",
+          "passage": "string"
+        },
+        "derived": "revision_status/retrieval_method nonempty str; retrieval_steps nonempty list; license_source mentions card sha256; citation == expected block stripped; citation_short contains Clark/2019/NAACL; question_max_chars int > 0; full_pool_fingerprint_rule mentions SHA-256/join/json; hub_api_verified bool; retrieval_warnings list"
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "skill_download_file_sha256_observed": "4804db2df1aa9256002c00f228ddf63a3f269d0b69f1f6e6e9f9007aeb5f21d0",
+        "skill_download_file_size_bytes_observed": 2133121,
+        "skill_download_file_row_count_observed": 3270,
+        "hub_api_verified_observed": true
+      },
+      "pass": true
+    },
+    {
+      "name": "prompt_metadata",
+      "expected": {
+        "fields": {
+          "template": "Passage: <passage>\n\nQuestion: <question>\n\nAnswer only Yes or No.",
+          "message_role": "user",
+          "messages_per_call": 1,
+          "no_system_message": true,
+          "message_shape": [
+            {
+              "role": "user",
+              "content": "<prompt>"
+            }
+          ],
+          "sha256_encoding": "UTF-8",
+          "max_prompt_bytes": 1263
+        },
+        "call_id_pattern_contains": [
+          "<row>a",
+          "<row>b"
+        ],
+        "max_prompt_bytes_computed_from_rows": 1263
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "max_prompt_bytes_computed_observed": 1263
+      },
+      "pass": true
+    },
+    {
+      "name": "protocol_reference",
+      "expected": {
+        "reference_values": {
+          "boolq_validation_rows": 3270,
+          "gold_no_rows": 1237,
+          "gold_yes_rows": 2033,
+          "passage_max_chars": 4781,
+          "seed": "boolq-offlabel-30",
+          "panel_items": 30,
+          "gold_yes_items": 15,
+          "gold_no_items": 15,
+          "calls_per_item": 2,
+          "max_paid_calls": 60,
+          "max_output_tokens": 16,
+          "top_logprobs": 20,
+          "temperature": 1.0,
+          "top_p": 1.0,
+          "illustrative_sd": 2.5,
+          "tail_threshold": 0.01,
+          "later_artifact_only": [
+            "max_paid_calls",
+            "max_output_tokens",
+            "top_logprobs",
+            "temperature",
+            "top_p",
+            "tail_threshold"
+          ],
+          "note_max_paid_calls": "later experiment artifact only; this dataset artifact makes zero calls and spends $0"
+        },
+        "restatement_verbatim_equals_step8_stripped": true,
+        "restatement_stripped_len": 2197,
+        "note_nonempty": true
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "restatement_stripped_len_observed": 2197
+      },
+      "pass": true
+    },
+    {
+      "name": "row_prompt_identity",
+      "expected": {
+        "rows": 30,
+        "rule": "input == metadata_prompt_a == metadata_prompt_b == ac.build_prompt(metadata_passage, metadata_question); UTF-8 bytes and sha256 consistent; prompts_byte_identical True; call ids '<row>a'/'<row>b'; expected ends with 'Answer only Yes or No.'; no trailing newline"
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "rows_checked": 30,
+        "suffix_ok": true,
+        "no_trailing_newline_ok": true
+      },
+      "pass": true
+    },
+    {
+      "name": "selection_hashes_and_ranks",
+      "expected": {
+        "rows": 30,
+        "hash": "metadata_selection_hash == ac.selection_hash(ac.SEED, metadata_row_index)",
+        "fold": "metadata_fold == 0; int(h,16) % 1 == 0",
+        "stratum": "metadata_stratum == metadata_gold_label",
+        "ranks": "0..14 unique per stratum",
+        "rank_order": "within stratum, sorted by (selection_hash, row_index) gives ranks 0..14"
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "rank_sets_ok": {
+          "Yes": true,
+          "No": true
+        },
+        "rank_order_ok": {
+          "Yes": true,
+          "No": true
+        },
+        "rows_checked": 30
+      },
+      "pass": true
+    },
+    {
+      "name": "no_derived_keys",
+      "expected": {
+        "forbidden_keys": [
+          "D",
+          "K",
+          "cost",
+          "cost_usd",
+          "flip",
+          "flips",
+          "g",
+          "g^c",
+          "g_c"
+        ],
+        "found_key_paths": []
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "found_key_paths": [],
+        "dict_nodes_scanned": 88
+      },
+      "pass": true
+    },
+    {
+      "name": "no_absolute_paths",
+      "expected": {
+        "checked_files": [
+          "full_data_out.json",
+          "mini_data_out.json",
+          "preview_data_out.json"
+        ],
+        "forbidden": "server-root path prefix or absolute workspace base directory"
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "checked_files": [
+          "full_data_out.json",
+          "mini_data_out.json",
+          "preview_data_out.json"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "variant_classes_structure",
+      "expected": {
+        "required_keys": [
+          "rule_text",
+          "rule_implementation",
+          "tokenizer",
+          "enumeration",
+          "counts",
+          "members",
+          "table_sha256",
+          "table_sha256_definition"
+        ],
+        "rule_text": "a token id is in the Yes class or the No class when its decoded single-token text after stripping surrounding whitespace and trailing '. , ! ? ; :' lowercases to 'yes' or 'no'.",
+        "rule_steps_codes": [
+          "s = decoded.strip()",
+          "s = s.rstrip('.,!?;:')",
+          "s = s.strip()",
+          "s = s.lower()"
+        ],
+        "step_descriptions_nonempty": true,
+        "classification_nonempty": true
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "name": "variant_tokenizer_provenance",
+      "expected": {
+        "fields": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "tokenizer_class": "MistralCommonBackend",
+          "backend": "mistral_common",
+          "backend_tokenizer_class": "MistralTokenizer",
+          "backend_tokenizer_version": "v3",
+          "tekkenizer_class": "Tekkenizer",
+          "tekkenizer_version": "v3",
+          "vocab_size": 131072,
+          "base_repo_comparison": {
+            "repo_id": "mistralai/Mistral-Nemo-Base-2407",
+            "revision": "a4477a2f977929a969745b69bbd62e03043551a5",
+            "tekken_json": {
+              "identical_to_instruct": true
+            },
+            "tokenizer_json": {
+              "identical_to_instruct": true
+            },
+            "tokenizer_config_json": {
+              "identical_to_instruct": false,
+              "base_sha256": "9d00d5a5310d73664463a50abefe9646a7f42d3a55f590edc4e967ff33e3e1e5",
+              "instruct_sha256": "67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a"
+            }
+          }
+        },
+        "loader_contains": [
+          "AutoTokenizer",
+          "from_pretrained"
+        ],
+        "package_versions_keys": {
+          "transformers": "nonempty str",
+          "tokenizers": "nonempty str",
+          "mistral_common": "nonempty str",
+          "huggingface_hub": "nonempty str",
+          "datasets": "nonempty str",
+          "pyarrow": "nonempty str"
+        },
+        "files": {
+          "tekken.json": {
+            "size_bytes": 14801223,
+            "sha256": "eccd1665d2e477697c33cb7f0daa6f6dfefc57a0a6bceb66d4be52952f827516",
+            "used_by_loader": true
+          },
+          "tokenizer.json": {
+            "size_bytes": 9264445,
+            "sha256": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db",
+            "used_by_loader": false
+          },
+          "tokenizer_config.json": {
+            "size_bytes": 181297,
+            "sha256": "67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a",
+            "used_by_loader": false
+          },
+          "special_tokens_map.json": {
+            "size_bytes": 414,
+            "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+            "used_by_loader": false
+          },
+          "vocab.json": {
+            "size_bytes": 2472536,
+            "sha256": "8572e8853a6b2f2d830de4afa15d43c49257d367abf3c5fd2f6f7687bcd8f63d",
+            "used_by_loader": false
+          },
+          "merges.txt": {
+            "size_bytes": 3127378,
+            "sha256": "4e4d41c64d2ed2e26713ae7af7c958b07df532a6f4498dffa9a2cf7f4c6c0aa6",
+            "used_by_loader": false
+          }
+        },
+        "used_by_loader_true_count": 1,
+        "decision": "nonempty string mentioning Instruct"
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "files_observed": {
+          "tekken.json": {
+            "size_bytes": 14801223,
+            "sha256": "eccd1665d2e477697c33cb7f0daa6f6dfefc57a0a6bceb66d4be52952f827516",
+            "used_by_loader": true
+          },
+          "tokenizer.json": {
+            "size_bytes": 9264445,
+            "sha256": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db",
+            "used_by_loader": false
+          },
+          "tokenizer_config.json": {
+            "size_bytes": 181297,
+            "sha256": "67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a",
+            "used_by_loader": false
+          },
+          "special_tokens_map.json": {
+            "size_bytes": 414,
+            "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+            "used_by_loader": false
+          },
+          "vocab.json": {
+            "size_bytes": 2472536,
+            "sha256": "8572e8853a6b2f2d830de4afa15d43c49257d367abf3c5fd2f6f7687bcd8f63d",
+            "used_by_loader": false
+          },
+          "merges.txt": {
+            "size_bytes": 3127378,
+            "sha256": "4e4d41c64d2ed2e26713ae7af7c958b07df532a6f4498dffa9a2cf7f4c6c0aa6",
+            "used_by_loader": false
+          }
+        },
+        "used_by_loader_true_count_observed": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "variant_enumeration",
+      "expected": {
+        "fields": {
+          "ids_enumerated": 131072,
+          "tokenizer_len": 131072,
+          "vocab_size": 131072,
+          "id_min": 0,
+          "id_max": 131071,
+          "id_range_contiguous": true,
+          "get_vocab_entries": 130044,
+          "special_ids_count": 1000,
+          "special_ids_min": 0,
+          "special_ids_max": 999,
+          "decode_error_ids": [],
+          "decode_error_details": [],
+          "decode_call": "tokenizer.decode([id], skip_special_tokens=False, clean_up_tokenization_spaces=False)",
+          "ids_source": "sorted union of tokenizer.get_vocab().values(), range(len(tokenizer)), tokenizer.all_special_ids; special and added tokens are NOT excluded",
+          "tokenizer_json_crosscheck": {
+            "vocab_size": 131072,
+            "ids_enumerated": 131072,
+            "decode_error_ids": [],
+            "counts": {
+              "Yes": 6,
+              "No": 6
+            },
+            "class_token_ids_match_primary": true
+          }
+        }
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "name": "canonical_probe",
+      "expected": {
+        "method": "tok.encode(probe, add_special_tokens=False); found iff exactly one token id is returned, its single-id decoded text equals the probe, and the id is a member of its normalized class",
+        "probe_count": 8,
+        "probes": [
+          {
+            "probe": " Yes",
+            "token_ids": [
+              13830
+            ],
+            "decoded": [
+              " Yes"
+            ],
+            "class": "Yes",
+            "found": true,
+            "member_token_id": 13830
+          },
+          {
+            "probe": "Yes",
+            "token_ids": [
+              16860
+            ],
+            "decoded": [
+              "Yes"
+            ],
+            "class": "Yes",
+            "found": true,
+            "member_token_id": 16860
+          },
+          {
+            "probe": "yes",
+            "token_ids": [
+              13059
+            ],
+            "decoded": [
+              "yes"
+            ],
+            "class": "Yes",
+            "found": true,
+            "member_token_id": 13059
+          },
+          {
+            "probe": "YES",
+            "token_ids": [
+              51935
+            ],
+            "decoded": [
+              "YES"
+            ],
+            "class": "Yes",
+            "found": true,
+            "member_token_id": 51935
+          },
+          {
+            "probe": " No",
+            "token_ids": [
+              3501
+            ],
+            "decoded": [
+              " No"
+            ],
+            "class": "No",
+            "found": true,
+            "member_token_id": 3501
+          },
+          {
+            "probe": "No",
+            "token_ids": [
+              4753
+            ],
+            "decoded": [
+              "No"
+            ],
+            "class": "No",
+            "found": true,
+            "member_token_id": 4753
+          },
+          {
+            "probe": "no",
+            "token_ids": [
+              2649
+            ],
+            "decoded": [
+              "no"
+            ],
+            "class": "No",
+            "found": true,
+            "member_token_id": 2649
+          },
+          {
+            "probe": "NO",
+            "token_ids": [
+              16071
+            ],
+            "decoded": [
+              "NO"
+            ],
+            "class": "No",
+            "found": true,
+            "member_token_id": 16071
+          }
+        ],
+        "missing": [],
+        "all_canonical_probes_found": true,
+        "member_token_id_in_class_member_set": true
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "probe_count_observed": 8
+      },
+      "pass": true
+    },
+    {
+      "name": "variant_counts_and_members",
+      "expected": {
+        "counts": {
+          "Yes": 6,
+          "No": 6
+        },
+        "member_count": 12,
+        "member_keys": [
+          "token_id",
+          "decoded",
+          "normalized",
+          "class"
+        ],
+        "member_rules": "token_id int 0..131071; decoded str allowed case form with optional leading space; normalized in {yes,no} == ac.normalize_token(decoded); class in {Yes,No} == ac.classify_token(decoded)",
+        "token_ids_unique": true,
+        "classes_disjoint": true,
+        "members_sorted": "class Yes before No then token_id ascending",
+        "table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+        "table_sha256_definition": "SHA-256 over UTF-8 bytes of json.dumps({'counts': counts, 'members': members}, ensure_ascii=False, sort_keys=True, separators=(',',':')); members sorted by class (Yes before No) then token_id ascending; counts keys 'Yes','No'."
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "member_class_counts_observed": {
+          "Yes": 6,
+          "No": 6
+        },
+        "table_sha256_recomputed_observed": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645"
+      },
+      "pass": true
+    },
+    {
+      "name": "mini_json",
+      "expected": {
+        "equals_full_with_first_3_examples_per_dataset": true,
+        "len_examples": 3,
+        "dataset_group_metadata_and_variant_classes_retained": true,
+        "variant_counts": {
+          "Yes": 6,
+          "No": 6
+        },
+        "variant_table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645"
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "len_examples_observed": 3
+      },
+      "pass": true
+    },
+    {
+      "name": "preview_json",
+      "expected": {
+        "equals_truncate_preview_value_of_first_3_per_dataset": true,
+        "len_examples": 3,
+        "dataset_group_metadata_and_variant_classes_retained": true,
+        "variant_counts": {
+          "Yes": 6,
+          "No": 6
+        },
+        "variant_table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+        "at_least_one_example_input_truncated_len_203": true,
+        "preview_strings_at_most_203_chars": true
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "len_examples_observed": 3,
+        "max_preview_string_length_observed": 203
+      },
+      "pass": true
+    },
+    {
+      "name": "live_source_pool_recheck",
+      "expected": {
+        "pool_rows": 3270,
+        "pool_row_keys": [
+          "answer",
+          "passage",
+          "question"
+        ],
+        "gold_yes": 2033,
+        "gold_no": 1237,
+        "passage_max_chars": 4781,
+        "question_max_chars": 100,
+        "full_pool_fingerprint_sha256": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524",
+        "artifact_rows_fields_match_pool": 30,
+        "selection_rule": "yes/no strata sorted by (ac.selection_hash(ac.SEED,i), i) first 15 each; ids, ranks, hashes, strata exactly equal artifact rows"
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "pool_rows_observed": 3270,
+        "gold_yes_observed": 2033,
+        "gold_no_observed": 1237,
+        "passage_max_chars_observed": 4781,
+        "question_max_chars_observed": 100,
+        "full_pool_fingerprint_sha256_observed": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524",
+        "artifact_rows_fields_match_observed": 30
+      },
+      "pass": true
+    },
+    {
+      "name": "live_pinned_parquet_recheck",
+      "expected": {
+        "sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8",
+        "size_bytes": 1257630,
+        "columns": [
+          "answer",
+          "passage",
+          "question"
+        ],
+        "rows": 3270,
+        "full_pool_fingerprint_sha256": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524",
+        "matches_source_metadata_and_artifact_rows": true,
+        "matches_pool_file_rows": true
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "sha256_observed": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8",
+        "size_bytes_observed": 1257630,
+        "rows_observed": 3270,
+        "columns_observed": [
+          "answer",
+          "passage",
+          "question"
+        ],
+        "full_pool_fingerprint_sha256_observed": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524",
+        "artifact_rows_fields_match_observed": 30,
+        "matches_pool_file_rows_observed": true
+      },
+      "pass": true
+    },
+    {
+      "name": "live_tokenizer_reexamination",
+      "expected": {
+        "vocab_size": 131072,
+        "tokenizer_len": 131072,
+        "special_ids_count": 1000,
+        "ids_enumerated": 131072,
+        "ids_union_equals_0_to_131071": true,
+        "decode_error_ids": [],
+        "members_equal_artifact": true,
+        "member_count": 12,
+        "counts": {
+          "Yes": 6,
+          "No": 6
+        },
+        "table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+        "table_sha256_equals_stored": true,
+        "canonical_probe_ids": {
+          " Yes": [
+            13830
+          ],
+          "Yes": [
+            16860
+          ],
+          "yes": [
+            13059
+          ],
+          "YES": [
+            51935
+          ],
+          " No": [
+            3501
+          ],
+          "No": [
+            4753
+          ],
+          "no": [
+            2649
+          ],
+          "NO": [
+            16071
+          ]
+        },
+        "canonical_probes_decoded_and_membership_ok": true
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "vocab_size_observed": 131072,
+        "tokenizer_len_observed": 131072,
+        "special_ids_count_observed": 1000,
+        "ids_enumerated_observed": 131072,
+        "decode_error_ids_sample": [],
+        "members_equal_artifact_observed": true,
+        "member_count_observed": 12,
+        "counts_observed": {
+          "Yes": 6,
+          "No": 6
+        },
+        "table_sha256_recomputed_observed": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+        "canonical_probe_ids_observed": {
+          " Yes": [
+            13830
+          ],
+          "Yes": [
+            16860
+          ],
+          "yes": [
+            13059
+          ],
+          "YES": [
+            51935
+          ],
+          " No": [
+            3501
+          ],
+          "No": [
+            4753
+          ],
+          "no": [
+            2649
+          ],
+          "NO": [
+            16071
+          ]
+        },
+        "canonical_probes_ok_observed": true
+      },
+      "pass": true
+    },
+    {
+      "name": "live_provenance_card_hash",
+      "expected": {
+        "sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+        "size_bytes": 6570
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "sha256_observed": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+        "size_bytes_observed": 6570
+      },
+      "pass": true
+    },
+    {
+      "name": "report_no_absolute_paths",
+      "expected": {
+        "report_text": "no server-root path prefix or absolute workspace base directory literal",
+        "hit_categories": []
+      },
+      "observed": {
+        "violation_count": 0,
+        "violations": [],
+        "report_bytes_scanned": 29693
+      },
+      "pass": true
+    }
+  ],
+  "warnings": [],
+  "failure_details": [],
+  "outputs": {
+    "full_data_out.json": {
+      "sha256": "45366ece939ee1506c33adf138e374122fd14d905b0a7f370623ebaece3c882f",
+      "size_bytes": 135733
+    },
+    "mini_data_out.json": {
+      "sha256": "fb11968b8a19ed4bf8252d93746279a1dd0da8176a23d565acb86d99a86b9801",
+      "size_bytes": 39395
+    },
+    "preview_data_out.json": {
+      "sha256": "e5c0dad6395fce42ad167700551851d78ec9718e4e5b3e6dc15ddd61cedfcd6c",
+      "size_bytes": 20934
+    }
+  },
+  "summary": {
+    "examples": 30,
+    "strata": {
+      "Yes": 15,
+      "No": 15
+    },
+    "max_prompt_bytes": 1263,
+    "variant_counts": {
+      "Yes": 6,
+      "No": 6
+    },
+    "table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+    "full_pool_fingerprint_sha256": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524",
+    "tokenizer_revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+    "checks_total": 26,
+    "checks_passed": 26
+  }
+}
