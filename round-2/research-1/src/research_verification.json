@@ -1,0 +1,712 @@
+{
+  "valid": true,
+  "file_errors": [],
+  "schema_errors": [],
+  "content_warnings": [],
+  "files_found": {
+    "research_out.json": {
+      "exists": true,
+      "path": "research_out.json",
+      "source_count": 25,
+      "size": 57547
+    }
+  },
+  "source_count": 25,
+  "checked_at": "2027-01-01T11:34:35.047150+00:00",
+  "passage_check_scope": "Case/whitespace-normalized text occurrence at the page read (fetch_url when set), with archive fallback. Not claim entailment, locator verification, or author/year verification. status=error means unverified, not a misquotation; status=not_checked means the checker did not answer, which is not a verdict on the source.",
+  "passages": [
+    {
+      "source_index": 1,
+      "source_url": "https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion.md",
+      "quote": "top_logprobs: description: Number of top log probabilities to return (0-20) example: 5",
+      "locator": "ChatRequest schema, top_logprobs",
+      "status": "valid",
+      "context": "...likely next token. not all providers support this parameter. example: 40 type: \\- integer \\- 'null' top_logprobs: description: number of top log probabilities to return (0-20) example: 5 type: \\- integer \\- 'null' top_p: description: nucleus sampling parameter (0-1) example: 1 format: ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 1,
+      "source_url": "https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion.md",
+      "quote": "logprob: description: Log probability of the token format: double type: number token: description: The token type: string top_logprobs: description: Top alternative tokens with probabilities",
+      "locator": "ChatTokenLogprob schema",
+      "status": "valid",
+      "context": "...perties: bytes: description: utf-8 bytes of the token items: type: integer type: \\- array \\- 'null' logprob: description: log probability of the token format: double type: number token: description: the token type: string top_logprobs: description: top alternative tokens with probabilities items: properties: bytes: items: type: integer type: \\- array \\- 'null' logprob: format: double typ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 1,
+      "source_url": "https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion.md",
+      "quote": "refusal: description: Log probabilities for refusal tokens items: $ref: '#/components/schemas/ChatTokenLogprob'",
+      "locator": "ChatTokenLogprobs schema, refusal property",
+      "status": "valid",
+      "context": "...es for content tokens items: $ref: '#/components/schemas/chattokenlogprob' type: \\- array \\- 'null' refusal: description: log probabilities for refusal tokens items: $ref: '#/components/schemas/chattokenlogprob' type: \\- array \\- 'null' required: \\- content type: \\- object \\- 'null' routerattempt: example: mod...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 1,
+      "source_url": "https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion.md",
+      "quote": "content: description: Log probabilities for content tokens items: $ref: '#/components/schemas/ChatTokenLogprob'",
+      "locator": "ChatTokenLogprobs schema, content property",
+      "status": "valid",
+      "context": "...ntent: \\- bytes: null logprob: -0.612345 token: ' hello' top_logprobs: [] refusal: null properties: content: description: log probabilities for content tokens items: $ref: '#/components/schemas/chattokenlogprob' type: \\- array \\- 'null' refusal: description: log probabilities for refusal tokens items: $ref: '#...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 1,
+      "source_url": "https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion.md",
+      "quote": "false: use only the primary/custom provider, and return the upstream error if it's unavailable.",
+      "locator": "ProviderPreferences, allow_fallbacks",
+      "status": "valid",
+      "context": "...imary provider (or your custom providers in \"order\") is unavailable, use the next best provider. \\- false: use only the primary/custom provider, and return the upstream error if it's unavailable. type: \\- boolean \\- 'null' data_collection: description: >- data collection setting. if no availabl...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 1,
+      "source_url": "https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion.md",
+      "quote": "service_tier: description: The service tier used by the upstream provider for this request example: default",
+      "locator": "ChatResult schema, service_tier property",
+      "status": "valid",
+      "context": ".../schemas/anthropicsafeguardresult' \\- $ref: '#/components/schemas/armorsafeguardresult' type: array service_tier: description: the service tier used by the upstream provider for this request example: default type: \\- string \\- 'null' system_fingerprint: description: system fingerprint example: fp_44709d6fc...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 2,
+      "source_url": "https://openrouter.ai/docs/api_reference/parameters.md",
+      "quote": "When a sampling parameter is absent from your request, OpenRouter omits it upstream rather than substituting a hardcoded value, so the provider applies its own default. The \"Default\" listed for each parameter below is the conventional value, not one OpenRouter injects. Explicitly sending it (e.g. `temperature: 1.0`) is still forwarded and may differ from omitting it (for example, it can affect provider-side cache keys).",
+      "locator": "Introduction",
+      "status": "valid",
+      "context": "...f the model. you may send any parameters from the following list, as well as others, to openrouter. when a sampling parameter is absent from your request, openrouter omits it upstream rather than substituting a hardcoded value, so the provider applies its own default. the \"default\" listed for each parameter below is the conventional value, not one openrouter injects. explicitly sending it (e.g. `temperature: 1.0`) is still forwarded and may differ from omitting it (for example, it can affect provider-side cache keys). openrouter will also transmit some provider-specific parameters, such as `safe_prompt` for mistral ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 2,
+      "source_url": "https://openrouter.ai/docs/api_reference/parameters.md",
+      "quote": "Whether to return log probabilities of the output tokens or not. If true, returns the log probabilities of each output token returned.",
+      "locator": "Logprobs",
+      "status": "valid",
+      "context": "...or exclusive selection of the relevant token. ## logprobs * key: `logprobs` * optional, **boolean** whether to return log probabilities of the output tokens or not. if true, returns the log probabilities of each output token returned. ## top logprobs * key: `top_logprobs` * optional, **integer** an integer between 0 and 20 specifyin...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 2,
+      "source_url": "https://openrouter.ai/docs/api_reference/parameters.md",
+      "quote": "An integer between 0 and 20 specifying the number of most likely tokens to return at each token position, each with an associated log probability. logprobs must be set to true if this parameter is used.",
+      "locator": "Top Logprobs",
+      "status": "valid",
+      "context": "...lities of each output token returned. ## top logprobs * key: `top_logprobs` * optional, **integer** an integer between 0 and 20 specifying the number of most likely tokens to return at each token position, each with an associated log probability. logprobs must be set to true if this parameter is used. ## response format * key: `response_format` * optional, **map** forces the model to produce specifi...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 2,
+      "source_url": "https://openrouter.ai/docs/api_reference/parameters.md",
+      "quote": "This limits the model's choice of tokens at each step, making it choose from a smaller set. A value of 1 means the model will always pick the most likely next token, leading to predictable results. By default this setting is disabled, making the model to consider all choices.",
+      "locator": "Top K",
+      "status": "valid",
+      "context": "...onal, **integer**, 0 or above * default: 0 * explainer video: [watch](https://youtu.be/ebzv6-n8xlk) this limits the model's choice of tokens at each step, making it choose from a smaller set. a value of 1 means the model will always pick the most likely next token, leading to predictable results. by default this setting is disabled, making the model to consider all choices. ## frequency penalty * key: `frequency_penalty` * optional, **float**, -2.0 to 2.0 * default: 0.0 *...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 2,
+      "source_url": "https://openrouter.ai/docs/api_reference/parameters.md",
+      "quote": "This setting limits the model's choices to a percentage of likely tokens: only the top tokens whose probabilities add up to P. A lower value makes the model's responses more predictable, while the default setting allows for a full range of token choices.",
+      "locator": "Top P",
+      "status": "valid",
+      "context": "...onal, **float**, 0.0 to 1.0 * default: 1.0 * explainer video: [watch](https://youtu.be/wqp-im_hink) this setting limits the model's choices to a percentage of likely tokens: only the top tokens whose probabilities add up to p. a lower value makes the model's responses more predictable, while the default setting allows for a full range of token choices. think of it like a dynamic top-k. ## top k * key: `top_k` * optional, **integer**, 0 or above * def...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 3,
+      "source_url": "https://openrouter.ai/docs/features/provider-routing",
+      "quote": "OpenRouter will try them one at a time and proceed to other providers if none are operational.",
+      "locator": "Ordering Specific Providers",
+      "status": "valid",
+      "context": "... slug, including any variants like “/turbo”. see targeting specific provider endpoints for details. openrouter will try them one at a time and proceed to other providers if none are operational. if you don’t want to allow any other public providers, you should disable fallbacks as well. privat...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 3,
+      "source_url": "https://openrouter.ai/docs/features/provider-routing",
+      "quote": "Private endpoints you have access to stay eligible, as described in Disabling Fallbacks.",
+      "locator": "Ordering Specific Providers, private endpoints",
+      "status": "valid",
+      "context": "...ional. if you don’t want to allow any other public providers, you should disable fallbacks as well. private endpoints you have access to stay eligible, as described in disabling fallbacks. ### example: specifying providers with fallbacks this example skips over openai (which doesn’t host...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 3,
+      "source_url": "https://openrouter.ai/docs/features/provider-routing",
+      "quote": "specified in your request can still receive the request, but will ignore unknown parameters.",
+      "locator": "require_parameters, default routing paragraph",
+      "status": "valid",
+      "context": "...ing strategy, providers that don’t support all the [llm parameters](/docs/api_reference/parameters) specified in your request can still receive the request, but will ignore unknown parameters. when you set `require_parameters` to `true`, the request won’t even be routed to that provider. ###...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 3,
+      "source_url": "https://openrouter.ai/docs/features/provider-routing",
+      "quote": "If you set `only` or `ignore`, default routing picks among the endpoints that remain, including when they all belong to one provider.",
+      "locator": "Default Routing",
+      "status": "valid",
+      "context": "...se of that length. default routing applies whenever you leave the choice of provider to openrouter. if you set `only` or `ignore`, default routing picks among the endpoints that remain, including when they all belong to one provider. setting `sort` to `price`, `latency`, or `throughput` (including the `:floor` and `:nitro` shortcut...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 3,
+      "source_url": "https://openrouter.ai/docs/features/provider-routing",
+      "quote": "If you set `order`, OpenRouter keeps your provider sequence and uses default routing to pick among each provider’s endpoints.",
+      "locator": "Default Routing",
+      "status": "valid",
+      "context": "...ngs/preferences)) uses the same routing, prioritizing the endpoints that do best on that attribute. if you set `order`, openrouter keeps your provider sequence and uses default routing to pick among each provider’s endpoints. default routing is bypassed when you sort or order across models with `partition: \"none\"` or use yo...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 4,
+      "source_url": "https://openrouter.ai/docs/api_reference/overview.md",
+      "quote": "OpenRouter's request and response schemas are very similar to OpenAI's APIs, with a few small differences.",
+      "locator": "Introduction",
+      "status": "valid",
+      "context": "...ver all available pages before exploring further. # api reference > an overview of openrouter's api openrouter's request and response schemas are very similar to openai's apis, with a few small differences. at a high level, **openrouter normalizes the schema across models and providers** so you only need ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 4,
+      "source_url": "https://openrouter.ai/docs/api_reference/overview.md",
+      "quote": "At a high level, **OpenRouter normalizes the schema across models and providers** so you only need to learn one.",
+      "locator": "CompletionsResponse format",
+      "status": "valid",
+      "context": "...ter's request and response schemas are very similar to openai's apis, with a few small differences. at a high level, **openrouter normalizes the schema across models and providers** so you only need to learn one. openrouter supports two text-generation request shapes: the [responses api](https://openrouter.ai/d...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 4,
+      "source_url": "https://openrouter.ai/docs/api_reference/overview.md",
+      "quote": "\"object\": \"chat.completion\", \"created\": 1795430642, \"model\": \"openai/gpt-5.2\", \"provider\": \"OpenAI\", \"system_fingerprint\": null, \"service_tier\": \"default\"",
+      "locator": "Responses section, Output example",
+      "status": "valid",
+      "context": "... ``` ```text title=\"output\" theme={null} status: 200 { \"id\": \"gen-1795430642-6gwd5yqnocr4rpmzj49t\", \"object\": \"chat.completion\", \"created\": 1795430642, \"model\": \"openai/gpt-5.2\", \"provider\": \"openai\", \"system_fingerprint\": null, \"service_tier\": \"default\", \"choices\": [ { \"index\": 0, \"logprobs\": null, \"finish_reason\": \"stop\", \"native_finish_reason\": \"com...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 4,
+      "source_url": "https://openrouter.ai/docs/api_reference/overview.md",
+      "quote": "type Response = { id: string; // Depending on whether you set \"stream\" to \"true\" and // whether you passed in \"messages\" or a \"prompt\", you // will get a different output shape choices: (NonStreamingChoice | StreamingChoice | NonChatChoice)[]; created: number; // Unix timestamp model: string; object: 'chat.completion' | 'chat.completion.chunk'; system_fingerprint?: string; // Only present if the provider supports it // Usage data is always returned for non-streaming. // When streaming, usage is returned exactly once in the final chunk // before the [DONE] message. Unlike OpenAI's spec, this chunk contains // a non-empty choices array: a choice with a content-free delta that // repeats the finish_reason of the stream. usage?: ResponseUsage;",
+      "locator": "CompletionsResponse format, Chat Completions TypeScript Response sketch",
+      "status": "valid",
+      "context": "...a typescript type: ```typescript typescript lines theme={null} // definitions of subtypes are below type response = { id: string; // depending on whether you set \"stream\" to \"true\" and // whether you passed in \"messages\" or a \"prompt\", you // will get a different output shape choices: (nonstreamingchoice | streamingchoice | nonchatchoice)[]; created: number; // unix timestamp model: string; object: 'chat.completion' | 'chat.completion.chunk'; system_fingerprint?: string; // only present if the provider supports it // usage data is always returned for non-streaming. // when streaming, usage is returned exactly once in the final chunk // before the [done] message. unlike openai's spec, this chunk contains // a non-empty choices array: a choice with a content-free delta that // repeats the finish_reason of the stream. usage?: responseusage; }; ``` ```typescript expandable lines theme={null} // openrouter always returns detailed usage info...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 5,
+      "source_url": "https://openrouter.ai/openapi.json",
+      "quote": "Provider OpenRouter assigned to run the batch, using the same name as the `provider` field of sync responses.",
+      "locator": "BatchListItem provider property description",
+      "status": "valid",
+      "context": "...}, \"output\": { \"$ref\": \"#/components/schemas/batchoutputreference\" }, \"provider\": { \"description\": \"provider openrouter assigned to run the batch, using the same name as the `provider` field of sync responses.\", \"type\": [ \"string\", \"null\" ] }, \"request_counts\": { \"properties\": { \"completed\": { \"type\": \"integ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 5,
+      "source_url": "https://openrouter.ai/openapi.json",
+      "quote": "\"usage\": { \"$ref\": \"#/components/schemas/ChatUsage\" } }, \"required\": [ \"id\", \"choices\", \"created\", \"model\", \"object\", \"system_fingerprint\" ],",
+      "locator": "ChatResult schema, required list",
+      "status": "valid",
+      "context": "... { \"description\": \"system fingerprint\", \"example\": \"fp_44709d6fcb\", \"type\": [ \"string\", \"null\" ] }, \"usage\": { \"$ref\": \"#/components/schemas/chatusage\" } }, \"required\": [ \"id\", \"choices\", \"created\", \"model\", \"object\", \"system_fingerprint\" ], \"type\": \"object\" }, \"chatsearchmodelsservertool\": { \"description\": \"openrouter built-in server tool...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 6,
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "quote": "\"id\":\"mistralai/mistral-nemo\",\"canonical_slug\":\"mistralai/mistral-nemo\",\"hugging_face_id\":\"mistralai/Mistral-Nemo-Instruct-2407\",\"is_open_weight\":true,\"name\":\"Mistral: Mistral Nemo\",\"created\":1721347200",
+      "locator": "models JSON, mistralai/mistral-nemo object",
+      "status": "valid",
+      "context": "...l,\"openness_index\":null,\"multilingual_index\":35,\"decision_index\":null,\"coding_agent_index\":null}}},{\"id\":\"mistralai/mistral-nemo\",\"canonical_slug\":\"mistralai/mistral-nemo\",\"hugging_face_id\":\"mistralai/mistral-nemo-instruct-2407\",\"is_open_weight\":true,\"name\":\"mistral: mistral nemo\",\"created\":1721347200,\"description\":\"a 12b parameter model with a 128k token context length built by mistral in collabora...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 6,
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "quote": "\"context_length\":131072,\"architecture\":{\"modality\":\"text->text\",\"input_modalities\":[\"text\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"Mistral\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.000000029\",\"completion\":\"0.00000003\"}",
+      "locator": "models JSON, mistralai/mistral-nemo object, pricing and context",
+      "status": "valid",
+      "context": "...tilingual, supporting english, french, german, spanish, italian, portuguese, chinese, japanese,...\",\"context_length\":131072,\"architecture\":{\"modality\":\"text->text\",\"input_modalities\":[\"text\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"mistral\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.000000029\",\"completion\":\"0.00000003\"},\"top_provider\":{\"context_length\":131072,\"max_completion_tokens\":16384,\"is_moderated\":false},\"per_re...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 6,
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "quote": "\"supported_parameters\":[\"frequency_penalty\",\"logit_bias\",\"logprobs\",\"max_tokens\",\"min_p\",\"parallel_tool_calls\",\"presence_penalty\",\"repetition_penalty\",\"response_format\",\"seed\",\"stop\",\"structured_outputs\",\"temperature\",\"tool_choice\",\"tools\",\"top_k\",\"top_logprobs\",\"top_p\"],\"default_parameters\":{\"temperature\":0.3}",
+      "locator": "models JSON, mistralai/mistral-nemo object, supported_parameters and default_parameters",
+      "status": "valid",
+      "context": "...ontext_length\":128000,\"max_completion_tokens\":16384,\"is_moderated\":false},\"per_request_limits\":null,\"supported_parameters\":[\"frequency_penalty\",\"logit_bias\",\"logprobs\",\"max_tokens\",\"min_p\",\"parallel_tool_calls\",\"presence_penalty\",\"repetition_penalty\",\"response_format\",\"seed\",\"stop\",\"structured_outputs\",\"temperature\",\"tool_choice\",\"tools\",\"top_k\",\"top_logprobs\",\"top_p\"],\"default_parameters\":{\"temperature\":0.3},\"supported_voices\":null,\"knowledge_cutoff\":\"2023-10-31\",\"expiration_date\":null,\"links\":{\"details\":\"...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 7,
+      "source_url": "https://openrouter.ai/api/v1/models/mistralai/mistral-nemo/endpoints",
+      "quote": "\"name\":\"Parasail | mistralai/mistral-nemo\",\"model_id\":\"mistralai/mistral-nemo\",\"model_name\":\"Mistral: Mistral Nemo\",\"context_length\":131072,\"pricing\":{\"prompt\":\"0.00000003\",\"completion\":\"0.00000003\",\"discount\":0},\"provider_name\":\"Parasail\",\"tag\":\"parasail/fp8\",\"service_tier\":null,\"quantization\":\"fp8\",\"max_completion_tokens\":104857,\"max_prompt_tokens\":null",
+      "locator": "endpoints JSON, Parasail endpoint record, identity/pricing/quantization",
+      "status": "valid",
+      "context": "..._reference\":false,\"supports_diarization\":false,\"latency_last_30m\":null,\"throughput_last_30m\":null},{\"name\":\"parasail | mistralai/mistral-nemo\",\"model_id\":\"mistralai/mistral-nemo\",\"model_name\":\"mistral: mistral nemo\",\"context_length\":131072,\"pricing\":{\"prompt\":\"0.00000003\",\"completion\":\"0.00000003\",\"discount\":0},\"provider_name\":\"parasail\",\"tag\":\"parasail/fp8\",\"service_tier\":null,\"quantization\":\"fp8\",\"max_completion_tokens\":104857,\"max_prompt_tokens\":null,\"supported_parameters\":[\"max_tokens\",\"temperature\",\"top_p\",\"frequency_penalty\",\"presence_penalty\",\"...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 7,
+      "source_url": "https://openrouter.ai/api/v1/models/mistralai/mistral-nemo/endpoints",
+      "quote": "\"supported_parameters\":[\"max_tokens\",\"temperature\",\"top_p\",\"frequency_penalty\",\"presence_penalty\",\"repetition_penalty\",\"seed\",\"stop\",\"top_k\",\"logit_bias\",\"response_format\",\"structured_outputs\",\"logprobs\",\"top_logprobs\"],\"supports_tool_choice\":{\"none\":true,\"auto\":true,\"required\":true,\"function\":true},\"status\":0,\"uptime_last_30m\":100,\"uptime_last_5m\":100,\"uptime_last_1d\":100",
+      "locator": "endpoints JSON, Parasail endpoint record, supported_parameters/status/uptime",
+      "status": "valid",
+      "context": "...8\",\"service_tier\":null,\"quantization\":\"fp8\",\"max_completion_tokens\":104857,\"max_prompt_tokens\":null,\"supported_parameters\":[\"max_tokens\",\"temperature\",\"top_p\",\"frequency_penalty\",\"presence_penalty\",\"repetition_penalty\",\"seed\",\"stop\",\"top_k\",\"logit_bias\",\"response_format\",\"structured_outputs\",\"logprobs\",\"top_logprobs\"],\"supports_tool_choice\":{\"none\":true,\"auto\":true,\"required\":true,\"function\":true},\"status\":0,\"uptime_last_30m\":100,\"uptime_last_5m\":100,\"uptime_last_1d\":100,\"supports_implicit_caching\":false,\"native_tools\":{},\"supports_voice_cloning\":false,\"supports_multip...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 8,
+      "source_url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create.md",
+      "quote": "Whether to return log probabilities of the output tokens or not. If true, returns the log probabilities of each output token returned in the `content` of `message`.",
+      "locator": "Request body, logprobs",
+      "status": "valid",
+      "context": "...exclusive selection of the relevant token. \\- `logprobs: optional boolean or null (default: false)` whether to return log probabilities of the output tokens or not. if true, returns the log probabilities of each output token returned in the `content` of `message`. \\- `max_completion_tokens: optional integer or null` an upper bound for the number of tokens that c...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 8,
+      "source_url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create.md",
+      "quote": "An integer between 0 and 20 specifying the maximum number of most likely tokens to return at each token position, each with an associated log probability. In some cases, the number of returned tokens may be fewer than requested. `logprobs` must be set to `true` if this parameter is used.",
+      "locator": "Request body, top_logprobs",
+      "status": "valid",
+      "context": "...type of the custom tool. always `custom`. \\- `\"custom\"` \\- `top_logprobs: optional integer or null` an integer between 0 and 20 specifying the maximum number of most likely tokens to return at each token position, each with an associated log probability. in some cases, the number of returned tokens may be fewer than requested. `logprobs` must be set to `true` if this parameter is used. `minimum: 0`, `maximum: 20` \\- `top_p: optional number or null (default: 1)` an alternative to samp...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 8,
+      "source_url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create.md",
+      "quote": "The log probability of this token, if it is within the top 20 most likely tokens. Otherwise, the value `-9999.0` is used to signify that the token is very unlikely.",
+      "locator": "Response content logprob description",
+      "status": "valid",
+      "context": "...presentation. can be `null` if there is no bytes representation for the token. \\- `logprob: number` the log probability of this token, if it is within the top 20 most likely tokens. otherwise, the value `-9999.0` is used to signify that the token is very unlikely. \\- `top_logprobs: array of object { token, bytes, logprob }` list of the most likely tokens and the...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 8,
+      "source_url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create.md",
+      "quote": "List of the most likely tokens and their log probability, at this token position. The number of entries may be fewer than the requested `top_logprobs`.",
+      "locator": "Response top_logprobs description",
+      "status": "valid",
+      "context": "...gnify that the token is very unlikely. \\- `top_logprobs: array of object { token, bytes, logprob }` list of the most likely tokens and their log probability, at this token position. the number of entries may be fewer than the requested `top_logprobs`. \\- `token: string` the token. \\- `bytes: array of number or null` a list of integers representing t...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 9,
+      "source_url": "https://cookbook.openai.com/examples/using_logprobs",
+      "quote": "`top_logprobs`: An integer between 0 and 5 specifying the number of most likely tokens to return at each token position, each with an associated log probability. `logprobs` must be set to `true` if this parameter is used.",
+      "locator": "Request parameters",
+      "status": "valid",
+      "context": "...okens. if `true`, the response includes the log probability of each token in the message content. * `top_logprobs`: an integer between 0 and 5 specifying the number of most likely tokens to return at each token position, each with an associated log probability. `logprobs` must be set to `true` if this parameter is used. log probabilities of output tokens indicate the likelihood of each token occurring in the sequence ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 9,
+      "source_url": "https://cookbook.openai.com/examples/using_logprobs",
+      "quote": "This archived recipe is read-only. It may use outdated models or APIs.",
+      "locator": "Archived notice",
+      "status": "valid",
+      "context": "...e * [ cookbook on github ](https://github.com/openai/openai-cookbook) dec 20, 2023 # using logprobs this archived recipe is read-only. it may use outdated models or apis. [ jh ](https://twitter.com/jamesmhills)[ sa ](https://twitter.com/shyamalanadkat) [ james hills (op...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 9,
+      "source_url": "https://cookbook.openai.com/examples/using_logprobs",
+      "quote": "To simplify, a logprob is `log(p)`, where `p` = probability of a token occurring at a specific position based on the previous tokens in the context.",
+      "locator": "Log probabilities of output tokens",
+      "status": "valid",
+      "context": "...of output tokens indicate the likelihood of each token occurring in the sequence given the context. to simplify, a logprob is `log(p)`, where `p` = probability of a token occurring at a specific position based on the previous tokens in the context. some key points about `logprobs`: * higher log probabilities suggest a higher likelihood of the tok...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 9,
+      "source_url": "https://cookbook.openai.com/examples/using_logprobs",
+      "quote": "Logprob can be any negative number or `0.0`. `0.0` corresponds to 100% probability.",
+      "locator": "Log probabilities of output tokens, key points",
+      "status": "valid",
+      "context": "...gauge the model’s confidence in its output or explore alternative responses the model considered. * logprob can be any negative number or `0.0`. `0.0` corresponds to 100% probability. * logprobs allow us to compute the joint log probability of a sequence by summing the logprobs of i...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 10,
+      "source_url": "https://docs.mistral.ai/api/endpoint/chat",
+      "quote": "##### logprobs boolean | null ##### max_tokens integer | null The maximum number of tokens to generate in the completion. The token count of your prompt plus max_tokens cannot exceed the model's context length.",
+      "locator": "Request schema, blank logprobs heading",
+      "status": "valid",
+      "context": "...tring override model name. should be omitted in general. _default value:_ \"mistral-moderation-2603\" ##### logprobs boolean | null ##### max_tokens integer | null the maximum number of tokens to generate in the completion. the token count of your prompt plus max_tokens cannot exceed the model's context length. ##### messages array<systemmessage | usermessage | assistantmessage | toolmessage>* required the pr...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 10,
+      "source_url": "https://docs.mistral.ai/api/endpoint/chat",
+      "quote": "##### top_logprobs integer | null ##### top_p number | null Nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered. We generally recommend altering this or temperature but not both.",
+      "locator": "Request schema, top_logprobs heading and top_p",
+      "status": "valid",
+      "context": "...array<string> | null ##### type \"connector\" _default value:_ \"connector\" ##### top_k integer | null ##### top_logprobs integer | null ##### top_p number | null nucleus sampling, where the model considers the results of the tokens with top_p probability mass. so 0.1 means only the tokens comprising the top 10% probability mass are considered. we generally recommend altering this or temperature but not both. ##### top_prompt_logprobs integer | null ##### watermarking boolean | null set to true to watermark...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 10,
+      "source_url": "https://docs.mistral.ai/api/endpoint/chat",
+      "quote": "What sampling temperature to use, we recommend between 0.0 and 0.7. Higher values like 0.7 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. We generally recommend altering this or top_p but not both. The default value varies depending on the model you are targeting. Call the /models endpoint to retrieve the appropriate value.",
+      "locator": "Request schema, temperature",
+      "status": "valid",
+      "context": "...response containing the full result as json. _default value:_ false ##### temperature number | null what sampling temperature to use, we recommend between 0.0 and 0.7. higher values like 0.7 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. we generally recommend altering this or top_p but not both. the default value varies depending on the model you are targeting. call the /models endpoint to retrieve the appropriate value. ##### tool_choice \"auto\" | \"none\" | \"any\" | \"required\" | namedtoolchoice controls which (if any) to...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 10,
+      "source_url": "https://docs.mistral.ai/api/endpoint/chat",
+      "quote": "##### ChatCompletionResponseTokenLogprobs ##### bytes array<integer>* required ##### logprob number* required ##### token string* required ##### token_id integer* required",
+      "locator": "Response schema, token logprob fields",
+      "status": "valid",
+      "context": "...required ##### top_logprobs array<chatcompletionresponsetokenlogprobs> | null show 4 propertiesplus ##### chatcompletionresponsetokenlogprobs ##### bytes array<integer>* required ##### logprob number* required ##### token string* required ##### token_id integer* required ##### message assistantmessage show 4 propertiesplus ##### assistantmessage ##### content string | ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 11,
+      "source_url": "https://docs.mistral.ai/inference/conversations/chat-completion.md",
+      "quote": "Generate text with the Chat Completions API, send chat messages, handle multi-turn conversations, and use OpenAI compatibility.",
+      "locator": "Page summary block",
+      "status": "valid",
+      "context": "# chat completions source: /inference/conversations/chat-completion > generate text with the chat completions api, send chat messages, handle multi-turn conversations, and use openai compatibility. large language models (llms) are ai systems that generate text and engage in conversational interac...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 11,
+      "source_url": "https://docs.mistral.ai/inference/conversations/chat-completion.md",
+      "quote": "The [Chat Completion API](/api/endpoint/chat) accepts a list of chat messages as input and generates a response.",
+      "locator": "Chat completion section",
+      "status": "valid",
+      "context": "...n \\- text summarization \\- code generation \\- question answering and much more! ### chat completion the [chat completion api](/api/endpoint/chat) accepts a list of chat messages as input and generates a response. this response is in the form of a new chat message with the role \"assistant\" as output, the \"conten...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 12,
+      "source_url": "https://docs.mistral.ai/inference/sampling/",
+      "quote": "During text generation, LLMs predict tokens with associated probabilities using a softmax function. Temperature scales these probabilities: higher temperatures flatten the distribution, making outputs more varied, while lower temperatures amplify differences, favoring more likely tokens.",
+      "locator": "Temperature",
+      "status": "valid",
+      "context": "...nistic, focusing on likely responses for accuracy. higher values increase creativity and diversity. during text generation, llms predict tokens with associated probabilities using a softmax function. temperature scales these probabilities: higher temperatures flatten the distribution, making outputs more varied, while lower temperatures amplify differences, favoring more likely tokens. pen note while intuitively, setting temperature to 0 should make outputs fully deterministic and co...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 12,
+      "source_url": "https://docs.mistral.ai/inference/sampling/",
+      "quote": "Top P considers only the top tokens until reaching 50% probability. ↓ Other tokens' probabilities are set to 0, and the remaining tokens' probabilities are adjusted.",
+      "locator": "Top P",
+      "status": "valid",
+      "context": "...le word.\" different temperature values and the top 5 tokens using mistral 7b at 4 bits precision. ↓ top p considers only the top tokens until reaching 50% probability. ↓ other tokens' probabilities are set to 0, and the remaining tokens' probabilities are adjusted. top p ensures that only high-quality tokens are considered, maintaining output quality by excluding...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 12,
+      "source_url": "https://docs.mistral.ai/inference/sampling/",
+      "quote": "**Interaction with Temperature** : Top P is applied after Temperature. * 3. **Impact on Outputs** : Top P avoids considering very unlikely tokens, maintaining output quality and coherence.",
+      "locator": "To Summarize bullets",
+      "status": "valid",
+      "context": "...ased on a probability threshold, focusing on the most likely tokens to improve output quality. * 2. **interaction with temperature** : top p is applied after temperature. * 3. **impact on outputs** : top p avoids considering very unlikely tokens, maintaining output quality and coherence. * 4. **balancing temperature and top p** : it's challenging to balance both. start by fixing one pa...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 13,
+      "source_url": "https://docs.parasail.io/parasail-docs/api-reference/parameters",
+      "quote": "Sampling parameters for the Parasail chat completions and text completions APIs. Parasail supports all parameters that vLLM supports. These parameters control the randomness, diversity, and length of model outputs.",
+      "locator": "Introduction",
+      "status": "valid",
+      "context": "...page copy on this page 1. [api reference](/parasail-docs/api-reference/authentication) # parameters sampling parameters for the parasail chat completions and text completions apis. parasail supports all parameters that vllm supports. these parameters control the randomness, diversity, and length of model outputs. ## sampling parameters ### `temperature` (default: 1.0) controls randomness in token selection. * h...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 13,
+      "source_url": "https://docs.parasail.io/parasail-docs/api-reference/parameters",
+      "quote": "### `temperature` (default: 1.0) Controls randomness in token selection. * Higher values (>1.0) increase randomness. * Lower values (<1.0) make outputs more deterministic.",
+      "locator": "Sampling parameters, temperature",
+      "status": "valid",
+      "context": "...e parameters control the randomness, diversity, and length of model outputs. ## sampling parameters ### `temperature` (default: 1.0) controls randomness in token selection. * higher values (>1.0) increase randomness. * lower values (<1.0) make outputs more deterministic. * a value of 0 forces greedy decoding. ### `top_p` (nucleus sampling) (default: 1.0) controls the p...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 13,
+      "source_url": "https://docs.parasail.io/parasail-docs/api-reference/parameters",
+      "quote": "### `top_p` (Nucleus Sampling) (default: 1.0) Controls the probability mass of token selection. * Only considers tokens that sum up to `top_p` probability. * Lower values (for example, 0.9) limit token choices to more likely options.",
+      "locator": "Sampling parameters, top_p",
+      "status": "valid",
+      "context": "...ness. * lower values (<1.0) make outputs more deterministic. * a value of 0 forces greedy decoding. ### `top_p` (nucleus sampling) (default: 1.0) controls the probability mass of token selection. * only considers tokens that sum up to `top_p` probability. * lower values (for example, 0.9) limit token choices to more likely options. * higher values (close to 1.0) allow a broader range of tokens. ### `top_k` (default: -1, disabled)...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 13,
+      "source_url": "https://docs.parasail.io/parasail-docs/api-reference/parameters",
+      "quote": "### `top_k` (default: -1, disabled) Limits token selection to the top `k` most probable tokens. * Lower values (for example, `top_k=50`) make output more deterministic. * If `-1`, this setting is ignored. * Since `top_k` is not in the OpenAI spec, pass it in the `extra_body` field.",
+      "locator": "Sampling parameters, top_k",
+      "status": "valid",
+      "context": "...ken choices to more likely options. * higher values (close to 1.0) allow a broader range of tokens. ### `top_k` (default: -1, disabled) limits token selection to the top `k` most probable tokens. * lower values (for example, `top_k=50`) make output more deterministic. * if `-1`, this setting is ignored. * since `top_k` is not in the openai spec, pass it in the `extra_body` field. ### `max_tokens` (default: none) sets the maximum number of tokens to generate. helps prevent exces...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 14,
+      "source_url": "https://docs.parasail.io/parasail-docs/api-reference/chat-completions",
+      "quote": "OpenAI-compatible chat completions API for serverless and dedicated model inference.",
+      "locator": "Page header",
+      "status": "valid",
+      "context": "...opy on this page 1. [api reference](/parasail-docs/api-reference/authentication) # chat completions openai-compatible chat completions api for serverless and dedicated model inference. parasail provides a fully openai-compatible chat completions endpoint. point your existing openai s...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 14,
+      "source_url": "https://docs.parasail.io/parasail-docs/api-reference/chat-completions",
+      "quote": "Parasail provides a fully OpenAI-compatible chat completions endpoint. Point your existing OpenAI SDK at Parasail's base URL—no code changes needed beyond the URL and API key.",
+      "locator": "Introduction",
+      "status": "valid",
+      "context": "...at completions openai-compatible chat completions api for serverless and dedicated model inference. parasail provides a fully openai-compatible chat completions endpoint. point your existing openai sdk at parasail's base url—no code changes needed beyond the url and api key. ## endpoint compatibility matrix the table below shows which parasail products serve each openai-co...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 14,
+      "source_url": "https://docs.parasail.io/parasail-docs/api-reference/chat-completions",
+      "quote": "These fields follow the OpenAI schema. For exhaustive field semantics, see the [OpenAI chat completions reference](https://platform.openai.com/docs/api-reference/chat/create).",
+      "locator": "Request parameters, closing paragraph",
+      "status": "valid",
+      "context": "...for function calling `tool_choice` string \"auto\" `\"auto\"`, `\"required\"`, `\"none\"`, or specific tool these fields follow the openai schema. for exhaustive field semantics, see the [openai chat completions reference](https://platform.openai.com/docs/api-reference/chat/create). for sampling-parameter guidance, see [full parameter details](/parasail-docs/api-reference/paramete...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 14,
+      "source_url": "https://docs.parasail.io/parasail-docs/api-reference/chat-completions",
+      "quote": "A successful request returns a `chat.completion` object. The response shape matches OpenAI:",
+      "locator": "Response",
+      "status": "valid",
+      "context": "...e user's input `assistant` the model's previous response (for multi-turn conversations) ## response a successful request returns a `chat.completion` object. the response shape matches openai: field description `id` unique identifier for the completion `choices[].message.content` the generat...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 15,
+      "source_url": "https://docs.parasail.io/parasail-docs/llms-full.txt",
+      "quote": "| `engine` | string | No | Inference engine. Defaults to `VLLM`. | | `engineTask` | string | No | Engine task mode. Defaults to `AUTO`. |",
+      "locator": "Creating a Deployment table, engine row",
+      "status": "valid",
+      "context": "..., `28800000` for eight hours). | | `draftmodelname` | string | no | advanced draft model setting. | | `engine` | string | no | inference engine. defaults to `vllm`. | | `enginetask` | string | no | engine task mode. defaults to `auto`. | | `contextlengthoverride` | integer | no | advanced override for context window length. | | `modela...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 15,
+      "source_url": "https://docs.parasail.io/parasail-docs/llms-full.txt",
+      "quote": "Parasail supports all parameters that vLLM supports. These parameters control the randomness, diversity, and length of model outputs.",
+      "locator": "Parameters section, introduction",
+      "status": "valid",
+      "context": "...count # parameters sampling parameters for the parasail chat completions and text completions apis. parasail supports all parameters that vllm supports. these parameters control the randomness, diversity, and length of model outputs. ## sampling parameters ### `temperature` (default: 1.0) controls randomness in token selection. * h...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 16,
+      "source_url": "https://docs.vllm.ai/en/stable/configuration/engine_args/",
+      "quote": "The default value comes the default for the OpenAI Chat Completions API. -1 means no cap, i.e. all (output_length * vocab_size) logprobs are allowed to be returned and it may cause OOM. Default: `20`",
+      "locator": "--max-logprobs section",
+      "status": "valid",
+      "context": "...ingparams`](../../api/vllm/sampling_params/#vllm.sampling_params.samplingparams \" samplingparams\"). the default value comes the default for the openai chat completions api. -1 means no cap, i.e. all (output_length * vocab_size) logprobs are allowed to be returned and it may cause oom. default: `20` #### `--logprobs-mode`¶ possible choices: `processed_logits`, `processed_logprobs`, `raw_logits`, `...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 16,
+      "source_url": "https://docs.vllm.ai/en/stable/configuration/engine_args/",
+      "quote": "Possible choices: `processed_logits`, `processed_logprobs`, `raw_logits`, `raw_logprobs` Indicates the content returned in the logprobs and prompt_logprobs. Supported mode: 1) raw_logprobs, 2) processed_logprobs, 3) raw_logits, 4) processed_logits. Raw means the values before applying any logit processors, like bad words. Processed means the values after applying all processors, including temperature and top_k/top_p. Note: for prompt_logprobs, processed__and raw__ yield identical results because prompt tokens do not go through sampling processors. Default: `raw_logprobs`",
+      "locator": "--logprobs-mode section",
+      "status": "valid",
+      "context": "...ze) logprobs are allowed to be returned and it may cause oom. default: `20` #### `--logprobs-mode`¶ possible choices: `processed_logits`, `processed_logprobs`, `raw_logits`, `raw_logprobs` indicates the content returned in the logprobs and prompt_logprobs. supported mode: 1) raw_logprobs, 2) processed_logprobs, 3) raw_logits, 4) processed_logits. raw means the values before applying any logit processors, like bad words. processed means the values after applying all processors, including temperature and top_k/top_p. note: for prompt_logprobs, processed__and raw__ yield identical results because prompt tokens do not go through sampling processors. default: `raw_logprobs` #### `--use-fp64-gumbel`, `--no-use-fp64-gumbel`¶ whether to use fp64 (instead of fp32) random nois...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 17,
+      "source_url": "https://docs.vllm.ai/en/stable/api/vllm/sampling_params/",
+      "quote": "Number of log probabilities to return per output token. When set to `None`, no probability is returned. If set to a non-`None` value, the result includes the log probabilities of the specified number of most likely tokens, as well as the chosen tokens. Note that the implementation follows the OpenAI API: The API will always return the log probability of the sampled token, so there may be up to `logprobs+1` elements in the response. When set to -1, return all `vocab_size` log probabilities.",
+      "locator": "logprobs class attribute",
+      "status": "valid",
+      "context": "...ilities of specific label tokens. ### `` `logprobs = none` `class-attribute` `instance-attribute` ¶ number of log probabilities to return per output token. when set to `none`, no probability is returned. if set to a non-`none` value, the result includes the log probabilities of the specified number of most likely tokens, as well as the chosen tokens. note that the implementation follows the openai api: the api will always return the log probability of the sampled token, so there may be up to `logprobs+1` elements in the response. when set to -1, return all `vocab_size` log probabilities. ### `` `max_tokens = 16` `class-attribute` `instance-attribute` ¶ maximum number of tokens to gener...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 17,
+      "source_url": "https://docs.vllm.ai/en/stable/api/vllm/sampling_params/",
+      "quote": "`temperature = 1.0` `class-attribute` `instance-attribute` ¶ Controls the randomness of the sampling. Lower values make the model more deterministic, while higher values make the model more random. Zero means greedy sampling.",
+      "locator": "temperature class attribute",
+      "status": "valid",
+      "context": "...one` `class-attribute` `instance-attribute` ¶ parameters for configuring structured outputs. ### `` `temperature = 1.0` `class-attribute` `instance-attribute` ¶ controls the randomness of the sampling. lower values make the model more deterministic, while higher values make the model more random. zero means greedy sampling. ### `` `thinking_token_budget = none` `class-attribute` `instance-attribute` ¶ maximum number of to...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 17,
+      "source_url": "https://docs.vllm.ai/en/stable/api/vllm/sampling_params/",
+      "quote": "`top_k = 0` `class-attribute` `instance-attribute` ¶ Controls the number of top tokens to consider. Set to 0 (or -1) to consider all tokens.",
+      "locator": "top_k class attribute",
+      "status": "valid",
+      "context": "...-attribute` `instance-attribute` ¶ maximum number of tokens allowed for thinking operations. ### `` `top_k = 0` `class-attribute` `instance-attribute` ¶ controls the number of top tokens to consider. set to 0 (or -1) to consider all tokens. ### `` `top_p = 1.0` `class-attribute` `instance-attribute` ¶ controls the cumulative probability o...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 17,
+      "source_url": "https://docs.vllm.ai/en/stable/api/vllm/sampling_params/",
+      "quote": "`top_p = 1.0` `class-attribute` `instance-attribute` ¶ Controls the cumulative probability of the top tokens to consider. Must be in (0, 1]. Set to 1 to consider all tokens.",
+      "locator": "top_p class attribute",
+      "status": "valid",
+      "context": "...e` ¶ controls the number of top tokens to consider. set to 0 (or -1) to consider all tokens. ### `` `top_p = 1.0` `class-attribute` `instance-attribute` ¶ controls the cumulative probability of the top tokens to consider. must be in (0, 1]. set to 1 to consider all tokens. ### `` `trace_decode_token_ids = none` `class-attribute` `instance-attribute` ¶ if provided, forces...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 17,
+      "source_url": "https://docs.vllm.ai/en/stable/api/vllm/sampling_params/",
+      "quote": "`min_p = 0.0` `class-attribute` `instance-attribute` ¶ Represents the minimum probability for a token to be considered, relative to the probability of the most likely token. Must be in [0, 1]. Set to 0 to disable this.",
+      "locator": "min_p class attribute",
+      "status": "valid",
+      "context": "...-attribute` `instance-attribute` ¶ maximum number of tokens to generate per output sequence. ### `` `min_p = 0.0` `class-attribute` `instance-attribute` ¶ represents the minimum probability for a token to be considered, relative to the probability of the most likely token. must be in [0, 1]. set to 0 to disable this. ### `` `min_tokens = 0` `class-attribute` `instance-attribute` ¶ minimum number of tokens to genera...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 18,
+      "source_url": "https://docs.vllm.ai/en/stable/serving/online_serving/openai_compatible_server/",
+      "quote": "vLLM supports some parameters that are not supported by OpenAI, `top_k` for example. You can pass these parameters to vLLM using the OpenAI client in the `extra_body` parameter of your requests, i.e. `extra_body={\"top_k\": 50}` for `top_k`.",
+      "locator": "Extra parameters section",
+      "status": "valid",
+      "context": "...t\", messages=[ {\"role\": \"user\", \"content\": \"hello!\"}, ], ) print(completion.choices[0].message) tip vllm supports some parameters that are not supported by openai, `top_k` for example. you can pass these parameters to vllm using the openai client in the `extra_body` parameter of your requests, i.e. `extra_body={\"top_k\": 50}` for `top_k`. important by default, the server applies `generation_config.json` from the hugging face model repos...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 18,
+      "source_url": "https://docs.vllm.ai/en/stable/serving/online_serving/openai_compatible_server/",
+      "quote": "By default, the server applies `generation_config.json` from the Hugging Face model repository if it exists. This means the default values of certain sampling parameters can be overridden by those recommended by the model creator.",
+      "locator": "Generation configuration section",
+      "status": "valid",
+      "context": "...the `extra_body` parameter of your requests, i.e. `extra_body={\"top_k\": 50}` for `top_k`. important by default, the server applies `generation_config.json` from the hugging face model repository if it exists. this means the default values of certain sampling parameters can be overridden by those recommended by the model creator. to disable this behavior, please pass `--generation-config vllm` when launching the server. ## extr...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 19,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/pulls/21398",
+      "quote": "So we can specify logprobs mode to log different content in the logprobs in the response.",
+      "locator": "PR body, Purpose",
+      "status": "valid",
+      "context": "...ation update, such as updating `supported_models.md` and `examples` for a new model.\\n\\n## purpose\\nso we can specify logprobs mode to log different content in the logprobs in the response.\\nwe have four modes supported at this moment, \\\"raw_logprobs\\\", \\\"processed_logprobs\\\", \\\"raw_logit...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 19,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/pulls/21398",
+      "quote": "We use model config instead of SampleParams since we don't think there is real use case to mix things in the serving instance.",
+      "locator": "PR body, Purpose",
+      "status": "valid",
+      "context": "...d at this moment, \\\"raw_logprobs\\\", \\\"processed_logprobs\\\", \\\"raw_logits\\\", \\\"processed_logits\\\"\\n\\nwe use model config instead of sampleparams since we don't think there is real use case to mix things in the serving instance. we would like to simplify the logits for now.\\n\\n## test plan\\n```\\ncuda_visible_devices=1 hf_hub_d...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 20,
+      "source_url": "https://api.github.com/repos/vllm-project/vllm/issues/9453",
+      "quote": "Logprob values are affected by sampling parameters and are incompatible with OpenAI API",
+      "locator": "Issue title",
+      "status": "valid",
+      "context": "...ject/vllm/issues/9453\",\"id\":2594005634,\"node_id\":\"i_kwdoi7xefs6anwkc\",\"number\":9453,\"title\":\"[bug]: logprob values are affected by sampling parameters and are incompatible with openai api\",\"user\":{\"login\":\"diyer22\",\"id\":10448025,\"node_id\":\"mdq6vxnlcjewndq4mdi1\",\"avatar_url\":\"https://ava...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 21,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/v1/worker/gpu/sample/sampler.py",
+      "quote": "req_states: RequestState, logprobs_mode: LogprobsMode = \"raw_logprobs\", num_speculative_tokens: int = 1, use_fp64_gumbel: bool = False, enable_trace_replay: bool = False,",
+      "locator": "Sampler.__init__ signature",
+      "status": "valid",
+      "context": "... __init__( self, vllm_config: vllmconfig, max_num_reqs: int, vocab_size: int, device: torch.device, req_states: requeststate, logprobs_mode: logprobsmode = \"raw_logprobs\", num_speculative_tokens: int = 1, use_fp64_gumbel: bool = false, enable_trace_replay: bool = false, return_sampling_mask: bool = false, custom_logits_processors: sequence[logitsprocessor] = (), ): se...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 21,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/v1/worker/gpu/sample/sampler.py",
+      "quote": "if self.logprobs_mode in PROCESSED_LOGPROBS_MODES: logits = processed_logits expanded_logits = logits.shape[0] != idx_mapping_np.shape[0] cu_num_logits = cu_num_logits_np.tolist() if expanded_logits else None logprobs_tensors = compute_topk_scores( logits, num_logprobs, sampled, cu_num_logits, logprob_token_ids_state=self.logprob_token_ids_state, expanded_idx_mapping=input_batch.expanded_idx_mapping, max_per_req_token_ids=max_per_req_token_ids, logits_mode=self.logprobs_mode in (\"raw_logits\", \"processed_logits\"), )",
+      "locator": "sampler sampling branch, logprobs tensor mode selection",
+      "status": "valid",
+      "context": "...led, idx_mapping) if logprobs_dims is not none: num_logprobs, max_per_req_token_ids = logprobs_dims if self.logprobs_mode in processed_logprobs_modes: logits = processed_logits expanded_logits = logits.shape[0] != idx_mapping_np.shape[0] cu_num_logits = cu_num_logits_np.tolist() if expanded_logits else none logprobs_tensors = compute_topk_scores( logits, num_logprobs, sampled, cu_num_logits, logprob_token_ids_state=self.logprob_token_ids_state, expanded_idx_mapping=input_batch.expanded_idx_mapping, max_per_req_token_ids=max_per_req_token_ids, logits_mode=self.logprobs_mode in (\"raw_logits\", \"processed_logits\"), ) else: logprobs_tensors = none # 1 sampled token per request, except chunked-prefill requests # (seq...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 22,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/v1/worker/gpu/sample/logprob.py",
+      "quote": "if max_per_req_token_ids == 0: # Fast path: no request asked for custom logprob_token_ids. logprob_token_ids = sampled_token_ids.unsqueeze(-1) if num_logprobs > 0: topk_indices = _topk_token_ids(logits, num_logprobs) logprob_token_ids = torch.cat((logprob_token_ids, topk_indices), dim=1)",
+      "locator": "compute_topk_scores fast path",
+      "status": "valid",
+      "context": "... bool = false, ) -> logprobstensors: assert num_logprobs >= 0 batch_size, vocab_size = logits.shape if max_per_req_token_ids == 0: # fast path: no request asked for custom logprob_token_ids. logprob_token_ids = sampled_token_ids.unsqueeze(-1) if num_logprobs > 0: topk_indices = _topk_token_ids(logits, num_logprobs) logprob_token_ids = torch.cat((logprob_token_ids, topk_indices), dim=1) if logits_mode: scores = logits.gather(-1, logprob_token_ids).to(torch.float32) else: scores = comp...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 22,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/v1/worker/gpu/sample/logprob.py",
+      "quote": "# Column 0: always the sampled token, always valid. sampled = tl.load(sampled_token_ids_ptr + batch_idx) tl.store(out_token_ids_ptr + batch_idx * out_token_ids_stride, sampled) tl.store(out_valid_mask_ptr + batch_idx * out_valid_mask_stride, 1)",
+      "locator": "_fill_logprob_token_ids_kernel",
+      "status": "valid",
+      "context": "...oken_ids_stride, num_topk: tl.constexpr, padded_cols: tl.constexpr, ): batch_idx = tl.program_id(0) # column 0: always the sampled token, always valid. sampled = tl.load(sampled_token_ids_ptr + batch_idx) tl.store(out_token_ids_ptr + batch_idx * out_token_ids_stride, sampled) tl.store(out_valid_mask_ptr + batch_idx * out_valid_mask_stride, 1) req_state_idx = tl.load(expanded_idx_mapping_ptr + batch_idx) num_custom = tl.load(num_per_req_toke...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 22,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/v1/worker/gpu/sample/logprob.py",
+      "quote": "# NOTE(woosuk): To save GPU memory, we do not materialize the full # [batch_size, vocab_size] logprobs tensor. The kernel computes # max + logsumexp per row and only emits logprobs at `token_ids`.",
+      "locator": "compute_token_logprobs and _topk_log_softmax_kernel",
+      "status": "valid",
+      "context": "...dx, n) def compute_token_logprobs( logits: torch.tensor, token_ids: torch.tensor ) -> torch.tensor: # note(woosuk): to save gpu memory, we do not materialize the full # [batch_size, vocab_size] logprobs tensor. the kernel computes # max + logsumexp per row and only emits logprobs at `token_ids`. batch_size, vocab_size = logits.shape if envs.vllm_batch_invariant and ( logits.dtype != torch.floa...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 23,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/entrypoints/openai/chat_completion/serving.py",
+      "quote": "return [ ChatCompletionLogProb( token=( token := self._get_decoded_token( p[1], p[0], tokenizer, return_as_token_id=should_return_as_token_id, ) ), logprob=max(p[1].logprob, -9999.0), bytes=list(token.encode(\"utf-8\", errors=\"replace\")), ) for p in itertools.islice( logprobs.items(), chat_top_logprobs_limit(top_logprobs, return_all) ) ]",
+      "locator": "_get_top_logprobs",
+      "status": "valid",
+      "context": "... none, should_return_as_token_id: bool, return_all: bool = false, ) -> list[chatcompletionlogprob]: return [ chatcompletionlogprob( token=( token := self._get_decoded_token( p[1], p[0], tokenizer, return_as_token_id=should_return_as_token_id, ) ), logprob=max(p[1].logprob, -9999.0), bytes=list(token.encode(\"utf-8\", errors=\"replace\")), ) for p in itertools.islice( logprobs.items(), chat_top_logprobs_limit(top_logprobs, return_all) ) ] def _create_chat_logprobs( self, token_ids: genericsequence[int], top_logprobs: genericsequence[dic...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 23,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/entrypoints/openai/chat_completion/serving.py",
+      "quote": "step_token = step_top_logprobs[token_id] step_decoded = step_token.decoded_token logprobs_content.append( ChatCompletionLogProbsContent( token=self._get_decoded_token( step_token, token_id, tokenizer, should_return_as_token_id, ), logprob=max(step_token.logprob, -9999.0), bytes=( None if step_decoded is None else list(step_decoded.encode(\"utf-8\", errors=\"replace\")) ), top_logprobs=self._get_top_logprobs( step_top_logprobs, num_output_top_logprobs, tokenizer, should_return_as_token_id, return_all=bool(logprob_token_ids), ), ) )",
+      "locator": "_create_chat_logprobs, present-token branch",
+      "status": "valid",
+      "context": "...pletionlogprobscontent( token=token, bytes=list(token.encode(\"utf-8\", errors=\"replace\")), ) ) else: step_token = step_top_logprobs[token_id] step_decoded = step_token.decoded_token logprobs_content.append( chatcompletionlogprobscontent( token=self._get_decoded_token( step_token, token_id, tokenizer, should_return_as_token_id, ), logprob=max(step_token.logprob, -9999.0), bytes=( none if step_decoded is none else list(step_decoded.encode(\"utf-8\", errors=\"replace\")) ), top_logprobs=self._get_top_logprobs( step_top_logprobs, num_output_top_logprobs, tokenizer, should_return_as_token_id, return_all=bool(logprob_token_ids), ), ) ) return chatcompletionlogprobs(content=logprobs_content)",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 23,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/entrypoints/openai/chat_completion/serving.py",
+      "quote": "if step_top_logprobs is None or step_top_logprobs.get(token_id) is None: if should_return_as_token_id: token = format_token_id_placeholder(token_id) else: if tokenizer is None: raise ValueError( \"Unable to get tokenizer because `skip_tokenizer_init=True`\" ) token = tokenizer.decode(token_id) logprobs_content.append( ChatCompletionLogProbsContent( token=token, bytes=list(token.encode(\"utf-8\", errors=\"replace\")), ) )",
+      "locator": "_create_chat_logprobs, missing-token branch",
+      "status": "valid",
+      "context": "..._tokens_as_token_ids ) for i, token_id in enumerate(token_ids): step_top_logprobs = top_logprobs[i] if step_top_logprobs is none or step_top_logprobs.get(token_id) is none: if should_return_as_token_id: token = format_token_id_placeholder(token_id) else: if tokenizer is none: raise valueerror( \"unable to get tokenizer because `skip_tokenizer_init=true`\" ) token = tokenizer.decode(token_id) logprobs_content.append( chatcompletionlogprobscontent( token=token, bytes=list(token.encode(\"utf-8\", errors=\"replace\")), ) ) else: step_token = step_top_logprobs[token_id] step_decoded = step_token.decoded_token logprobs_con...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 24,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/entrypoints/generate/base/serving.py",
+      "quote": "How many of a position's logprob candidates `/v1/chat/completions` returns, in the engine's order (sampled token first): the first `top_logprobs`, none when it is unset, and all of them (`None`) for `top_logprobs=-1` or `logprob_token_ids` (`return_all`). Shared with chat derender so the two cannot drift.",
+      "locator": "chat_top_logprobs_limit docstring",
+      "status": "valid",
+      "context": "...def chat_top_logprobs_limit( top_logprobs: int | none, return_all: bool = false ) -> int | none: \"\"\"how many of a position's logprob candidates `/v1/chat/completions` returns, in the engine's order (sampled token first): the first `top_logprobs`, none when it is unset, and all of them (`none`) for `top_logprobs=-1` or `logprob_token_ids` (`return_all`). shared with chat derender so the two cannot drift.\"\"\" if return_all or top_logprobs == -1: return none return top_logprobs or 0 def completion_top_log...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 24,
+      "source_url": "https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/entrypoints/generate/base/serving.py",
+      "quote": "if return_all or top_logprobs == -1: return None return top_logprobs or 0",
+      "locator": "chat_top_logprobs_limit body",
+      "status": "valid",
+      "context": "...bs=-1` or `logprob_token_ids` (`return_all`). shared with chat derender so the two cannot drift.\"\"\" if return_all or top_logprobs == -1: return none return top_logprobs or 0 def completion_top_logprobs_limit( logprobs: int | none, return_all: bool = false ) -> int | none: ...",
+      "match_type": "exact"
+    },
+    {
+      "source_index": 25,
+      "source_url": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/raw/main/generation_config.json",
+      "quote": "{ \"_from_model_config\": true, \"bos_token_id\": 1, \"eos_token_id\": 2, \"transformers_version\": \"4.43.0.dev0\" }",
+      "locator": "entire raw generation_config.json",
+      "status": "valid",
+      "context": "{ \"_from_model_config\": true, \"bos_token_id\": 1, \"eos_token_id\": 2, \"transformers_version\": \"4.43.0.dev0\" }",
+      "match_type": "exact"
+    }
+  ]
+}
