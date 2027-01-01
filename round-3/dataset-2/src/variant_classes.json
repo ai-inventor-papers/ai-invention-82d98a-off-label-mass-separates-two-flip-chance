@@ -1,0 +1,268 @@
+{
+  "rule_text": "a token id is in the Yes class or the No class when its decoded single-token text after stripping surrounding whitespace and trailing '. , ! ? ; :' lowercases to 'yes' or 'no'.",
+  "rule_implementation": {
+    "language": "Python 3",
+    "steps": [
+      {
+        "step": 1,
+        "code": "s = decoded.strip()",
+        "description": "strip surrounding Unicode whitespace"
+      },
+      {
+        "step": 2,
+        "code": "s = s.rstrip('.,!?;:')",
+        "description": "strip trailing characters '.', ',', '!', '?', ';', ':'"
+      },
+      {
+        "step": 3,
+        "code": "s = s.strip()",
+        "description": "strip surrounding whitespace again"
+      },
+      {
+        "step": 4,
+        "code": "s = s.lower()",
+        "description": "lowercase"
+      }
+    ],
+    "classification": "class='Yes' if s == 'yes'; class='No' if s == 'no'; else not a class member"
+  },
+  "tokenizer": {
+    "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+    "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+    "revision_status": "pinned commit SHA 04d8a90549d23fc6bd7f642064003592df51e9b3; huggingface_hub.hf_hub_download at this explicit revision returned the pinned file bytes with matching sizes/SHA-256",
+    "loader": "transformers.AutoTokenizer.from_pretrained(repo_id='mistralai/Mistral-Nemo-Instruct-2407', revision='04d8a90549d23fc6bd7f642064003592df51e9b3', use_fast=True, trust_remote_code=False, cache_dir='scratch/hf/hub')",
+    "tokenizer_class": "MistralCommonBackend",
+    "backend": "mistral_common",
+    "backend_tokenizer_class": "MistralTokenizer",
+    "backend_tokenizer_version": "v3",
+    "tekkenizer_class": "Tekkenizer",
+    "tekkenizer_version": "v3",
+    "vocab_size": 131072,
+    "package_versions": {
+      "transformers": "5.27.1",
+      "tokenizers": "0.23.3",
+      "mistral_common": "1.13.1",
+      "huggingface_hub": "2.9.0",
+      "datasets": "5.2.0",
+      "pyarrow": "27.0.0"
+    },
+    "files": [
+      {
+        "filename": "tekken.json",
+        "size_bytes": 14801223,
+        "sha256": "eccd1665d2e477697c33cb7f0daa6f6dfefc57a0a6bceb66d4be52952f827516",
+        "used_by_loader": true,
+        "role": "primary Tekkenizer vocabulary+pattern file loaded by MistralCommonBackend"
+      },
+      {
+        "filename": "tokenizer.json",
+        "size_bytes": 9264445,
+        "sha256": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db",
+        "used_by_loader": false,
+        "role": "HF-format tokenizer artifact used only for independent cross-check"
+      },
+      {
+        "filename": "tokenizer_config.json",
+        "size_bytes": 181297,
+        "sha256": "67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a",
+        "used_by_loader": false,
+        "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+      },
+      {
+        "filename": "special_tokens_map.json",
+        "size_bytes": 414,
+        "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+        "used_by_loader": false,
+        "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+      },
+      {
+        "filename": "vocab.json",
+        "size_bytes": 2472536,
+        "sha256": "8572e8853a6b2f2d830de4afa15d43c49257d367abf3c5fd2f6f7687bcd8f63d",
+        "used_by_loader": false,
+        "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+      },
+      {
+        "filename": "merges.txt",
+        "size_bytes": 3127378,
+        "sha256": "4e4d41c64d2ed2e26713ae7af7c958b07df532a6f4498dffa9a2cf7f4c6c0aa6",
+        "used_by_loader": false,
+        "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+      }
+    ]
+  },
+  "enumeration": {
+    "ids_source": "sorted union of tokenizer.get_vocab().values(), range(len(tokenizer)), tokenizer.all_special_ids; special and added tokens are NOT excluded",
+    "ids_enumerated": 131072,
+    "id_min": 0,
+    "id_max": 131071,
+    "contiguous": true,
+    "decode_call": "tokenizer.decode([id], skip_special_tokens=False, clean_up_tokenization_spaces=False)",
+    "ids_scanned": 131072,
+    "decode_errors": 0,
+    "members_after_normalization": 12,
+    "canonical_probes": [
+      {
+        "probe": " Yes",
+        "token_ids": [
+          13830
+        ],
+        "decoded": [
+          " Yes"
+        ],
+        "expected_class": "Yes"
+      },
+      {
+        "probe": "Yes",
+        "token_ids": [
+          16860
+        ],
+        "decoded": [
+          "Yes"
+        ],
+        "expected_class": "Yes"
+      },
+      {
+        "probe": "yes",
+        "token_ids": [
+          13059
+        ],
+        "decoded": [
+          "yes"
+        ],
+        "expected_class": "Yes"
+      },
+      {
+        "probe": "YES",
+        "token_ids": [
+          51935
+        ],
+        "decoded": [
+          "YES"
+        ],
+        "expected_class": "Yes"
+      },
+      {
+        "probe": " No",
+        "token_ids": [
+          3501
+        ],
+        "decoded": [
+          " No"
+        ],
+        "expected_class": "No"
+      },
+      {
+        "probe": "No",
+        "token_ids": [
+          4753
+        ],
+        "decoded": [
+          "No"
+        ],
+        "expected_class": "No"
+      },
+      {
+        "probe": "no",
+        "token_ids": [
+          2649
+        ],
+        "decoded": [
+          "no"
+        ],
+        "expected_class": "No"
+      },
+      {
+        "probe": "NO",
+        "token_ids": [
+          16071
+        ],
+        "decoded": [
+          "NO"
+        ],
+        "expected_class": "No"
+      }
+    ]
+  },
+  "counts": {
+    "Yes": 6,
+    "No": 6
+  },
+  "members": [
+    {
+      "token_id": 13059,
+      "decoded": "yes",
+      "normalized": "yes",
+      "class": "Yes"
+    },
+    {
+      "token_id": 13830,
+      "decoded": " Yes",
+      "normalized": "yes",
+      "class": "Yes"
+    },
+    {
+      "token_id": 14842,
+      "decoded": " yes",
+      "normalized": "yes",
+      "class": "Yes"
+    },
+    {
+      "token_id": 16860,
+      "decoded": "Yes",
+      "normalized": "yes",
+      "class": "Yes"
+    },
+    {
+      "token_id": 51935,
+      "decoded": "YES",
+      "normalized": "yes",
+      "class": "Yes"
+    },
+    {
+      "token_id": 57445,
+      "decoded": " YES",
+      "normalized": "yes",
+      "class": "Yes"
+    },
+    {
+      "token_id": 1836,
+      "decoded": " no",
+      "normalized": "no",
+      "class": "No"
+    },
+    {
+      "token_id": 2649,
+      "decoded": "no",
+      "normalized": "no",
+      "class": "No"
+    },
+    {
+      "token_id": 3501,
+      "decoded": " No",
+      "normalized": "no",
+      "class": "No"
+    },
+    {
+      "token_id": 4753,
+      "decoded": "No",
+      "normalized": "no",
+      "class": "No"
+    },
+    {
+      "token_id": 14089,
+      "decoded": " NO",
+      "normalized": "no",
+      "class": "No"
+    },
+    {
+      "token_id": 16071,
+      "decoded": "NO",
+      "normalized": "no",
+      "class": "No"
+    }
+  ],
+  "table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+  "table_sha256_definition": "SHA-256 over UTF-8 bytes of json.dumps({'counts': counts, 'members': members}, ensure_ascii=False, sort_keys=True, separators=(',',':')); members sorted by class (Yes before No) then token_id ascending; counts keys 'Yes','No'.",
+  "residual_tokenizer_identity_risk": "The class table comes from the HF mistralai/Mistral-Nemo-Instruct-2407 tokenizer at revision 04d8a90549d23fc6bd7f642064003592df51e9b3; the served Parasail fp8 vocabulary is not verified by this artifact because it makes zero calls. Match returned token strings against these members and flag a missing/mismatched class rather than trusting ids."
+}

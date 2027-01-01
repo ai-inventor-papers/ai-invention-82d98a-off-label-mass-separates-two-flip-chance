@@ -1,0 +1,4304 @@
+{
+  "artifact_id": "dataset_iter3_dir2_1",
+  "artifact_type": "dataset",
+  "validation_status": "ok",
+  "overall_pass": true,
+  "source_mode": "regenerated_pinned_hf",
+  "staged_source_found": false,
+  "unchanged_no_download_claim": false,
+  "verdict_for_no_download_objective": "no",
+  "generated_at_utc": "2027-01-01T13:43:39Z",
+  "validator": {
+    "script": "code/validate_artifact.py",
+    "runtime_python": {
+      "python": "3.12.14",
+      "implementation": "CPython",
+      "executable_basename": "python"
+    },
+    "schema_copy": "schema/exp_sel_data_out.json",
+    "schema_sha256": "9050e879cd3d98ad62d4f4ae05599c29708805f1f02fe1cdee750fcdf0b31685"
+  },
+  "checks_total": 64,
+  "checks_passed": 64,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "staged_source_availability",
+      "expected": {
+        "source_mode": "regenerated_pinned_hf",
+        "staged_source_found": false,
+        "unchanged_no_download_claim": false
+      },
+      "observed": {
+        "source_mode": "regenerated_pinned_hf",
+        "staged_source_found": false,
+        "unchanged_no_download_claim": false,
+        "searched": [
+          "workspace root for staged full_data_out.json (none)",
+          "inputs/ (absent)",
+          "staged/ (absent)",
+          "user_uploads/ (absent)",
+          "no explicit staged input named in the step prompt"
+        ],
+        "staged_candidates_found": []
+      },
+      "pass": true,
+      "note": "The direction declares depends_on: [] and no harness-staged copy of art_rkd7nUXicD3K was present; P2 regeneration from pinned public HF revisions is used and the unchanged/no-download premise is answered No."
+    },
+    {
+      "name": "pinned_download_files_size_sha256",
+      "expected": {
+        "data/validation-00000-of-00001.parquet": {
+          "repo_id": "google/boolq",
+          "repo_type": "dataset",
+          "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+          "size_bytes": 1257630,
+          "sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8"
+        },
+        "README.md": {
+          "repo_id": "google/boolq",
+          "repo_type": "dataset",
+          "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+          "size_bytes": 6570,
+          "sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4"
+        },
+        "tekken.json": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "repo_type": "model",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "size_bytes": 14801223,
+          "sha256": "eccd1665d2e477697c33cb7f0daa6f6dfefc57a0a6bceb66d4be52952f827516"
+        },
+        "tokenizer.json": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "repo_type": "model",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "size_bytes": 9264445,
+          "sha256": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db"
+        },
+        "tokenizer_config.json": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "repo_type": "model",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "size_bytes": 181297,
+          "sha256": "67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a"
+        },
+        "special_tokens_map.json": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "repo_type": "model",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "size_bytes": 414,
+          "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0"
+        },
+        "vocab.json": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "repo_type": "model",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "size_bytes": 2472536,
+          "sha256": "8572e8853a6b2f2d830de4afa15d43c49257d367abf3c5fd2f6f7687bcd8f63d"
+        },
+        "merges.txt": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "repo_type": "model",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "size_bytes": 3127378,
+          "sha256": "4e4d41c64d2ed2e26713ae7af7c958b07df532a6f4498dffa9a2cf7f4c6c0aa6"
+        }
+      },
+      "observed": {
+        "data/validation-00000-of-00001.parquet": {
+          "repo_id": "google/boolq",
+          "repo_type": "dataset",
+          "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+          "size_bytes": 1257630,
+          "sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8",
+          "local_path_relative": "scratch/hf/hub/blobs/4c/4c79f4f7c45d10e1fc2a0790a7a7905e313721a6d77a0e02cd54150dc9242fcd"
+        },
+        "README.md": {
+          "repo_id": "google/boolq",
+          "repo_type": "dataset",
+          "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+          "size_bytes": 6570,
+          "sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+          "local_path_relative": "scratch/hf/hub/datasets--google--boolq/blobs/5f4799732ac5ef5996a61d51973210cb2da61629"
+        },
+        "tekken.json": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "repo_type": "model",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "size_bytes": 14801223,
+          "sha256": "eccd1665d2e477697c33cb7f0daa6f6dfefc57a0a6bceb66d4be52952f827516",
+          "local_path_relative": "scratch/hf/hub/blobs/bc/bc7a844926e3a2c04f8fb005ebf9f956f76dfaee1f6dd776d8d5ea762484796e"
+        },
+        "tokenizer.json": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "repo_type": "model",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "size_bytes": 9264445,
+          "sha256": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db",
+          "local_path_relative": "scratch/hf/hub/models--mistralai--Mistral-Nemo-Instruct-2407/blobs/ec5acd742ca3df11b3b7933152376b737565842d"
+        },
+        "tokenizer_config.json": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "repo_type": "model",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "size_bytes": 181297,
+          "sha256": "67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a",
+          "local_path_relative": "scratch/hf/hub/models--mistralai--Mistral-Nemo-Instruct-2407/blobs/15f29a02681ccd10caf0f033de0dd2cfc0ad2982"
+        },
+        "special_tokens_map.json": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "repo_type": "model",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "size_bytes": 414,
+          "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+          "local_path_relative": "scratch/hf/hub/models--mistralai--Mistral-Nemo-Instruct-2407/blobs/451134b2ddc2e78555d1e857518c54b4bdc2e87d"
+        },
+        "vocab.json": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "repo_type": "model",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "size_bytes": 2472536,
+          "sha256": "8572e8853a6b2f2d830de4afa15d43c49257d367abf3c5fd2f6f7687bcd8f63d",
+          "local_path_relative": "scratch/hf/hub/models--mistralai--Mistral-Nemo-Instruct-2407/blobs/1a16106ee5912ae5a9685e15409b2461da2e270e"
+        },
+        "merges.txt": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "repo_type": "model",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "size_bytes": 3127378,
+          "sha256": "4e4d41c64d2ed2e26713ae7af7c958b07df532a6f4498dffa9a2cf7f4c6c0aa6",
+          "local_path_relative": "scratch/hf/hub/models--mistralai--Mistral-Nemo-Instruct-2407/blobs/f619617c65cf57f7b8830a27be33985b9602d0c9"
+        }
+      },
+      "pass": true,
+      "note": "Every pinned file is present in scratch/hf and its size and SHA-256 equal the pinned constants."
+    },
+    {
+      "name": "dataset_card_license_and_citation",
+      "expected": {
+        "card_size_bytes": 6570,
+        "card_sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+        "license_cc_by_sa_3_0_present": true,
+        "citation_clark2019boolq_naacl_present": true
+      },
+      "observed": {
+        "card_size_bytes": 6570,
+        "card_sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+        "license_cc_by_sa_3_0_present": true,
+        "citation_clark2019boolq_naacl_present": true,
+        "provenance_copy_relative": "provenance/boolq_card_at_revision.md"
+      },
+      "pass": true,
+      "note": "The pinned dataset card was read as untrusted data only for its license and citation strings."
+    },
+    {
+      "name": "boolq_pool_rows_and_fields",
+      "expected": {
+        "rows_total": 3270,
+        "fields": [
+          "answer",
+          "passage",
+          "question"
+        ],
+        "answer_type": "bool",
+        "python_answer_is_bool": true
+      },
+      "observed": {
+        "rows_total": 3270,
+        "fields": [
+          "question",
+          "answer",
+          "passage"
+        ],
+        "answer_type": "bool",
+        "python_answer_is_bool": true
+      },
+      "pass": true,
+      "note": "Pinned validation parquet read in native order; answer is a Python bool."
+    },
+    {
+      "name": "boolq_pool_gold_counts",
+      "expected": {
+        "gold_yes": 2033,
+        "gold_no": 1237
+      },
+      "observed": {
+        "gold_yes": 2033,
+        "gold_no": 1237
+      },
+      "pass": true
+    },
+    {
+      "name": "boolq_pool_string_lengths",
+      "expected": {
+        "passage_min_chars": 38,
+        "passage_max_chars": 4781,
+        "question_max_chars_le": 100
+      },
+      "observed": {
+        "passage_min_chars": 38,
+        "passage_max_chars": 4781,
+        "question_max_chars": 100
+      },
+      "pass": true
+    },
+    {
+      "name": "boolq_full_pool_fingerprint",
+      "expected": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524",
+      "observed": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524",
+      "pass": true
+    },
+    {
+      "name": "selection_ids",
+      "expected": [
+        17,
+        20,
+        85,
+        90,
+        104,
+        175,
+        373,
+        444,
+        490,
+        638,
+        730,
+        794,
+        897,
+        901,
+        993,
+        1007,
+        1199,
+        1262,
+        1349,
+        1853,
+        1950,
+        2294,
+        2298,
+        2440,
+        2561,
+        2761,
+        3072,
+        3188,
+        3191,
+        3235
+      ],
+      "observed": [
+        17,
+        20,
+        85,
+        90,
+        104,
+        175,
+        373,
+        444,
+        490,
+        638,
+        730,
+        794,
+        897,
+        901,
+        993,
+        1007,
+        1199,
+        1262,
+        1349,
+        1853,
+        1950,
+        2294,
+        2298,
+        2440,
+        2561,
+        2761,
+        3072,
+        3188,
+        3191,
+        3235
+      ],
+      "pass": true
+    },
+    {
+      "name": "selection_strata",
+      "expected": {
+        "Yes": [
+          17,
+          85,
+          90,
+          104,
+          175,
+          444,
+          901,
+          993,
+          1007,
+          1199,
+          1262,
+          1349,
+          2294,
+          2298,
+          2761
+        ],
+        "No": [
+          20,
+          373,
+          490,
+          638,
+          730,
+          794,
+          897,
+          1853,
+          1950,
+          2440,
+          2561,
+          3072,
+          3188,
+          3191,
+          3235
+        ]
+      },
+      "observed": {
+        "Yes": [
+          17,
+          85,
+          90,
+          104,
+          175,
+          444,
+          901,
+          993,
+          1007,
+          1199,
+          1262,
+          1349,
+          2294,
+          2298,
+          2761
+        ],
+        "No": [
+          20,
+          373,
+          490,
+          638,
+          730,
+          794,
+          897,
+          1853,
+          1950,
+          2440,
+          2561,
+          3072,
+          3188,
+          3191,
+          3235
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "selection_hashes_and_ranks",
+      "expected": {
+        "17": {
+          "selection_hash": "01f76a335ffab2002decba41b3f170b54cb83f1bd2ef602b1abbf30931c79f38",
+          "selection_rank": 13
+        },
+        "20": {
+          "selection_hash": "01217c586178a43a51bbc4ac3334fac4cdc3affe0a0f81d9992c8a36d3f8a5ce",
+          "selection_rank": 4
+        },
+        "85": {
+          "selection_hash": "015a6fc1434fb8dbaf44b0b8eab1bc02564ec61fa207af38cd0a6ae613bad4cf",
+          "selection_rank": 8
+        },
+        "90": {
+          "selection_hash": "012ad20b7f6e7c612242e9b79f14978319e5218148282434bc69d89ee6ac56b7",
+          "selection_rank": 6
+        },
+        "104": {
+          "selection_hash": "00d42813ddc955124ef812e81e47d6a7f9590f09c1dc5434e5ca92ecbe19d47f",
+          "selection_rank": 3
+        },
+        "175": {
+          "selection_hash": "012f19752aa8eb41eb20e00f294d1d646ffebbbcbe7047ac02a0152a17184472",
+          "selection_rank": 7
+        },
+        "373": {
+          "selection_hash": "02f6e8f25070d94c83000bfbd2d285e7bbec1912746d7e2f8847151a9d7f5344",
+          "selection_rank": 14
+        },
+        "444": {
+          "selection_hash": "00d41d8a86cce1173d50accdb062ed0e33f15b4bf5e3fdd01d85b0a82cc4c7ae",
+          "selection_rank": 2
+        },
+        "490": {
+          "selection_hash": "01dfc11dbbe79101e51e18ba170d1b4ece6c36c10a1d81423195c239a07fa934",
+          "selection_rank": 10
+        },
+        "638": {
+          "selection_hash": "00ea0efa5dde2dd65098c74a1a30f587b6910b43b4f25eeb7b52befd1ddaaad4",
+          "selection_rank": 3
+        },
+        "730": {
+          "selection_hash": "01aa1ff357d3ed720a538067e567645acae3f24c3b13f914e8f6aeff4e953d64",
+          "selection_rank": 8
+        },
+        "794": {
+          "selection_hash": "014a983386415799cdf4cd43e9deb8772ed1d3fc62c20f2d51d2edce23b84151",
+          "selection_rank": 5
+        },
+        "897": {
+          "selection_hash": "01763a36bfcdb60930d85b0dae2dc274a824d7d433425da1fa18d334b391ff5e",
+          "selection_rank": 7
+        },
+        "901": {
+          "selection_hash": "00fef83ad4fa36e4db3c7bac81645f7c7d8cc310aef637164ca4cc1733a03005",
+          "selection_rank": 4
+        },
+        "993": {
+          "selection_hash": "008294aa684c6494101f6febc5ff226af5adbbabe5f2edb51c36f23d9b7fe15f",
+          "selection_rank": 1
+        },
+        "1007": {
+          "selection_hash": "01ab519d5a1924055d2d2b86cd1c5c05064d649c0bacf1c782b42dfa8921d0a9",
+          "selection_rank": 10
+        },
+        "1199": {
+          "selection_hash": "01c12869a3e61f9cca85dc35f90b1d619619a0ff7c1b594f97ddcb61e834f3ff",
+          "selection_rank": 11
+        },
+        "1262": {
+          "selection_hash": "02097dbbd447f68ef6a9954f44b6fe700aa5afc474c30c298407e4a0cccf438c",
+          "selection_rank": 14
+        },
+        "1349": {
+          "selection_hash": "00191f8517608312486de901d63c8c3bd5c8d1e8ad01bfd68d9c23ab209e8dab",
+          "selection_rank": 0
+        },
+        "1853": {
+          "selection_hash": "021d43fbef0e5ad581987bd68706a8490fa0937d412a6899db141dadb0d9efbb",
+          "selection_rank": 11
+        },
+        "1950": {
+          "selection_hash": "01731997aa44931c9160b2a659cd065c451513e6da98c4ecc68bfbb0fc2f9740",
+          "selection_rank": 6
+        },
+        "2294": {
+          "selection_hash": "010cec4dc9324cccde35480f1a1d18ea2616c20df70c88091354b7f7dddd177a",
+          "selection_rank": 5
+        },
+        "2298": {
+          "selection_hash": "017df57fcb386fc0342d9ead6c747c29fccb6dcc5c7a65f56d4e9a02c8de0154",
+          "selection_rank": 9
+        },
+        "2440": {
+          "selection_hash": "02a5115bd01bb24f4e2067cda68925b8befba3e3ec6609afebe04ffba9f386e4",
+          "selection_rank": 12
+        },
+        "2561": {
+          "selection_hash": "02c1133c763ebc5539373ac0c5bf22176898faa03e04083f5e4b6a2aa1510ae4",
+          "selection_rank": 13
+        },
+        "2761": {
+          "selection_hash": "01f7608f00e7c8e1f9217d9d310e9702e3d892b5dc0423d55947a6544c9549bf",
+          "selection_rank": 12
+        },
+        "3072": {
+          "selection_hash": "00c42eab11c033d80cbbe3b56ae10f017d3190815bc9329ba8efe38c13406a01",
+          "selection_rank": 2
+        },
+        "3188": {
+          "selection_hash": "01bdf53f55f077cddb16eecc22c1409b4edc16741e1d0bf63a022df1bcbee2d8",
+          "selection_rank": 9
+        },
+        "3191": {
+          "selection_hash": "0034cb04abf1bdefc91a2f640c12470561e1041533c43908003af981fb6424e3",
+          "selection_rank": 0
+        },
+        "3235": {
+          "selection_hash": "0071f484b52bc9721a68d348975b2711c842e643623fa696c74d32fc50112b3f",
+          "selection_rank": 1
+        }
+      },
+      "observed": {
+        "17": {
+          "selection_hash": "01f76a335ffab2002decba41b3f170b54cb83f1bd2ef602b1abbf30931c79f38",
+          "selection_rank": 13
+        },
+        "20": {
+          "selection_hash": "01217c586178a43a51bbc4ac3334fac4cdc3affe0a0f81d9992c8a36d3f8a5ce",
+          "selection_rank": 4
+        },
+        "85": {
+          "selection_hash": "015a6fc1434fb8dbaf44b0b8eab1bc02564ec61fa207af38cd0a6ae613bad4cf",
+          "selection_rank": 8
+        },
+        "90": {
+          "selection_hash": "012ad20b7f6e7c612242e9b79f14978319e5218148282434bc69d89ee6ac56b7",
+          "selection_rank": 6
+        },
+        "104": {
+          "selection_hash": "00d42813ddc955124ef812e81e47d6a7f9590f09c1dc5434e5ca92ecbe19d47f",
+          "selection_rank": 3
+        },
+        "175": {
+          "selection_hash": "012f19752aa8eb41eb20e00f294d1d646ffebbbcbe7047ac02a0152a17184472",
+          "selection_rank": 7
+        },
+        "373": {
+          "selection_hash": "02f6e8f25070d94c83000bfbd2d285e7bbec1912746d7e2f8847151a9d7f5344",
+          "selection_rank": 14
+        },
+        "444": {
+          "selection_hash": "00d41d8a86cce1173d50accdb062ed0e33f15b4bf5e3fdd01d85b0a82cc4c7ae",
+          "selection_rank": 2
+        },
+        "490": {
+          "selection_hash": "01dfc11dbbe79101e51e18ba170d1b4ece6c36c10a1d81423195c239a07fa934",
+          "selection_rank": 10
+        },
+        "638": {
+          "selection_hash": "00ea0efa5dde2dd65098c74a1a30f587b6910b43b4f25eeb7b52befd1ddaaad4",
+          "selection_rank": 3
+        },
+        "730": {
+          "selection_hash": "01aa1ff357d3ed720a538067e567645acae3f24c3b13f914e8f6aeff4e953d64",
+          "selection_rank": 8
+        },
+        "794": {
+          "selection_hash": "014a983386415799cdf4cd43e9deb8772ed1d3fc62c20f2d51d2edce23b84151",
+          "selection_rank": 5
+        },
+        "897": {
+          "selection_hash": "01763a36bfcdb60930d85b0dae2dc274a824d7d433425da1fa18d334b391ff5e",
+          "selection_rank": 7
+        },
+        "901": {
+          "selection_hash": "00fef83ad4fa36e4db3c7bac81645f7c7d8cc310aef637164ca4cc1733a03005",
+          "selection_rank": 4
+        },
+        "993": {
+          "selection_hash": "008294aa684c6494101f6febc5ff226af5adbbabe5f2edb51c36f23d9b7fe15f",
+          "selection_rank": 1
+        },
+        "1007": {
+          "selection_hash": "01ab519d5a1924055d2d2b86cd1c5c05064d649c0bacf1c782b42dfa8921d0a9",
+          "selection_rank": 10
+        },
+        "1199": {
+          "selection_hash": "01c12869a3e61f9cca85dc35f90b1d619619a0ff7c1b594f97ddcb61e834f3ff",
+          "selection_rank": 11
+        },
+        "1262": {
+          "selection_hash": "02097dbbd447f68ef6a9954f44b6fe700aa5afc474c30c298407e4a0cccf438c",
+          "selection_rank": 14
+        },
+        "1349": {
+          "selection_hash": "00191f8517608312486de901d63c8c3bd5c8d1e8ad01bfd68d9c23ab209e8dab",
+          "selection_rank": 0
+        },
+        "1853": {
+          "selection_hash": "021d43fbef0e5ad581987bd68706a8490fa0937d412a6899db141dadb0d9efbb",
+          "selection_rank": 11
+        },
+        "1950": {
+          "selection_hash": "01731997aa44931c9160b2a659cd065c451513e6da98c4ecc68bfbb0fc2f9740",
+          "selection_rank": 6
+        },
+        "2294": {
+          "selection_hash": "010cec4dc9324cccde35480f1a1d18ea2616c20df70c88091354b7f7dddd177a",
+          "selection_rank": 5
+        },
+        "2298": {
+          "selection_hash": "017df57fcb386fc0342d9ead6c747c29fccb6dcc5c7a65f56d4e9a02c8de0154",
+          "selection_rank": 9
+        },
+        "2440": {
+          "selection_hash": "02a5115bd01bb24f4e2067cda68925b8befba3e3ec6609afebe04ffba9f386e4",
+          "selection_rank": 12
+        },
+        "2561": {
+          "selection_hash": "02c1133c763ebc5539373ac0c5bf22176898faa03e04083f5e4b6a2aa1510ae4",
+          "selection_rank": 13
+        },
+        "2761": {
+          "selection_hash": "01f7608f00e7c8e1f9217d9d310e9702e3d892b5dc0423d55947a6544c9549bf",
+          "selection_rank": 12
+        },
+        "3072": {
+          "selection_hash": "00c42eab11c033d80cbbe3b56ae10f017d3190815bc9329ba8efe38c13406a01",
+          "selection_rank": 2
+        },
+        "3188": {
+          "selection_hash": "01bdf53f55f077cddb16eecc22c1409b4edc16741e1d0bf63a022df1bcbee2d8",
+          "selection_rank": 9
+        },
+        "3191": {
+          "selection_hash": "0034cb04abf1bdefc91a2f640c12470561e1041533c43908003af981fb6424e3",
+          "selection_rank": 0
+        },
+        "3235": {
+          "selection_hash": "0071f484b52bc9721a68d348975b2711c842e643623fa696c74d32fc50112b3f",
+          "selection_rank": 1
+        }
+      },
+      "pass": true,
+      "note": "h(i)=SHA-256('<seed>:<i>'); rank 0 = lowest (h, i) within stratum."
+    },
+    {
+      "name": "fold_k",
+      "expected": {
+        "fold_k": 1,
+        "fold_values": [
+          0
+        ]
+      },
+      "observed": {
+        "fold_k": 1,
+        "fold_values": [
+          0
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "selection_hash_ties",
+      "expected": {
+        "ties": 0
+      },
+      "observed": {
+        "ties": 0,
+        "tie_details": []
+      },
+      "pass": true
+    },
+    {
+      "name": "regenerated_prompt_sha256_bytes_gold_match_pinned_rows",
+      "expected": {
+        "17": {
+          "prompt_sha256": "26a5761aaeff4b98a2b03024f1e64ad4c336e3a0d27f46a95f1e0ecc4016d4da",
+          "prompt_bytes": 372,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "20": {
+          "prompt_sha256": "e15d4ccf0c04bb44b810e8c94c2425827ae87d6bd4c6f69e18342df2d8716deb",
+          "prompt_bytes": 763,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "85": {
+          "prompt_sha256": "fc0da2e632be155a593f4ea3afa3330b069fc9f4a4a2e132b999c031b6ead5c9",
+          "prompt_bytes": 1068,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "90": {
+          "prompt_sha256": "a96063ab4b5381759c0945930bc5f910470e30608dbae61a993914bc01c691ec",
+          "prompt_bytes": 500,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "104": {
+          "prompt_sha256": "6d97d82706a07f557f688a4ed0bfb34ad391de1e739296d7df0b304393446548",
+          "prompt_bytes": 1263,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "175": {
+          "prompt_sha256": "bbf7862448e13bab167ee46fdb2c2cfb001c74b7d0a2636314f56a0b09d31e52",
+          "prompt_bytes": 376,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "373": {
+          "prompt_sha256": "1553f31b297d35f141a6fa32470280bfbe8086e79c9a2402bf8d934778764634",
+          "prompt_bytes": 355,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "444": {
+          "prompt_sha256": "f017a3ebc762ef97aa9d48f6f94f51d20f6060d62461e53c2a2bd6238aaf8ce4",
+          "prompt_bytes": 1235,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "490": {
+          "prompt_sha256": "af792ca81fd2637613e7ba92fa661e2d619c9b150a4ca4f27daa95c7f855f880",
+          "prompt_bytes": 417,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "638": {
+          "prompt_sha256": "884716ba91e8f9fa8a0d2319c588077dada28c8cfabbdbdcb883b3ffbbba5505",
+          "prompt_bytes": 1000,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "730": {
+          "prompt_sha256": "1774bf028acfffb51e10b75dc541af055c1476a466010ba8a1644a3554df7ffd",
+          "prompt_bytes": 684,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "794": {
+          "prompt_sha256": "bd02cc5d20159167a62d4b5e1d4ae36eac40912285bef33fa0c7e259c93b2d07",
+          "prompt_bytes": 341,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "897": {
+          "prompt_sha256": "2e566984df38a1130aff0c88a315f5001b46f46cfd1f4b6b86384d20a2f6d79a",
+          "prompt_bytes": 641,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "901": {
+          "prompt_sha256": "616cd752b8b52bff6911bafb5dc4dc6811b1a3dd09d996a75b3068f560b38022",
+          "prompt_bytes": 1094,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "993": {
+          "prompt_sha256": "3b6d2f8925bc44b4393fc03a4c919a9a8be42f8302097528b02467a0991286a5",
+          "prompt_bytes": 1221,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "1007": {
+          "prompt_sha256": "0412369418105c2c1be385f7c678dcc1fe4b43df0f783a3e27ab0dd1e1ab9987",
+          "prompt_bytes": 255,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "1199": {
+          "prompt_sha256": "f9b10fd0b77310b3d256e1c803cce1bf1f835b44f487f32660087b0c81b478b3",
+          "prompt_bytes": 1250,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "1262": {
+          "prompt_sha256": "d7f6c68250d3d6d22768de12cb17211c6dd48d9db25a6f678a5ee2bab22b0857",
+          "prompt_bytes": 506,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "1349": {
+          "prompt_sha256": "170b13eaee4ec590e40a8ee286b5de28ed90139cf6217bd928cfcd9a45722739",
+          "prompt_bytes": 1078,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "1853": {
+          "prompt_sha256": "72cb1efdfe64ea8e6b8f4fa2eecf30da4cf0a21a97b0285f8cb0cefbd9b301dd",
+          "prompt_bytes": 332,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "1950": {
+          "prompt_sha256": "94ff427086397b1dfbe82c7cb49efa3637be263a677077845b033a706d8a0b1a",
+          "prompt_bytes": 471,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "2294": {
+          "prompt_sha256": "28672387c9b3a8a3ca5095b3d777d753bae7cef9f48e6d576f14ca873f01593b",
+          "prompt_bytes": 666,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "2298": {
+          "prompt_sha256": "7046f891d5aba737f2a42fe330d7d8dd5788baf3e417d6a5bed38207da952fb5",
+          "prompt_bytes": 412,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "2440": {
+          "prompt_sha256": "f60e5f87b39cfdb50577d01999b05a93edb5458afd96471829b08ed77030c894",
+          "prompt_bytes": 678,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "2561": {
+          "prompt_sha256": "8e9bc7b42facf3ec8fa07fe93179f269c3931fa99b9d24408b658ce626ba9fe4",
+          "prompt_bytes": 378,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "2761": {
+          "prompt_sha256": "e062391ef53b5072be0685ccb9e4047cf796d27db2d4b93cf31746d0c1cb8620",
+          "prompt_bytes": 427,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "3072": {
+          "prompt_sha256": "986f2657a8716876b5fda60928a800eaa15a674db153a0d5d66ea7648a10b2ba",
+          "prompt_bytes": 599,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "3188": {
+          "prompt_sha256": "5af14f1cf1784bbe77c283b8097d566e9ab49679583f0b1140a7626cc54b86e4",
+          "prompt_bytes": 415,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "3191": {
+          "prompt_sha256": "84f0c77a58c9057b122aa979662ca294752c972432b0aa7fe35d96de49d0cd61",
+          "prompt_bytes": 526,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "3235": {
+          "prompt_sha256": "3786306c551ec9efb093976e75f5a43c8c65f6dd951cd25973c4cdfad13c89f7",
+          "prompt_bytes": 377,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        }
+      },
+      "observed": {
+        "17": {
+          "prompt_sha256": "26a5761aaeff4b98a2b03024f1e64ad4c336e3a0d27f46a95f1e0ecc4016d4da",
+          "prompt_bytes": 372,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "20": {
+          "prompt_sha256": "e15d4ccf0c04bb44b810e8c94c2425827ae87d6bd4c6f69e18342df2d8716deb",
+          "prompt_bytes": 763,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "85": {
+          "prompt_sha256": "fc0da2e632be155a593f4ea3afa3330b069fc9f4a4a2e132b999c031b6ead5c9",
+          "prompt_bytes": 1068,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "90": {
+          "prompt_sha256": "a96063ab4b5381759c0945930bc5f910470e30608dbae61a993914bc01c691ec",
+          "prompt_bytes": 500,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "104": {
+          "prompt_sha256": "6d97d82706a07f557f688a4ed0bfb34ad391de1e739296d7df0b304393446548",
+          "prompt_bytes": 1263,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "175": {
+          "prompt_sha256": "bbf7862448e13bab167ee46fdb2c2cfb001c74b7d0a2636314f56a0b09d31e52",
+          "prompt_bytes": 376,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "373": {
+          "prompt_sha256": "1553f31b297d35f141a6fa32470280bfbe8086e79c9a2402bf8d934778764634",
+          "prompt_bytes": 355,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "444": {
+          "prompt_sha256": "f017a3ebc762ef97aa9d48f6f94f51d20f6060d62461e53c2a2bd6238aaf8ce4",
+          "prompt_bytes": 1235,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "490": {
+          "prompt_sha256": "af792ca81fd2637613e7ba92fa661e2d619c9b150a4ca4f27daa95c7f855f880",
+          "prompt_bytes": 417,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "638": {
+          "prompt_sha256": "884716ba91e8f9fa8a0d2319c588077dada28c8cfabbdbdcb883b3ffbbba5505",
+          "prompt_bytes": 1000,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "730": {
+          "prompt_sha256": "1774bf028acfffb51e10b75dc541af055c1476a466010ba8a1644a3554df7ffd",
+          "prompt_bytes": 684,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "794": {
+          "prompt_sha256": "bd02cc5d20159167a62d4b5e1d4ae36eac40912285bef33fa0c7e259c93b2d07",
+          "prompt_bytes": 341,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "897": {
+          "prompt_sha256": "2e566984df38a1130aff0c88a315f5001b46f46cfd1f4b6b86384d20a2f6d79a",
+          "prompt_bytes": 641,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "901": {
+          "prompt_sha256": "616cd752b8b52bff6911bafb5dc4dc6811b1a3dd09d996a75b3068f560b38022",
+          "prompt_bytes": 1094,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "993": {
+          "prompt_sha256": "3b6d2f8925bc44b4393fc03a4c919a9a8be42f8302097528b02467a0991286a5",
+          "prompt_bytes": 1221,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "1007": {
+          "prompt_sha256": "0412369418105c2c1be385f7c678dcc1fe4b43df0f783a3e27ab0dd1e1ab9987",
+          "prompt_bytes": 255,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "1199": {
+          "prompt_sha256": "f9b10fd0b77310b3d256e1c803cce1bf1f835b44f487f32660087b0c81b478b3",
+          "prompt_bytes": 1250,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "1262": {
+          "prompt_sha256": "d7f6c68250d3d6d22768de12cb17211c6dd48d9db25a6f678a5ee2bab22b0857",
+          "prompt_bytes": 506,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "1349": {
+          "prompt_sha256": "170b13eaee4ec590e40a8ee286b5de28ed90139cf6217bd928cfcd9a45722739",
+          "prompt_bytes": 1078,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "1853": {
+          "prompt_sha256": "72cb1efdfe64ea8e6b8f4fa2eecf30da4cf0a21a97b0285f8cb0cefbd9b301dd",
+          "prompt_bytes": 332,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "1950": {
+          "prompt_sha256": "94ff427086397b1dfbe82c7cb49efa3637be263a677077845b033a706d8a0b1a",
+          "prompt_bytes": 471,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "2294": {
+          "prompt_sha256": "28672387c9b3a8a3ca5095b3d777d753bae7cef9f48e6d576f14ca873f01593b",
+          "prompt_bytes": 666,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "2298": {
+          "prompt_sha256": "7046f891d5aba737f2a42fe330d7d8dd5788baf3e417d6a5bed38207da952fb5",
+          "prompt_bytes": 412,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "2440": {
+          "prompt_sha256": "f60e5f87b39cfdb50577d01999b05a93edb5458afd96471829b08ed77030c894",
+          "prompt_bytes": 678,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "2561": {
+          "prompt_sha256": "8e9bc7b42facf3ec8fa07fe93179f269c3931fa99b9d24408b658ce626ba9fe4",
+          "prompt_bytes": 378,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "2761": {
+          "prompt_sha256": "e062391ef53b5072be0685ccb9e4047cf796d27db2d4b93cf31746d0c1cb8620",
+          "prompt_bytes": 427,
+          "gold_answer_bool": true,
+          "gold_label": "Yes",
+          "stratum": "Yes"
+        },
+        "3072": {
+          "prompt_sha256": "986f2657a8716876b5fda60928a800eaa15a674db153a0d5d66ea7648a10b2ba",
+          "prompt_bytes": 599,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "3188": {
+          "prompt_sha256": "5af14f1cf1784bbe77c283b8097d566e9ab49679583f0b1140a7626cc54b86e4",
+          "prompt_bytes": 415,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "3191": {
+          "prompt_sha256": "84f0c77a58c9057b122aa979662ca294752c972432b0aa7fe35d96de49d0cd61",
+          "prompt_bytes": 526,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        },
+        "3235": {
+          "prompt_sha256": "3786306c551ec9efb093976e75f5a43c8c65f6dd951cd25973c4cdfad13c89f7",
+          "prompt_bytes": 377,
+          "gold_answer_bool": false,
+          "gold_label": "No",
+          "stratum": "No"
+        }
+      },
+      "pass": true,
+      "note": "Prompt bytes were recomputed from the pinned parquet rows and the pinned template, then byte-compared against the stored pinned per-row SHA-256/byte-length/gold constants."
+    },
+    {
+      "name": "prompt_max_bytes",
+      "expected": {
+        "expected": 1263,
+        "le_expected": true
+      },
+      "observed": {
+        "observed": 1263
+      },
+      "pass": true
+    },
+    {
+      "name": "prompt_template_no_trailing_newline",
+      "expected": {
+        "prefix": "Passage: ",
+        "separator": "\n\nQuestion: ",
+        "suffix": "\n\nAnswer only Yes or No.",
+        "trailing_newline": false
+      },
+      "observed": {
+        "all_30_recomputed_prompts_follow_template": true
+      },
+      "pass": true
+    },
+    {
+      "name": "tokenizer_identity",
+      "expected": {
+        "tokenizer_class": "MistralCommonBackend",
+        "backend_tokenizer_class": "MistralTokenizer",
+        "backend_module": "mistral_common",
+        "backend_version": "v3",
+        "tekkenizer_class": "Tekkenizer",
+        "tekkenizer_version": "v3"
+      },
+      "observed": {
+        "tokenizer_class": "MistralCommonBackend",
+        "backend_tokenizer_class": "MistralTokenizer",
+        "backend_module": "mistral_common",
+        "backend_version": "v3",
+        "tekkenizer_class": "Tekkenizer",
+        "tekkenizer_version": "v3"
+      },
+      "pass": true
+    },
+    {
+      "name": "vocabulary_enumeration",
+      "expected": {
+        "ids_enumerated": 131072,
+        "id_min": 0,
+        "id_max": 131071,
+        "contiguous": true,
+        "tokenizer_len": 131072,
+        "vocab_size": 131072,
+        "get_vocab_entries": 130044,
+        "special_ids_count": 1000,
+        "special_ids_min": 0,
+        "special_ids_max": 999
+      },
+      "observed": {
+        "ids_enumerated": 131072,
+        "id_min": 0,
+        "id_max": 131071,
+        "contiguous": true,
+        "tokenizer_len": 131072,
+        "vocab_size": 131072,
+        "get_vocab_entries": 130044,
+        "special_ids_count": 1000,
+        "special_ids_min": 0,
+        "special_ids_max": 999
+      },
+      "pass": true,
+      "note": "ids = sorted(tokenizer.get_vocab().values() | range(len(tokenizer)) | tokenizer.all_special_ids); special ids NOT excluded."
+    },
+    {
+      "name": "variant_scan_exhaustive",
+      "expected": {
+        "ids_scanned": 131072,
+        "members_after_normalization": 12,
+        "decode_errors": 0
+      },
+      "observed": {
+        "ids_scanned": 131072,
+        "members_after_normalization": 12,
+        "decode_errors": 0,
+        "decode_error_details": []
+      },
+      "pass": true,
+      "note": "Every token id 0..131071 decoded singly; normalized equals yes/no for exactly 12 ids."
+    },
+    {
+      "name": "variant_members_exact",
+      "expected": [
+        {
+          "token_id": 13059,
+          "decoded": "yes",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 13830,
+          "decoded": " Yes",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 14842,
+          "decoded": " yes",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 16860,
+          "decoded": "Yes",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 51935,
+          "decoded": "YES",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 57445,
+          "decoded": " YES",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 1836,
+          "decoded": " no",
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 2649,
+          "decoded": "no",
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 3501,
+          "decoded": " No",
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 4753,
+          "decoded": "No",
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 14089,
+          "decoded": " NO",
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 16071,
+          "decoded": "NO",
+          "normalized": "no",
+          "class": "No"
+        }
+      ],
+      "observed": [
+        {
+          "token_id": 13059,
+          "decoded": "yes",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 13830,
+          "decoded": " Yes",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 14842,
+          "decoded": " yes",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 16860,
+          "decoded": "Yes",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 51935,
+          "decoded": "YES",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 57445,
+          "decoded": " YES",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 1836,
+          "decoded": " no",
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 2649,
+          "decoded": "no",
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 3501,
+          "decoded": " No",
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 4753,
+          "decoded": "No",
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 14089,
+          "decoded": " NO",
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 16071,
+          "decoded": "NO",
+          "normalized": "no",
+          "class": "No"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "variant_member_renormalization",
+      "expected": [
+        {
+          "token_id": 13059,
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 13830,
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 14842,
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 16860,
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 51935,
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 57445,
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 1836,
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 2649,
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 3501,
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 4753,
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 14089,
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 16071,
+          "normalized": "no",
+          "class": "No"
+        }
+      ],
+      "observed": [
+        {
+          "token_id": 13059,
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 13830,
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 14842,
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 16860,
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 51935,
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 57445,
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 1836,
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 2649,
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 3501,
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 4753,
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 14089,
+          "normalized": "no",
+          "class": "No"
+        },
+        {
+          "token_id": 16071,
+          "normalized": "no",
+          "class": "No"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "variant_class_counts",
+      "expected": {
+        "Yes": 6,
+        "No": 6
+      },
+      "observed": {
+        "Yes": 6,
+        "No": 6
+      },
+      "pass": true
+    },
+    {
+      "name": "variant_table_sha256",
+      "expected": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+      "observed": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+      "pass": true,
+      "note": "SHA-256 over UTF-8 of json.dumps({'counts': counts,'members': members}, ensure_ascii=False, sort_keys=True, separators=(',',':')); members Yes-then-No, token_id ascending."
+    },
+    {
+      "name": "canonical_probes_diagnostic_optional",
+      "expected": {
+        "all_8_single_token_and_equal": true
+      },
+      "observed": {
+        "all_8_single_token_and_equal": true,
+        "probes": [
+          {
+            "probe": " Yes",
+            "token_ids": [
+              13830
+            ],
+            "decoded": [
+              " Yes"
+            ],
+            "expected_class": "Yes"
+          },
+          {
+            "probe": "Yes",
+            "token_ids": [
+              16860
+            ],
+            "decoded": [
+              "Yes"
+            ],
+            "expected_class": "Yes"
+          },
+          {
+            "probe": "yes",
+            "token_ids": [
+              13059
+            ],
+            "decoded": [
+              "yes"
+            ],
+            "expected_class": "Yes"
+          },
+          {
+            "probe": "YES",
+            "token_ids": [
+              51935
+            ],
+            "decoded": [
+              "YES"
+            ],
+            "expected_class": "Yes"
+          },
+          {
+            "probe": " No",
+            "token_ids": [
+              3501
+            ],
+            "decoded": [
+              " No"
+            ],
+            "expected_class": "No"
+          },
+          {
+            "probe": "No",
+            "token_ids": [
+              4753
+            ],
+            "decoded": [
+              "No"
+            ],
+            "expected_class": "No"
+          },
+          {
+            "probe": "no",
+            "token_ids": [
+              2649
+            ],
+            "decoded": [
+              "no"
+            ],
+            "expected_class": "No"
+          },
+          {
+            "probe": "NO",
+            "token_ids": [
+              16071
+            ],
+            "decoded": [
+              "NO"
+            ],
+            "expected_class": "No"
+          }
+        ]
+      },
+      "pass": true,
+      "note": "Optional diagnostic only; required checks above do not depend on it."
+    },
+    {
+      "name": "manifest_order_and_ids",
+      "expected": [
+        "17a",
+        "17b",
+        "20a",
+        "20b",
+        "85a",
+        "85b",
+        "90a",
+        "90b",
+        "104a",
+        "104b",
+        "175a",
+        "175b",
+        "373a",
+        "373b",
+        "444a",
+        "444b",
+        "490a",
+        "490b",
+        "638a",
+        "638b",
+        "730a",
+        "730b",
+        "794a",
+        "794b",
+        "897a",
+        "897b",
+        "901a",
+        "901b",
+        "993a",
+        "993b",
+        "1007a",
+        "1007b",
+        "1199a",
+        "1199b",
+        "1262a",
+        "1262b",
+        "1349a",
+        "1349b",
+        "1853a",
+        "1853b",
+        "1950a",
+        "1950b",
+        "2294a",
+        "2294b",
+        "2298a",
+        "2298b",
+        "2440a",
+        "2440b",
+        "2561a",
+        "2561b",
+        "2761a",
+        "2761b",
+        "3072a",
+        "3072b",
+        "3188a",
+        "3188b",
+        "3191a",
+        "3191b",
+        "3235a",
+        "3235b"
+      ],
+      "observed": [
+        "17a",
+        "17b",
+        "20a",
+        "20b",
+        "85a",
+        "85b",
+        "90a",
+        "90b",
+        "104a",
+        "104b",
+        "175a",
+        "175b",
+        "373a",
+        "373b",
+        "444a",
+        "444b",
+        "490a",
+        "490b",
+        "638a",
+        "638b",
+        "730a",
+        "730b",
+        "794a",
+        "794b",
+        "897a",
+        "897b",
+        "901a",
+        "901b",
+        "993a",
+        "993b",
+        "1007a",
+        "1007b",
+        "1199a",
+        "1199b",
+        "1262a",
+        "1262b",
+        "1349a",
+        "1349b",
+        "1853a",
+        "1853b",
+        "1950a",
+        "1950b",
+        "2294a",
+        "2294b",
+        "2298a",
+        "2298b",
+        "2440a",
+        "2440b",
+        "2561a",
+        "2561b",
+        "2761a",
+        "2761b",
+        "3072a",
+        "3072b",
+        "3188a",
+        "3188b",
+        "3191a",
+        "3191b",
+        "3235a",
+        "3235b"
+      ],
+      "pass": true
+    },
+    {
+      "name": "manifest_item_key_sets",
+      "expected": {
+        "exactly": [
+          "id",
+          "messages",
+          "model",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "logprobs",
+          "top_logprobs",
+          "provider"
+        ],
+        "ordered": [
+          "id",
+          "messages",
+          "model",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "logprobs",
+          "top_logprobs",
+          "provider"
+        ]
+      },
+      "observed": {
+        "distinct_key_orders": [
+          [
+            "id",
+            "messages",
+            "model",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "logprobs",
+            "top_logprobs",
+            "provider"
+          ]
+        ],
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "name": "manifest_fixed_settings",
+      "expected": {
+        "model": "mistralai/mistral-nemo",
+        "max_tokens": 16,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "logprobs": true,
+        "top_logprobs": 20,
+        "provider": {
+          "only": [
+            "parasail"
+          ],
+          "order": [
+            "parasail"
+          ],
+          "allow_fallbacks": false
+        }
+      },
+      "observed": {
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "name": "manifest_messages_single_user_prompt",
+      "expected": {
+        "one_user_message_per_call": true,
+        "no_system_message": true
+      },
+      "observed": {
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "name": "manifest_counts_unique_ids_30_prompts_twice",
+      "expected": {
+        "lines": 60,
+        "distinct_prompts": 30,
+        "prompt_multiplicities": [
+          2
+        ],
+        "ids_unique": true
+      },
+      "observed": {
+        "lines": 60,
+        "distinct_prompts": 30,
+        "prompt_multiplicities": [
+          2
+        ],
+        "ids_unique": true,
+        "json_parses_without_blank_lines": true
+      },
+      "pass": true
+    },
+    {
+      "name": "manifest_pair_byte_identical_apart_from_id",
+      "expected": {
+        "all_30_pairs_identical_apart_from_id": true
+      },
+      "observed": {
+        "all_30_pairs_identical_apart_from_id": true
+      },
+      "pass": true
+    },
+    {
+      "name": "full_examples_order_and_ids",
+      "expected": [
+        "17a",
+        "17b",
+        "20a",
+        "20b",
+        "85a",
+        "85b",
+        "90a",
+        "90b",
+        "104a",
+        "104b",
+        "175a",
+        "175b",
+        "373a",
+        "373b",
+        "444a",
+        "444b",
+        "490a",
+        "490b",
+        "638a",
+        "638b",
+        "730a",
+        "730b",
+        "794a",
+        "794b",
+        "897a",
+        "897b",
+        "901a",
+        "901b",
+        "993a",
+        "993b",
+        "1007a",
+        "1007b",
+        "1199a",
+        "1199b",
+        "1262a",
+        "1262b",
+        "1349a",
+        "1349b",
+        "1853a",
+        "1853b",
+        "1950a",
+        "1950b",
+        "2294a",
+        "2294b",
+        "2298a",
+        "2298b",
+        "2440a",
+        "2440b",
+        "2561a",
+        "2561b",
+        "2761a",
+        "2761b",
+        "3072a",
+        "3072b",
+        "3188a",
+        "3188b",
+        "3191a",
+        "3191b",
+        "3235a",
+        "3235b"
+      ],
+      "observed": [
+        "17a",
+        "17b",
+        "20a",
+        "20b",
+        "85a",
+        "85b",
+        "90a",
+        "90b",
+        "104a",
+        "104b",
+        "175a",
+        "175b",
+        "373a",
+        "373b",
+        "444a",
+        "444b",
+        "490a",
+        "490b",
+        "638a",
+        "638b",
+        "730a",
+        "730b",
+        "794a",
+        "794b",
+        "897a",
+        "897b",
+        "901a",
+        "901b",
+        "993a",
+        "993b",
+        "1007a",
+        "1007b",
+        "1199a",
+        "1199b",
+        "1262a",
+        "1262b",
+        "1349a",
+        "1349b",
+        "1853a",
+        "1853b",
+        "1950a",
+        "1950b",
+        "2294a",
+        "2294b",
+        "2298a",
+        "2298b",
+        "2440a",
+        "2440b",
+        "2561a",
+        "2561b",
+        "2761a",
+        "2761b",
+        "3072a",
+        "3072b",
+        "3188a",
+        "3188b",
+        "3191a",
+        "3191b",
+        "3235a",
+        "3235b"
+      ],
+      "pass": true
+    },
+    {
+      "name": "full_examples_gold_output_map",
+      "expected": {
+        "True->Yes": 15,
+        "False->No": 15
+      },
+      "observed": {
+        "gold_yes_examples": 30,
+        "gold_no_examples": 30,
+        "all_map_consistent": true
+      },
+      "pass": true,
+      "note": "60 call rows = 30 gold Yes + 30 gold No because each of the 15/15 items has two call copies."
+    },
+    {
+      "name": "full_examples_only_input_output_metadata_keys",
+      "expected": {
+        "violations": []
+      },
+      "observed": {
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "name": "full_examples_input_equals_manifest_prompt_and_sha",
+      "expected": {
+        "all_60_inputs_equal_manifest_prompt": true,
+        "all_sha_bytes_recompute": true
+      },
+      "observed": {
+        "all_60_inputs_equal_manifest_prompt": true,
+        "all_sha_bytes_recompute": true
+      },
+      "pass": true
+    },
+    {
+      "name": "manifest_json_parse_after_write",
+      "expected": {
+        "lines": 60,
+        "parsed_objects": 60
+      },
+      "observed": {
+        "lines": 60,
+        "parsed_objects": 60
+      },
+      "pass": true
+    },
+    {
+      "name": "variant_classes_file_table_sha_matches",
+      "expected": {
+        "table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+        "counts": {
+          "Yes": 6,
+          "No": 6
+        }
+      },
+      "observed": {
+        "table_sha256_from_file": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+        "counts_from_file": {
+          "Yes": 6,
+          "No": 6
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "no_paid_calls_no_OUT_jsonl",
+      "expected": {
+        "OUT_jsonl_present": false,
+        "paid_calls": 0,
+        "spend_usd": 0.0
+      },
+      "observed": {
+        "OUT_jsonl_present": false,
+        "paid_calls": 0,
+        "spend_usd": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "no_model_weights_downloaded",
+      "expected": {
+        "safetensors_files": []
+      },
+      "observed": {
+        "safetensors_files": [],
+        "count": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "build_stage_checks_recorded",
+      "expected": {
+        "build_status": "ok",
+        "checks_total_gt_0": true,
+        "checks_failed": 0
+      },
+      "observed": {
+        "build_status": "dataset_iter3_dir2_1",
+        "summary": {
+          "checks_total": 37,
+          "checks_passed": 37,
+          "checks_failed": 0,
+          "all_pass": true
+        },
+        "build_stage_checks_failed": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "output_files_present_and_hashed",
+      "expected": {
+        "files": [
+          "experiment_items.jsonl",
+          "variant_classes.json",
+          "full_data_out.json",
+          "mini_data_out.json",
+          "preview_data_out.json",
+          "schema/exp_sel_data_out.json",
+          "provenance/boolq_card_at_revision.md"
+        ],
+        "missing": []
+      },
+      "observed": {
+        "missing": [],
+        "hashes": {
+          "experiment_items.jsonl": {
+            "size_bytes": 54482,
+            "sha256": "121004172cbba0cb1ec245f657898874b6fabc731ebe34dbe7feae72ca4bfec1"
+          },
+          "variant_classes.json": {
+            "size_bytes": 7808,
+            "sha256": "ce9e562ce39ebb47bf3ea017936c6a28cec961fb091bd9bb99429aeb72b89830"
+          },
+          "full_data_out.json": {
+            "size_bytes": 156768,
+            "sha256": "91e6fba05227b48455de4285b9e0f1b8231ce168fb1752cb7dc6ed4fac3c5a98"
+          },
+          "mini_data_out.json": {
+            "size_bytes": 31065,
+            "sha256": "e7fec3902b3ea7b1b5b185ade8f59250cfb94da6b546745ece8a69b0a0965a86"
+          },
+          "preview_data_out.json": {
+            "size_bytes": 21288,
+            "sha256": "35816948caab34c6b73bdd06ec2a521efa1ea42e55bc0772dc41115610ad0778"
+          },
+          "schema/exp_sel_data_out.json": {
+            "size_bytes": 1564,
+            "sha256": "9050e879cd3d98ad62d4f4ae05599c29708805f1f02fe1cdee750fcdf0b31685"
+          },
+          "provenance/boolq_card_at_revision.md": {
+            "size_bytes": 6570,
+            "sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4"
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "recorded_build_output_hashes_equal_disk_files",
+      "expected": {
+        "experiment_items.jsonl": {
+          "size_bytes": 54482,
+          "sha256": "121004172cbba0cb1ec245f657898874b6fabc731ebe34dbe7feae72ca4bfec1"
+        },
+        "variant_classes.json": {
+          "size_bytes": 7808,
+          "sha256": "ce9e562ce39ebb47bf3ea017936c6a28cec961fb091bd9bb99429aeb72b89830"
+        },
+        "full_data_out.json": {
+          "size_bytes": 156768,
+          "sha256": "91e6fba05227b48455de4285b9e0f1b8231ce168fb1752cb7dc6ed4fac3c5a98"
+        }
+      },
+      "observed": {
+        "experiment_items.jsonl": {
+          "size_bytes": 54482,
+          "sha256": "121004172cbba0cb1ec245f657898874b6fabc731ebe34dbe7feae72ca4bfec1"
+        },
+        "variant_classes.json": {
+          "size_bytes": 7808,
+          "sha256": "ce9e562ce39ebb47bf3ea017936c6a28cec961fb091bd9bb99429aeb72b89830"
+        },
+        "full_data_out.json": {
+          "size_bytes": 156768,
+          "sha256": "91e6fba05227b48455de4285b9e0f1b8231ce168fb1752cb7dc6ed4fac3c5a98"
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "post_manifest_shape_and_constants",
+      "expected": {
+        "lines": 60,
+        "blank_lines": 0,
+        "ids_unique": true,
+        "order_ids": [
+          "17a",
+          "17b",
+          "20a",
+          "20b",
+          "85a",
+          "85b",
+          "90a",
+          "90b",
+          "104a",
+          "104b",
+          "175a",
+          "175b",
+          "373a",
+          "373b",
+          "444a",
+          "444b",
+          "490a",
+          "490b",
+          "638a",
+          "638b",
+          "730a",
+          "730b",
+          "794a",
+          "794b",
+          "897a",
+          "897b",
+          "901a",
+          "901b",
+          "993a",
+          "993b",
+          "1007a",
+          "1007b",
+          "1199a",
+          "1199b",
+          "1262a",
+          "1262b",
+          "1349a",
+          "1349b",
+          "1853a",
+          "1853b",
+          "1950a",
+          "1950b",
+          "2294a",
+          "2294b",
+          "2298a",
+          "2298b",
+          "2440a",
+          "2440b",
+          "2561a",
+          "2561b",
+          "2761a",
+          "2761b",
+          "3072a",
+          "3072b",
+          "3188a",
+          "3188b",
+          "3191a",
+          "3191b",
+          "3235a",
+          "3235b"
+        ],
+        "exact_keys": [
+          "id",
+          "messages",
+          "model",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "logprobs",
+          "top_logprobs",
+          "provider"
+        ],
+        "forbidden_keys": [],
+        "fixed_settings_ok": true,
+        "one_user_message_each": true,
+        "distinct_prompts": 30,
+        "prompt_multiplicities": [
+          2
+        ]
+      },
+      "observed": {
+        "lines": 60,
+        "nonblank_lines": 60,
+        "ids_unique": true,
+        "order_ids_equal_expected": true,
+        "exact_keys_all_items": true,
+        "forbidden_keys_present": [],
+        "fixed_settings_ok": true,
+        "one_user_message_each": true,
+        "distinct_prompts": 30,
+        "prompt_multiplicities": [
+          2
+        ],
+        "raw_text_bom_or_trailing_blank": false
+      },
+      "pass": true
+    },
+    {
+      "name": "aii_openrouter_loader_accepts_manifest",
+      "expected": {
+        "loader_items": 60,
+        "item_keys": [
+          "id",
+          "logprobs",
+          "max_tokens",
+          "messages",
+          "model",
+          "provider",
+          "temperature",
+          "top_logprobs",
+          "top_p"
+        ],
+        "payload_keys": [
+          "model",
+          "messages",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "logprobs",
+          "top_logprobs",
+          "provider"
+        ],
+        "no_POST_no_key_no_spend": true
+      },
+      "observed": {
+        "loader_items": 60,
+        "loader_ok": true,
+        "payload_keys_observed": [
+          "model",
+          "messages",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "logprobs",
+          "top_logprobs",
+          "provider"
+        ],
+        "module_file_basename": "aii_openrouter.py",
+        "loader_used": "_read_items -> _item -> _payload_for",
+        "network_calls_made": 0
+      },
+      "pass": true,
+      "note": "Import and in-memory parsing only; _payload_for builds a dict and does not send it."
+    },
+    {
+      "name": "post_variant_classes_file_check",
+      "expected": {
+        "counts": {
+          "Yes": 6,
+          "No": 6
+        },
+        "members": [
+          {
+            "token_id": 13059,
+            "decoded": "yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 13830,
+            "decoded": " Yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 14842,
+            "decoded": " yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 16860,
+            "decoded": "Yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 51935,
+            "decoded": "YES",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 57445,
+            "decoded": " YES",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 1836,
+            "decoded": " no",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 2649,
+            "decoded": "no",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 3501,
+            "decoded": " No",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 4753,
+            "decoded": "No",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 14089,
+            "decoded": " NO",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 16071,
+            "decoded": "NO",
+            "normalized": "no",
+            "class": "No"
+          }
+        ],
+        "table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+        "renormalized": [
+          {
+            "token_id": 13059,
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 13830,
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 14842,
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 16860,
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 51935,
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 57445,
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 1836,
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 2649,
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 3501,
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 4753,
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 14089,
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 16071,
+            "normalized": "no",
+            "class": "No"
+          }
+        ]
+      },
+      "observed": {
+        "counts": {
+          "Yes": 6,
+          "No": 6
+        },
+        "members": [
+          {
+            "token_id": 13059,
+            "decoded": "yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 13830,
+            "decoded": " Yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 14842,
+            "decoded": " yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 16860,
+            "decoded": "Yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 51935,
+            "decoded": "YES",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 57445,
+            "decoded": " YES",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 1836,
+            "decoded": " no",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 2649,
+            "decoded": "no",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 3501,
+            "decoded": " No",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 4753,
+            "decoded": "No",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 14089,
+            "decoded": " NO",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 16071,
+            "decoded": "NO",
+            "normalized": "no",
+            "class": "No"
+          }
+        ],
+        "recomputed_table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+        "renormalized": [
+          {
+            "token_id": 13059,
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 13830,
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 14842,
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 16860,
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 51935,
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 57445,
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 1836,
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 2649,
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 3501,
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 4753,
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 14089,
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 16071,
+            "normalized": "no",
+            "class": "No"
+          }
+        ],
+        "ok": true
+      },
+      "pass": true
+    },
+    {
+      "name": "post_full_data_shape_and_examples",
+      "expected": {
+        "top_keys": [
+          "metadata",
+          "datasets"
+        ],
+        "datasets_len": 1,
+        "dataset": "google/boolq",
+        "group_keys": [
+          "dataset",
+          "examples"
+        ],
+        "examples": 60,
+        "call_ids": [
+          "17a",
+          "17b",
+          "20a",
+          "20b",
+          "85a",
+          "85b",
+          "90a",
+          "90b",
+          "104a",
+          "104b",
+          "175a",
+          "175b",
+          "373a",
+          "373b",
+          "444a",
+          "444b",
+          "490a",
+          "490b",
+          "638a",
+          "638b",
+          "730a",
+          "730b",
+          "794a",
+          "794b",
+          "897a",
+          "897b",
+          "901a",
+          "901b",
+          "993a",
+          "993b",
+          "1007a",
+          "1007b",
+          "1199a",
+          "1199b",
+          "1262a",
+          "1262b",
+          "1349a",
+          "1349b",
+          "1853a",
+          "1853b",
+          "1950a",
+          "1950b",
+          "2294a",
+          "2294b",
+          "2298a",
+          "2298b",
+          "2440a",
+          "2440b",
+          "2561a",
+          "2561b",
+          "2761a",
+          "2761b",
+          "3072a",
+          "3072b",
+          "3188a",
+          "3188b",
+          "3191a",
+          "3191b",
+          "3235a",
+          "3235b"
+        ],
+        "bad_non_metadata_keys": [],
+        "inputs_equal_manifest_prompts": true,
+        "sha_bytes_recompute": true,
+        "gold_outputs": {
+          "Yes": 30,
+          "No": 30
+        },
+        "all_map_consistent": true,
+        "30_pairs_same_input": true
+      },
+      "observed": {
+        "top_keys": [
+          "metadata",
+          "datasets"
+        ],
+        "datasets_len": 1,
+        "dataset": "google/boolq",
+        "group_keys": [
+          "dataset",
+          "examples"
+        ],
+        "examples": 60,
+        "call_ids_equal_expected": true,
+        "bad_non_metadata_keys": [],
+        "inputs_equal_manifest_prompts": true,
+        "sha_bytes_recompute": true,
+        "gold_outputs": {
+          "Yes": 30,
+          "No": 30
+        },
+        "all_map_consistent": true,
+        "30_pairs_same_input": true
+      },
+      "pass": true
+    },
+    {
+      "name": "schema_validation_full_data_out_exp_sel_data_out",
+      "expected": {
+        "valid": true,
+        "error_count": 0
+      },
+      "observed": {
+        "valid": true,
+        "error_count": 0,
+        "errors": [],
+        "schema_sha256": "9050e879cd3d98ad62d4f4ae05599c29708805f1f02fe1cdee750fcdf0b31685"
+      },
+      "pass": true
+    },
+    {
+      "name": "schema_validation_mini_data_out_exp_sel_data_out",
+      "expected": {
+        "valid": true,
+        "error_count": 0
+      },
+      "observed": {
+        "valid": true,
+        "error_count": 0,
+        "errors": [],
+        "schema_sha256": "9050e879cd3d98ad62d4f4ae05599c29708805f1f02fe1cdee750fcdf0b31685"
+      },
+      "pass": true
+    },
+    {
+      "name": "schema_validation_preview_data_out_exp_sel_data_out",
+      "expected": {
+        "valid": true,
+        "error_count": 0
+      },
+      "observed": {
+        "valid": true,
+        "error_count": 0,
+        "errors": [],
+        "schema_sha256": "9050e879cd3d98ad62d4f4ae05599c29708805f1f02fe1cdee750fcdf0b31685"
+      },
+      "pass": true
+    },
+    {
+      "name": "mini_preview_formatter_semantics",
+      "expected": {
+        "mini_examples": 3,
+        "mini_equals_full_first3": true,
+        "mini_metadata_equals_full": true,
+        "preview_examples": 3,
+        "preview_input_truncated_200_plus_ellipsis": true,
+        "preview_metadata_keys_present": true
+      },
+      "observed": {
+        "mini_examples": 3,
+        "mini_equals_full_first3": true,
+        "mini_metadata_equals_full": true,
+        "preview_examples": 3,
+        "preview_input_truncated_200_plus_ellipsis": true,
+        "preview_metadata_keys_present": true
+      },
+      "pass": true,
+      "note": "Produced by aii-json aii_json_format_mini_preview.py --format exp_sel_data_out; preview strings recursively truncated to 200 chars plus '...'."
+    },
+    {
+      "name": "aii_json_skill_cli_schema_validation",
+      "expected": {
+        "all_three_cli_validations_passed": true
+      },
+      "observed": {
+        "all_three_cli_validations_passed": true,
+        "per_file": {
+          "full_data_out.json": {
+            "returncode": 0,
+            "passed": true,
+            "stdout_tail": [
+              "Format: exp_sel_data_out",
+              "Validation PASSED"
+            ]
+          },
+          "mini_data_out.json": {
+            "returncode": 0,
+            "passed": true,
+            "stdout_tail": [
+              "Format: exp_sel_data_out",
+              "Validation PASSED"
+            ]
+          },
+          "preview_data_out.json": {
+            "returncode": 0,
+            "passed": true,
+            "stdout_tail": [
+              "Format: exp_sel_data_out",
+              "Validation PASSED"
+            ]
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "metadata_source_provenance_matches_pinned_constants",
+      "expected": {
+        "repo": "google/boolq",
+        "config": "default",
+        "split": "validation",
+        "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+        "parquet_file": "data/validation-00000-of-00001.parquet",
+        "parquet_size_bytes": 1257630,
+        "parquet_sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8",
+        "card_file": "README.md",
+        "card_size_bytes": 6570,
+        "card_sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+        "license": "cc-by-sa-3.0",
+        "citation": "Clark et al. 2019, BoolQ: Exploring the Surprising Difficulty of Natural Yes/No Questions (NAACL)",
+        "rows_total": 3270,
+        "gold_yes_rows": 2033,
+        "gold_no_rows": 1237,
+        "passage_min_chars": 38,
+        "passage_max_chars": 4781,
+        "question_max_chars": 100,
+        "full_pool_fingerprint_sha256": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524"
+      },
+      "observed": {
+        "repo": "google/boolq",
+        "config": "default",
+        "split": "validation",
+        "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+        "parquet_file": "data/validation-00000-of-00001.parquet",
+        "parquet_size_bytes": 1257630,
+        "parquet_sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8",
+        "card_file": "README.md",
+        "card_size_bytes": 6570,
+        "card_sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+        "license": "cc-by-sa-3.0",
+        "citation": "Clark et al. 2019, BoolQ: Exploring the Surprising Difficulty of Natural Yes/No Questions (NAACL)",
+        "rows_total": 3270,
+        "gold_yes_rows": 2033,
+        "gold_no_rows": 1237,
+        "passage_min_chars": 38,
+        "passage_max_chars": 4781,
+        "question_max_chars": 100,
+        "full_pool_fingerprint_sha256": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524"
+      },
+      "pass": true
+    },
+    {
+      "name": "metadata_selection_matches_pinned_constants",
+      "expected": {
+        "seed": "boolq-offlabel-30",
+        "n": 30,
+        "gold_yes": 15,
+        "gold_no": 15,
+        "fold_k": 1,
+        "item_ids": [
+          17,
+          20,
+          85,
+          90,
+          104,
+          175,
+          373,
+          444,
+          490,
+          638,
+          730,
+          794,
+          897,
+          901,
+          993,
+          1007,
+          1199,
+          1262,
+          1349,
+          1853,
+          1950,
+          2294,
+          2298,
+          2440,
+          2561,
+          2761,
+          3072,
+          3188,
+          3191,
+          3235
+        ],
+        "selection_strata": {
+          "Yes": [
+            17,
+            85,
+            90,
+            104,
+            175,
+            444,
+            901,
+            993,
+            1007,
+            1199,
+            1262,
+            1349,
+            2294,
+            2298,
+            2761
+          ],
+          "No": [
+            20,
+            373,
+            490,
+            638,
+            730,
+            794,
+            897,
+            1853,
+            1950,
+            2440,
+            2561,
+            3072,
+            3188,
+            3191,
+            3235
+          ]
+        },
+        "hash_ties": 0,
+        "fold_flag": 0
+      },
+      "observed": {
+        "seed": "boolq-offlabel-30",
+        "n": 30,
+        "gold_yes": 15,
+        "gold_no": 15,
+        "fold_k": 1,
+        "item_ids": [
+          17,
+          20,
+          85,
+          90,
+          104,
+          175,
+          373,
+          444,
+          490,
+          638,
+          730,
+          794,
+          897,
+          901,
+          993,
+          1007,
+          1199,
+          1262,
+          1349,
+          1853,
+          1950,
+          2294,
+          2298,
+          2440,
+          2561,
+          2761,
+          3072,
+          3188,
+          3191,
+          3235
+        ],
+        "selection_strata": {
+          "Yes": [
+            17,
+            85,
+            90,
+            104,
+            175,
+            444,
+            901,
+            993,
+            1007,
+            1199,
+            1262,
+            1349,
+            2294,
+            2298,
+            2761
+          ],
+          "No": [
+            20,
+            373,
+            490,
+            638,
+            730,
+            794,
+            897,
+            1853,
+            1950,
+            2440,
+            2561,
+            3072,
+            3188,
+            3191,
+            3235
+          ]
+        },
+        "hash_ties": 0,
+        "fold_flag": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "metadata_prompt_fields_match_pinned_constants",
+      "expected": {
+        "template": "Passage: <passage>\n\nQuestion: <question>\n\nAnswer only Yes or No.",
+        "message_role": "user",
+        "messages_per_call": 1,
+        "no_system_message": true,
+        "max_prompt_bytes": 1263,
+        "sha256_encoding": "UTF-8"
+      },
+      "observed": {
+        "template": "Passage: <passage>\n\nQuestion: <question>\n\nAnswer only Yes or No.",
+        "message_role": "user",
+        "messages_per_call": 1,
+        "no_system_message": true,
+        "max_prompt_bytes": 1263,
+        "sha256_encoding": "UTF-8"
+      },
+      "pass": true
+    },
+    {
+      "name": "metadata_variant_classes_equals_variant_classes_file",
+      "expected": {
+        "rule_text": "a token id is in the Yes class or the No class when its decoded single-token text after stripping surrounding whitespace and trailing '. , ! ? ; :' lowercases to 'yes' or 'no'.",
+        "rule_implementation": {
+          "language": "Python 3",
+          "steps": [
+            {
+              "step": 1,
+              "code": "s = decoded.strip()",
+              "description": "strip surrounding Unicode whitespace"
+            },
+            {
+              "step": 2,
+              "code": "s = s.rstrip('.,!?;:')",
+              "description": "strip trailing characters '.', ',', '!', '?', ';', ':'"
+            },
+            {
+              "step": 3,
+              "code": "s = s.strip()",
+              "description": "strip surrounding whitespace again"
+            },
+            {
+              "step": 4,
+              "code": "s = s.lower()",
+              "description": "lowercase"
+            }
+          ],
+          "classification": "class='Yes' if s == 'yes'; class='No' if s == 'no'; else not a class member"
+        },
+        "tokenizer": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "revision_status": "pinned commit SHA 04d8a90549d23fc6bd7f642064003592df51e9b3; huggingface_hub.hf_hub_download at this explicit revision returned the pinned file bytes with matching sizes/SHA-256",
+          "loader": "transformers.AutoTokenizer.from_pretrained(repo_id='mistralai/Mistral-Nemo-Instruct-2407', revision='04d8a90549d23fc6bd7f642064003592df51e9b3', use_fast=True, trust_remote_code=False, cache_dir='scratch/hf/hub')",
+          "tokenizer_class": "MistralCommonBackend",
+          "backend": "mistral_common",
+          "backend_tokenizer_class": "MistralTokenizer",
+          "backend_tokenizer_version": "v3",
+          "tekkenizer_class": "Tekkenizer",
+          "tekkenizer_version": "v3",
+          "vocab_size": 131072,
+          "package_versions": {
+            "transformers": "5.27.1",
+            "tokenizers": "0.23.3",
+            "mistral_common": "1.13.1",
+            "huggingface_hub": "2.9.0",
+            "datasets": "5.2.0",
+            "pyarrow": "27.0.0"
+          },
+          "files": [
+            {
+              "filename": "tekken.json",
+              "size_bytes": 14801223,
+              "sha256": "eccd1665d2e477697c33cb7f0daa6f6dfefc57a0a6bceb66d4be52952f827516",
+              "used_by_loader": true,
+              "role": "primary Tekkenizer vocabulary+pattern file loaded by MistralCommonBackend"
+            },
+            {
+              "filename": "tokenizer.json",
+              "size_bytes": 9264445,
+              "sha256": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db",
+              "used_by_loader": false,
+              "role": "HF-format tokenizer artifact used only for independent cross-check"
+            },
+            {
+              "filename": "tokenizer_config.json",
+              "size_bytes": 181297,
+              "sha256": "67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a",
+              "used_by_loader": false,
+              "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+            },
+            {
+              "filename": "special_tokens_map.json",
+              "size_bytes": 414,
+              "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+              "used_by_loader": false,
+              "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+            },
+            {
+              "filename": "vocab.json",
+              "size_bytes": 2472536,
+              "sha256": "8572e8853a6b2f2d830de4afa15d43c49257d367abf3c5fd2f6f7687bcd8f63d",
+              "used_by_loader": false,
+              "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+            },
+            {
+              "filename": "merges.txt",
+              "size_bytes": 3127378,
+              "sha256": "4e4d41c64d2ed2e26713ae7af7c958b07df532a6f4498dffa9a2cf7f4c6c0aa6",
+              "used_by_loader": false,
+              "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+            }
+          ]
+        },
+        "enumeration": {
+          "ids_source": "sorted union of tokenizer.get_vocab().values(), range(len(tokenizer)), tokenizer.all_special_ids; special and added tokens are NOT excluded",
+          "ids_enumerated": 131072,
+          "id_min": 0,
+          "id_max": 131071,
+          "contiguous": true,
+          "decode_call": "tokenizer.decode([id], skip_special_tokens=False, clean_up_tokenization_spaces=False)",
+          "ids_scanned": 131072,
+          "decode_errors": 0,
+          "members_after_normalization": 12,
+          "canonical_probes": [
+            {
+              "probe": " Yes",
+              "token_ids": [
+                13830
+              ],
+              "decoded": [
+                " Yes"
+              ],
+              "expected_class": "Yes"
+            },
+            {
+              "probe": "Yes",
+              "token_ids": [
+                16860
+              ],
+              "decoded": [
+                "Yes"
+              ],
+              "expected_class": "Yes"
+            },
+            {
+              "probe": "yes",
+              "token_ids": [
+                13059
+              ],
+              "decoded": [
+                "yes"
+              ],
+              "expected_class": "Yes"
+            },
+            {
+              "probe": "YES",
+              "token_ids": [
+                51935
+              ],
+              "decoded": [
+                "YES"
+              ],
+              "expected_class": "Yes"
+            },
+            {
+              "probe": " No",
+              "token_ids": [
+                3501
+              ],
+              "decoded": [
+                " No"
+              ],
+              "expected_class": "No"
+            },
+            {
+              "probe": "No",
+              "token_ids": [
+                4753
+              ],
+              "decoded": [
+                "No"
+              ],
+              "expected_class": "No"
+            },
+            {
+              "probe": "no",
+              "token_ids": [
+                2649
+              ],
+              "decoded": [
+                "no"
+              ],
+              "expected_class": "No"
+            },
+            {
+              "probe": "NO",
+              "token_ids": [
+                16071
+              ],
+              "decoded": [
+                "NO"
+              ],
+              "expected_class": "No"
+            }
+          ]
+        },
+        "counts": {
+          "Yes": 6,
+          "No": 6
+        },
+        "members": [
+          {
+            "token_id": 13059,
+            "decoded": "yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 13830,
+            "decoded": " Yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 14842,
+            "decoded": " yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 16860,
+            "decoded": "Yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 51935,
+            "decoded": "YES",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 57445,
+            "decoded": " YES",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 1836,
+            "decoded": " no",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 2649,
+            "decoded": "no",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 3501,
+            "decoded": " No",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 4753,
+            "decoded": "No",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 14089,
+            "decoded": " NO",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 16071,
+            "decoded": "NO",
+            "normalized": "no",
+            "class": "No"
+          }
+        ],
+        "table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+        "table_sha256_definition": "SHA-256 over UTF-8 bytes of json.dumps({'counts': counts, 'members': members}, ensure_ascii=False, sort_keys=True, separators=(',',':')); members sorted by class (Yes before No) then token_id ascending; counts keys 'Yes','No'.",
+        "residual_tokenizer_identity_risk": "The class table comes from the HF mistralai/Mistral-Nemo-Instruct-2407 tokenizer at revision 04d8a90549d23fc6bd7f642064003592df51e9b3; the served Parasail fp8 vocabulary is not verified by this artifact because it makes zero calls. Match returned token strings against these members and flag a missing/mismatched class rather than trusting ids."
+      },
+      "observed": {
+        "rule_text": "a token id is in the Yes class or the No class when its decoded single-token text after stripping surrounding whitespace and trailing '. , ! ? ; :' lowercases to 'yes' or 'no'.",
+        "rule_implementation": {
+          "language": "Python 3",
+          "steps": [
+            {
+              "step": 1,
+              "code": "s = decoded.strip()",
+              "description": "strip surrounding Unicode whitespace"
+            },
+            {
+              "step": 2,
+              "code": "s = s.rstrip('.,!?;:')",
+              "description": "strip trailing characters '.', ',', '!', '?', ';', ':'"
+            },
+            {
+              "step": 3,
+              "code": "s = s.strip()",
+              "description": "strip surrounding whitespace again"
+            },
+            {
+              "step": 4,
+              "code": "s = s.lower()",
+              "description": "lowercase"
+            }
+          ],
+          "classification": "class='Yes' if s == 'yes'; class='No' if s == 'no'; else not a class member"
+        },
+        "tokenizer": {
+          "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+          "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+          "revision_status": "pinned commit SHA 04d8a90549d23fc6bd7f642064003592df51e9b3; huggingface_hub.hf_hub_download at this explicit revision returned the pinned file bytes with matching sizes/SHA-256",
+          "loader": "transformers.AutoTokenizer.from_pretrained(repo_id='mistralai/Mistral-Nemo-Instruct-2407', revision='04d8a90549d23fc6bd7f642064003592df51e9b3', use_fast=True, trust_remote_code=False, cache_dir='scratch/hf/hub')",
+          "tokenizer_class": "MistralCommonBackend",
+          "backend": "mistral_common",
+          "backend_tokenizer_class": "MistralTokenizer",
+          "backend_tokenizer_version": "v3",
+          "tekkenizer_class": "Tekkenizer",
+          "tekkenizer_version": "v3",
+          "vocab_size": 131072,
+          "package_versions": {
+            "transformers": "5.27.1",
+            "tokenizers": "0.23.3",
+            "mistral_common": "1.13.1",
+            "huggingface_hub": "2.9.0",
+            "datasets": "5.2.0",
+            "pyarrow": "27.0.0"
+          },
+          "files": [
+            {
+              "filename": "tekken.json",
+              "size_bytes": 14801223,
+              "sha256": "eccd1665d2e477697c33cb7f0daa6f6dfefc57a0a6bceb66d4be52952f827516",
+              "used_by_loader": true,
+              "role": "primary Tekkenizer vocabulary+pattern file loaded by MistralCommonBackend"
+            },
+            {
+              "filename": "tokenizer.json",
+              "size_bytes": 9264445,
+              "sha256": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db",
+              "used_by_loader": false,
+              "role": "HF-format tokenizer artifact used only for independent cross-check"
+            },
+            {
+              "filename": "tokenizer_config.json",
+              "size_bytes": 181297,
+              "sha256": "67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a",
+              "used_by_loader": false,
+              "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+            },
+            {
+              "filename": "special_tokens_map.json",
+              "size_bytes": 414,
+              "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+              "used_by_loader": false,
+              "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+            },
+            {
+              "filename": "vocab.json",
+              "size_bytes": 2472536,
+              "sha256": "8572e8853a6b2f2d830de4afa15d43c49257d367abf3c5fd2f6f7687bcd8f63d",
+              "used_by_loader": false,
+              "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+            },
+            {
+              "filename": "merges.txt",
+              "size_bytes": 3127378,
+              "sha256": "4e4d41c64d2ed2e26713ae7af7c958b07df532a6f4498dffa9a2cf7f4c6c0aa6",
+              "used_by_loader": false,
+              "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+            }
+          ]
+        },
+        "enumeration": {
+          "ids_source": "sorted union of tokenizer.get_vocab().values(), range(len(tokenizer)), tokenizer.all_special_ids; special and added tokens are NOT excluded",
+          "ids_enumerated": 131072,
+          "id_min": 0,
+          "id_max": 131071,
+          "contiguous": true,
+          "decode_call": "tokenizer.decode([id], skip_special_tokens=False, clean_up_tokenization_spaces=False)",
+          "ids_scanned": 131072,
+          "decode_errors": 0,
+          "members_after_normalization": 12,
+          "canonical_probes": [
+            {
+              "probe": " Yes",
+              "token_ids": [
+                13830
+              ],
+              "decoded": [
+                " Yes"
+              ],
+              "expected_class": "Yes"
+            },
+            {
+              "probe": "Yes",
+              "token_ids": [
+                16860
+              ],
+              "decoded": [
+                "Yes"
+              ],
+              "expected_class": "Yes"
+            },
+            {
+              "probe": "yes",
+              "token_ids": [
+                13059
+              ],
+              "decoded": [
+                "yes"
+              ],
+              "expected_class": "Yes"
+            },
+            {
+              "probe": "YES",
+              "token_ids": [
+                51935
+              ],
+              "decoded": [
+                "YES"
+              ],
+              "expected_class": "Yes"
+            },
+            {
+              "probe": " No",
+              "token_ids": [
+                3501
+              ],
+              "decoded": [
+                " No"
+              ],
+              "expected_class": "No"
+            },
+            {
+              "probe": "No",
+              "token_ids": [
+                4753
+              ],
+              "decoded": [
+                "No"
+              ],
+              "expected_class": "No"
+            },
+            {
+              "probe": "no",
+              "token_ids": [
+                2649
+              ],
+              "decoded": [
+                "no"
+              ],
+              "expected_class": "No"
+            },
+            {
+              "probe": "NO",
+              "token_ids": [
+                16071
+              ],
+              "decoded": [
+                "NO"
+              ],
+              "expected_class": "No"
+            }
+          ]
+        },
+        "counts": {
+          "Yes": 6,
+          "No": 6
+        },
+        "members": [
+          {
+            "token_id": 13059,
+            "decoded": "yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 13830,
+            "decoded": " Yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 14842,
+            "decoded": " yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 16860,
+            "decoded": "Yes",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 51935,
+            "decoded": "YES",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 57445,
+            "decoded": " YES",
+            "normalized": "yes",
+            "class": "Yes"
+          },
+          {
+            "token_id": 1836,
+            "decoded": " no",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 2649,
+            "decoded": "no",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 3501,
+            "decoded": " No",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 4753,
+            "decoded": "No",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 14089,
+            "decoded": " NO",
+            "normalized": "no",
+            "class": "No"
+          },
+          {
+            "token_id": 16071,
+            "decoded": "NO",
+            "normalized": "no",
+            "class": "No"
+          }
+        ],
+        "table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+        "table_sha256_definition": "SHA-256 over UTF-8 bytes of json.dumps({'counts': counts, 'members': members}, ensure_ascii=False, sort_keys=True, separators=(',',':')); members sorted by class (Yes before No) then token_id ascending; counts keys 'Yes','No'.",
+        "residual_tokenizer_identity_risk": "The class table comes from the HF mistralai/Mistral-Nemo-Instruct-2407 tokenizer at revision 04d8a90549d23fc6bd7f642064003592df51e9b3; the served Parasail fp8 vocabulary is not verified by this artifact because it makes zero calls. Match returned token strings against these members and flag a missing/mismatched class rather than trusting ids."
+      },
+      "pass": true
+    },
+    {
+      "name": "verdict_and_source_mode_fields",
+      "expected": {
+        "source_mode": "regenerated_pinned_hf",
+        "staged_source_found": false,
+        "unchanged_no_download_claim": false,
+        "verdict_for_no_download_objective": "no",
+        "zero_paid_calls": true,
+        "spend_usd": 0.0,
+        "no_Out_jsonl_written": true
+      },
+      "observed": {
+        "source_mode": "regenerated_pinned_hf",
+        "staged_source_found": false,
+        "unchanged_no_download_claim": false,
+        "verdict_for_no_download_objective": "no",
+        "zero_paid_calls": true,
+        "spend_usd": 0.0,
+        "no_Out_jsonl_written": true
+      },
+      "pass": true,
+      "note": "P2 regeneration: every pinned constant matched, but no staged copy existed, so the unchanged/no-new-download premise is answered No and the claim is false."
+    },
+    {
+      "name": "protocol_reference_definitions_and_values_copied",
+      "expected": {
+        "reference_values_matched": {
+          "usable_items_min": 24,
+          "missing_class_items_cap": 10,
+          "pilot_pairs": 4,
+          "pilot_calls": 8,
+          "spend_cap_usd": 0.1,
+          "max_cost_bound_per_item_usd": 0.0089,
+          "tail_threshold": 0.01,
+          "class_counts": {
+            "Yes": 6,
+            "No": 6
+          },
+          "pilot_row_pairs": [
+            [
+              "17a",
+              "17b"
+            ],
+            [
+              "20a",
+              "20b"
+            ],
+            [
+              "85a",
+              "85b"
+            ],
+            [
+              "90a",
+              "90b"
+            ]
+          ],
+          "gold_answer_map": {
+            "true": "Yes",
+            "false": "No"
+          }
+        },
+        "definition_keys": [
+          "D",
+          "accepted_residual",
+          "audit_listed_mass",
+          "class_table",
+          "flip",
+          "g",
+          "g_complement",
+          "gold_map",
+          "r",
+          "sd",
+          "usable_audited_item",
+          "valid_pair"
+        ],
+        "note_labels_definitions_not_computed": true
+      },
+      "observed": {
+        "reference_values_matched": {
+          "usable_items_min": 24,
+          "missing_class_items_cap": 10,
+          "pilot_pairs": 4,
+          "pilot_calls": 8,
+          "spend_cap_usd": 0.1,
+          "max_cost_bound_per_item_usd": 0.0089,
+          "tail_threshold": 0.01,
+          "class_counts": {
+            "Yes": 6,
+            "No": 6
+          },
+          "pilot_row_pairs": [
+            [
+              "17a",
+              "17b"
+            ],
+            [
+              "20a",
+              "20b"
+            ],
+            [
+              "85a",
+              "85b"
+            ],
+            [
+              "90a",
+              "90b"
+            ]
+          ],
+          "gold_answer_map": {
+            "true": "Yes",
+            "false": "No"
+          }
+        },
+        "definition_keys": [
+          "D",
+          "accepted_residual",
+          "audit_listed_mass",
+          "class_table",
+          "flip",
+          "g",
+          "g_complement",
+          "gold_map",
+          "r",
+          "sd",
+          "usable_audited_item",
+          "valid_pair"
+        ],
+        "note_labels_definitions_not_computed": true
+      },
+      "pass": true
+    },
+    {
+      "name": "post_parquet_file_sha256",
+      "expected": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8",
+      "observed": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8",
+      "pass": true
+    },
+    {
+      "name": "post_recomputed_full_pool_fingerprint",
+      "expected": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524",
+      "observed": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524",
+      "pass": true
+    },
+    {
+      "name": "post_recomputed_selected_ids",
+      "expected": [
+        17,
+        20,
+        85,
+        90,
+        104,
+        175,
+        373,
+        444,
+        490,
+        638,
+        730,
+        794,
+        897,
+        901,
+        993,
+        1007,
+        1199,
+        1262,
+        1349,
+        1853,
+        1950,
+        2294,
+        2298,
+        2440,
+        2561,
+        2761,
+        3072,
+        3188,
+        3191,
+        3235
+      ],
+      "observed": [
+        17,
+        20,
+        85,
+        90,
+        104,
+        175,
+        373,
+        444,
+        490,
+        638,
+        730,
+        794,
+        897,
+        901,
+        993,
+        1007,
+        1199,
+        1262,
+        1349,
+        1853,
+        1950,
+        2294,
+        2298,
+        2440,
+        2561,
+        2761,
+        3072,
+        3188,
+        3191,
+        3235
+      ],
+      "pass": true
+    },
+    {
+      "name": "post_recomputed_rows_match_pinned_constants",
+      "expected": {
+        "17": {
+          "selection_hash": "01f76a335ffab2002decba41b3f170b54cb83f1bd2ef602b1abbf30931c79f38",
+          "selection_rank": 13,
+          "prompt_sha256": "26a5761aaeff4b98a2b03024f1e64ad4c336e3a0d27f46a95f1e0ecc4016d4da",
+          "prompt_bytes": 372,
+          "gold_answer_bool": true
+        },
+        "20": {
+          "selection_hash": "01217c586178a43a51bbc4ac3334fac4cdc3affe0a0f81d9992c8a36d3f8a5ce",
+          "selection_rank": 4,
+          "prompt_sha256": "e15d4ccf0c04bb44b810e8c94c2425827ae87d6bd4c6f69e18342df2d8716deb",
+          "prompt_bytes": 763,
+          "gold_answer_bool": false
+        },
+        "85": {
+          "selection_hash": "015a6fc1434fb8dbaf44b0b8eab1bc02564ec61fa207af38cd0a6ae613bad4cf",
+          "selection_rank": 8,
+          "prompt_sha256": "fc0da2e632be155a593f4ea3afa3330b069fc9f4a4a2e132b999c031b6ead5c9",
+          "prompt_bytes": 1068,
+          "gold_answer_bool": true
+        },
+        "90": {
+          "selection_hash": "012ad20b7f6e7c612242e9b79f14978319e5218148282434bc69d89ee6ac56b7",
+          "selection_rank": 6,
+          "prompt_sha256": "a96063ab4b5381759c0945930bc5f910470e30608dbae61a993914bc01c691ec",
+          "prompt_bytes": 500,
+          "gold_answer_bool": true
+        },
+        "104": {
+          "selection_hash": "00d42813ddc955124ef812e81e47d6a7f9590f09c1dc5434e5ca92ecbe19d47f",
+          "selection_rank": 3,
+          "prompt_sha256": "6d97d82706a07f557f688a4ed0bfb34ad391de1e739296d7df0b304393446548",
+          "prompt_bytes": 1263,
+          "gold_answer_bool": true
+        },
+        "175": {
+          "selection_hash": "012f19752aa8eb41eb20e00f294d1d646ffebbbcbe7047ac02a0152a17184472",
+          "selection_rank": 7,
+          "prompt_sha256": "bbf7862448e13bab167ee46fdb2c2cfb001c74b7d0a2636314f56a0b09d31e52",
+          "prompt_bytes": 376,
+          "gold_answer_bool": true
+        },
+        "373": {
+          "selection_hash": "02f6e8f25070d94c83000bfbd2d285e7bbec1912746d7e2f8847151a9d7f5344",
+          "selection_rank": 14,
+          "prompt_sha256": "1553f31b297d35f141a6fa32470280bfbe8086e79c9a2402bf8d934778764634",
+          "prompt_bytes": 355,
+          "gold_answer_bool": false
+        },
+        "444": {
+          "selection_hash": "00d41d8a86cce1173d50accdb062ed0e33f15b4bf5e3fdd01d85b0a82cc4c7ae",
+          "selection_rank": 2,
+          "prompt_sha256": "f017a3ebc762ef97aa9d48f6f94f51d20f6060d62461e53c2a2bd6238aaf8ce4",
+          "prompt_bytes": 1235,
+          "gold_answer_bool": true
+        },
+        "490": {
+          "selection_hash": "01dfc11dbbe79101e51e18ba170d1b4ece6c36c10a1d81423195c239a07fa934",
+          "selection_rank": 10,
+          "prompt_sha256": "af792ca81fd2637613e7ba92fa661e2d619c9b150a4ca4f27daa95c7f855f880",
+          "prompt_bytes": 417,
+          "gold_answer_bool": false
+        },
+        "638": {
+          "selection_hash": "00ea0efa5dde2dd65098c74a1a30f587b6910b43b4f25eeb7b52befd1ddaaad4",
+          "selection_rank": 3,
+          "prompt_sha256": "884716ba91e8f9fa8a0d2319c588077dada28c8cfabbdbdcb883b3ffbbba5505",
+          "prompt_bytes": 1000,
+          "gold_answer_bool": false
+        },
+        "730": {
+          "selection_hash": "01aa1ff357d3ed720a538067e567645acae3f24c3b13f914e8f6aeff4e953d64",
+          "selection_rank": 8,
+          "prompt_sha256": "1774bf028acfffb51e10b75dc541af055c1476a466010ba8a1644a3554df7ffd",
+          "prompt_bytes": 684,
+          "gold_answer_bool": false
+        },
+        "794": {
+          "selection_hash": "014a983386415799cdf4cd43e9deb8772ed1d3fc62c20f2d51d2edce23b84151",
+          "selection_rank": 5,
+          "prompt_sha256": "bd02cc5d20159167a62d4b5e1d4ae36eac40912285bef33fa0c7e259c93b2d07",
+          "prompt_bytes": 341,
+          "gold_answer_bool": false
+        },
+        "897": {
+          "selection_hash": "01763a36bfcdb60930d85b0dae2dc274a824d7d433425da1fa18d334b391ff5e",
+          "selection_rank": 7,
+          "prompt_sha256": "2e566984df38a1130aff0c88a315f5001b46f46cfd1f4b6b86384d20a2f6d79a",
+          "prompt_bytes": 641,
+          "gold_answer_bool": false
+        },
+        "901": {
+          "selection_hash": "00fef83ad4fa36e4db3c7bac81645f7c7d8cc310aef637164ca4cc1733a03005",
+          "selection_rank": 4,
+          "prompt_sha256": "616cd752b8b52bff6911bafb5dc4dc6811b1a3dd09d996a75b3068f560b38022",
+          "prompt_bytes": 1094,
+          "gold_answer_bool": true
+        },
+        "993": {
+          "selection_hash": "008294aa684c6494101f6febc5ff226af5adbbabe5f2edb51c36f23d9b7fe15f",
+          "selection_rank": 1,
+          "prompt_sha256": "3b6d2f8925bc44b4393fc03a4c919a9a8be42f8302097528b02467a0991286a5",
+          "prompt_bytes": 1221,
+          "gold_answer_bool": true
+        },
+        "1007": {
+          "selection_hash": "01ab519d5a1924055d2d2b86cd1c5c05064d649c0bacf1c782b42dfa8921d0a9",
+          "selection_rank": 10,
+          "prompt_sha256": "0412369418105c2c1be385f7c678dcc1fe4b43df0f783a3e27ab0dd1e1ab9987",
+          "prompt_bytes": 255,
+          "gold_answer_bool": true
+        },
+        "1199": {
+          "selection_hash": "01c12869a3e61f9cca85dc35f90b1d619619a0ff7c1b594f97ddcb61e834f3ff",
+          "selection_rank": 11,
+          "prompt_sha256": "f9b10fd0b77310b3d256e1c803cce1bf1f835b44f487f32660087b0c81b478b3",
+          "prompt_bytes": 1250,
+          "gold_answer_bool": true
+        },
+        "1262": {
+          "selection_hash": "02097dbbd447f68ef6a9954f44b6fe700aa5afc474c30c298407e4a0cccf438c",
+          "selection_rank": 14,
+          "prompt_sha256": "d7f6c68250d3d6d22768de12cb17211c6dd48d9db25a6f678a5ee2bab22b0857",
+          "prompt_bytes": 506,
+          "gold_answer_bool": true
+        },
+        "1349": {
+          "selection_hash": "00191f8517608312486de901d63c8c3bd5c8d1e8ad01bfd68d9c23ab209e8dab",
+          "selection_rank": 0,
+          "prompt_sha256": "170b13eaee4ec590e40a8ee286b5de28ed90139cf6217bd928cfcd9a45722739",
+          "prompt_bytes": 1078,
+          "gold_answer_bool": true
+        },
+        "1853": {
+          "selection_hash": "021d43fbef0e5ad581987bd68706a8490fa0937d412a6899db141dadb0d9efbb",
+          "selection_rank": 11,
+          "prompt_sha256": "72cb1efdfe64ea8e6b8f4fa2eecf30da4cf0a21a97b0285f8cb0cefbd9b301dd",
+          "prompt_bytes": 332,
+          "gold_answer_bool": false
+        },
+        "1950": {
+          "selection_hash": "01731997aa44931c9160b2a659cd065c451513e6da98c4ecc68bfbb0fc2f9740",
+          "selection_rank": 6,
+          "prompt_sha256": "94ff427086397b1dfbe82c7cb49efa3637be263a677077845b033a706d8a0b1a",
+          "prompt_bytes": 471,
+          "gold_answer_bool": false
+        },
+        "2294": {
+          "selection_hash": "010cec4dc9324cccde35480f1a1d18ea2616c20df70c88091354b7f7dddd177a",
+          "selection_rank": 5,
+          "prompt_sha256": "28672387c9b3a8a3ca5095b3d777d753bae7cef9f48e6d576f14ca873f01593b",
+          "prompt_bytes": 666,
+          "gold_answer_bool": true
+        },
+        "2298": {
+          "selection_hash": "017df57fcb386fc0342d9ead6c747c29fccb6dcc5c7a65f56d4e9a02c8de0154",
+          "selection_rank": 9,
+          "prompt_sha256": "7046f891d5aba737f2a42fe330d7d8dd5788baf3e417d6a5bed38207da952fb5",
+          "prompt_bytes": 412,
+          "gold_answer_bool": true
+        },
+        "2440": {
+          "selection_hash": "02a5115bd01bb24f4e2067cda68925b8befba3e3ec6609afebe04ffba9f386e4",
+          "selection_rank": 12,
+          "prompt_sha256": "f60e5f87b39cfdb50577d01999b05a93edb5458afd96471829b08ed77030c894",
+          "prompt_bytes": 678,
+          "gold_answer_bool": false
+        },
+        "2561": {
+          "selection_hash": "02c1133c763ebc5539373ac0c5bf22176898faa03e04083f5e4b6a2aa1510ae4",
+          "selection_rank": 13,
+          "prompt_sha256": "8e9bc7b42facf3ec8fa07fe93179f269c3931fa99b9d24408b658ce626ba9fe4",
+          "prompt_bytes": 378,
+          "gold_answer_bool": false
+        },
+        "2761": {
+          "selection_hash": "01f7608f00e7c8e1f9217d9d310e9702e3d892b5dc0423d55947a6544c9549bf",
+          "selection_rank": 12,
+          "prompt_sha256": "e062391ef53b5072be0685ccb9e4047cf796d27db2d4b93cf31746d0c1cb8620",
+          "prompt_bytes": 427,
+          "gold_answer_bool": true
+        },
+        "3072": {
+          "selection_hash": "00c42eab11c033d80cbbe3b56ae10f017d3190815bc9329ba8efe38c13406a01",
+          "selection_rank": 2,
+          "prompt_sha256": "986f2657a8716876b5fda60928a800eaa15a674db153a0d5d66ea7648a10b2ba",
+          "prompt_bytes": 599,
+          "gold_answer_bool": false
+        },
+        "3188": {
+          "selection_hash": "01bdf53f55f077cddb16eecc22c1409b4edc16741e1d0bf63a022df1bcbee2d8",
+          "selection_rank": 9,
+          "prompt_sha256": "5af14f1cf1784bbe77c283b8097d566e9ab49679583f0b1140a7626cc54b86e4",
+          "prompt_bytes": 415,
+          "gold_answer_bool": false
+        },
+        "3191": {
+          "selection_hash": "0034cb04abf1bdefc91a2f640c12470561e1041533c43908003af981fb6424e3",
+          "selection_rank": 0,
+          "prompt_sha256": "84f0c77a58c9057b122aa979662ca294752c972432b0aa7fe35d96de49d0cd61",
+          "prompt_bytes": 526,
+          "gold_answer_bool": false
+        },
+        "3235": {
+          "selection_hash": "0071f484b52bc9721a68d348975b2711c842e643623fa696c74d32fc50112b3f",
+          "selection_rank": 1,
+          "prompt_sha256": "3786306c551ec9efb093976e75f5a43c8c65f6dd951cd25973c4cdfad13c89f7",
+          "prompt_bytes": 377,
+          "gold_answer_bool": false
+        }
+      },
+      "observed": {
+        "1349": {
+          "selection_hash": "00191f8517608312486de901d63c8c3bd5c8d1e8ad01bfd68d9c23ab209e8dab",
+          "selection_rank": 0,
+          "prompt_sha256": "170b13eaee4ec590e40a8ee286b5de28ed90139cf6217bd928cfcd9a45722739",
+          "prompt_bytes": 1078,
+          "gold_answer_bool": true
+        },
+        "993": {
+          "selection_hash": "008294aa684c6494101f6febc5ff226af5adbbabe5f2edb51c36f23d9b7fe15f",
+          "selection_rank": 1,
+          "prompt_sha256": "3b6d2f8925bc44b4393fc03a4c919a9a8be42f8302097528b02467a0991286a5",
+          "prompt_bytes": 1221,
+          "gold_answer_bool": true
+        },
+        "444": {
+          "selection_hash": "00d41d8a86cce1173d50accdb062ed0e33f15b4bf5e3fdd01d85b0a82cc4c7ae",
+          "selection_rank": 2,
+          "prompt_sha256": "f017a3ebc762ef97aa9d48f6f94f51d20f6060d62461e53c2a2bd6238aaf8ce4",
+          "prompt_bytes": 1235,
+          "gold_answer_bool": true
+        },
+        "104": {
+          "selection_hash": "00d42813ddc955124ef812e81e47d6a7f9590f09c1dc5434e5ca92ecbe19d47f",
+          "selection_rank": 3,
+          "prompt_sha256": "6d97d82706a07f557f688a4ed0bfb34ad391de1e739296d7df0b304393446548",
+          "prompt_bytes": 1263,
+          "gold_answer_bool": true
+        },
+        "901": {
+          "selection_hash": "00fef83ad4fa36e4db3c7bac81645f7c7d8cc310aef637164ca4cc1733a03005",
+          "selection_rank": 4,
+          "prompt_sha256": "616cd752b8b52bff6911bafb5dc4dc6811b1a3dd09d996a75b3068f560b38022",
+          "prompt_bytes": 1094,
+          "gold_answer_bool": true
+        },
+        "2294": {
+          "selection_hash": "010cec4dc9324cccde35480f1a1d18ea2616c20df70c88091354b7f7dddd177a",
+          "selection_rank": 5,
+          "prompt_sha256": "28672387c9b3a8a3ca5095b3d777d753bae7cef9f48e6d576f14ca873f01593b",
+          "prompt_bytes": 666,
+          "gold_answer_bool": true
+        },
+        "90": {
+          "selection_hash": "012ad20b7f6e7c612242e9b79f14978319e5218148282434bc69d89ee6ac56b7",
+          "selection_rank": 6,
+          "prompt_sha256": "a96063ab4b5381759c0945930bc5f910470e30608dbae61a993914bc01c691ec",
+          "prompt_bytes": 500,
+          "gold_answer_bool": true
+        },
+        "175": {
+          "selection_hash": "012f19752aa8eb41eb20e00f294d1d646ffebbbcbe7047ac02a0152a17184472",
+          "selection_rank": 7,
+          "prompt_sha256": "bbf7862448e13bab167ee46fdb2c2cfb001c74b7d0a2636314f56a0b09d31e52",
+          "prompt_bytes": 376,
+          "gold_answer_bool": true
+        },
+        "85": {
+          "selection_hash": "015a6fc1434fb8dbaf44b0b8eab1bc02564ec61fa207af38cd0a6ae613bad4cf",
+          "selection_rank": 8,
+          "prompt_sha256": "fc0da2e632be155a593f4ea3afa3330b069fc9f4a4a2e132b999c031b6ead5c9",
+          "prompt_bytes": 1068,
+          "gold_answer_bool": true
+        },
+        "2298": {
+          "selection_hash": "017df57fcb386fc0342d9ead6c747c29fccb6dcc5c7a65f56d4e9a02c8de0154",
+          "selection_rank": 9,
+          "prompt_sha256": "7046f891d5aba737f2a42fe330d7d8dd5788baf3e417d6a5bed38207da952fb5",
+          "prompt_bytes": 412,
+          "gold_answer_bool": true
+        },
+        "1007": {
+          "selection_hash": "01ab519d5a1924055d2d2b86cd1c5c05064d649c0bacf1c782b42dfa8921d0a9",
+          "selection_rank": 10,
+          "prompt_sha256": "0412369418105c2c1be385f7c678dcc1fe4b43df0f783a3e27ab0dd1e1ab9987",
+          "prompt_bytes": 255,
+          "gold_answer_bool": true
+        },
+        "1199": {
+          "selection_hash": "01c12869a3e61f9cca85dc35f90b1d619619a0ff7c1b594f97ddcb61e834f3ff",
+          "selection_rank": 11,
+          "prompt_sha256": "f9b10fd0b77310b3d256e1c803cce1bf1f835b44f487f32660087b0c81b478b3",
+          "prompt_bytes": 1250,
+          "gold_answer_bool": true
+        },
+        "2761": {
+          "selection_hash": "01f7608f00e7c8e1f9217d9d310e9702e3d892b5dc0423d55947a6544c9549bf",
+          "selection_rank": 12,
+          "prompt_sha256": "e062391ef53b5072be0685ccb9e4047cf796d27db2d4b93cf31746d0c1cb8620",
+          "prompt_bytes": 427,
+          "gold_answer_bool": true
+        },
+        "17": {
+          "selection_hash": "01f76a335ffab2002decba41b3f170b54cb83f1bd2ef602b1abbf30931c79f38",
+          "selection_rank": 13,
+          "prompt_sha256": "26a5761aaeff4b98a2b03024f1e64ad4c336e3a0d27f46a95f1e0ecc4016d4da",
+          "prompt_bytes": 372,
+          "gold_answer_bool": true
+        },
+        "1262": {
+          "selection_hash": "02097dbbd447f68ef6a9954f44b6fe700aa5afc474c30c298407e4a0cccf438c",
+          "selection_rank": 14,
+          "prompt_sha256": "d7f6c68250d3d6d22768de12cb17211c6dd48d9db25a6f678a5ee2bab22b0857",
+          "prompt_bytes": 506,
+          "gold_answer_bool": true
+        },
+        "3191": {
+          "selection_hash": "0034cb04abf1bdefc91a2f640c12470561e1041533c43908003af981fb6424e3",
+          "selection_rank": 0,
+          "prompt_sha256": "84f0c77a58c9057b122aa979662ca294752c972432b0aa7fe35d96de49d0cd61",
+          "prompt_bytes": 526,
+          "gold_answer_bool": false
+        },
+        "3235": {
+          "selection_hash": "0071f484b52bc9721a68d348975b2711c842e643623fa696c74d32fc50112b3f",
+          "selection_rank": 1,
+          "prompt_sha256": "3786306c551ec9efb093976e75f5a43c8c65f6dd951cd25973c4cdfad13c89f7",
+          "prompt_bytes": 377,
+          "gold_answer_bool": false
+        },
+        "3072": {
+          "selection_hash": "00c42eab11c033d80cbbe3b56ae10f017d3190815bc9329ba8efe38c13406a01",
+          "selection_rank": 2,
+          "prompt_sha256": "986f2657a8716876b5fda60928a800eaa15a674db153a0d5d66ea7648a10b2ba",
+          "prompt_bytes": 599,
+          "gold_answer_bool": false
+        },
+        "638": {
+          "selection_hash": "00ea0efa5dde2dd65098c74a1a30f587b6910b43b4f25eeb7b52befd1ddaaad4",
+          "selection_rank": 3,
+          "prompt_sha256": "884716ba91e8f9fa8a0d2319c588077dada28c8cfabbdbdcb883b3ffbbba5505",
+          "prompt_bytes": 1000,
+          "gold_answer_bool": false
+        },
+        "20": {
+          "selection_hash": "01217c586178a43a51bbc4ac3334fac4cdc3affe0a0f81d9992c8a36d3f8a5ce",
+          "selection_rank": 4,
+          "prompt_sha256": "e15d4ccf0c04bb44b810e8c94c2425827ae87d6bd4c6f69e18342df2d8716deb",
+          "prompt_bytes": 763,
+          "gold_answer_bool": false
+        },
+        "794": {
+          "selection_hash": "014a983386415799cdf4cd43e9deb8772ed1d3fc62c20f2d51d2edce23b84151",
+          "selection_rank": 5,
+          "prompt_sha256": "bd02cc5d20159167a62d4b5e1d4ae36eac40912285bef33fa0c7e259c93b2d07",
+          "prompt_bytes": 341,
+          "gold_answer_bool": false
+        },
+        "1950": {
+          "selection_hash": "01731997aa44931c9160b2a659cd065c451513e6da98c4ecc68bfbb0fc2f9740",
+          "selection_rank": 6,
+          "prompt_sha256": "94ff427086397b1dfbe82c7cb49efa3637be263a677077845b033a706d8a0b1a",
+          "prompt_bytes": 471,
+          "gold_answer_bool": false
+        },
+        "897": {
+          "selection_hash": "01763a36bfcdb60930d85b0dae2dc274a824d7d433425da1fa18d334b391ff5e",
+          "selection_rank": 7,
+          "prompt_sha256": "2e566984df38a1130aff0c88a315f5001b46f46cfd1f4b6b86384d20a2f6d79a",
+          "prompt_bytes": 641,
+          "gold_answer_bool": false
+        },
+        "730": {
+          "selection_hash": "01aa1ff357d3ed720a538067e567645acae3f24c3b13f914e8f6aeff4e953d64",
+          "selection_rank": 8,
+          "prompt_sha256": "1774bf028acfffb51e10b75dc541af055c1476a466010ba8a1644a3554df7ffd",
+          "prompt_bytes": 684,
+          "gold_answer_bool": false
+        },
+        "3188": {
+          "selection_hash": "01bdf53f55f077cddb16eecc22c1409b4edc16741e1d0bf63a022df1bcbee2d8",
+          "selection_rank": 9,
+          "prompt_sha256": "5af14f1cf1784bbe77c283b8097d566e9ab49679583f0b1140a7626cc54b86e4",
+          "prompt_bytes": 415,
+          "gold_answer_bool": false
+        },
+        "490": {
+          "selection_hash": "01dfc11dbbe79101e51e18ba170d1b4ece6c36c10a1d81423195c239a07fa934",
+          "selection_rank": 10,
+          "prompt_sha256": "af792ca81fd2637613e7ba92fa661e2d619c9b150a4ca4f27daa95c7f855f880",
+          "prompt_bytes": 417,
+          "gold_answer_bool": false
+        },
+        "1853": {
+          "selection_hash": "021d43fbef0e5ad581987bd68706a8490fa0937d412a6899db141dadb0d9efbb",
+          "selection_rank": 11,
+          "prompt_sha256": "72cb1efdfe64ea8e6b8f4fa2eecf30da4cf0a21a97b0285f8cb0cefbd9b301dd",
+          "prompt_bytes": 332,
+          "gold_answer_bool": false
+        },
+        "2440": {
+          "selection_hash": "02a5115bd01bb24f4e2067cda68925b8befba3e3ec6609afebe04ffba9f386e4",
+          "selection_rank": 12,
+          "prompt_sha256": "f60e5f87b39cfdb50577d01999b05a93edb5458afd96471829b08ed77030c894",
+          "prompt_bytes": 678,
+          "gold_answer_bool": false
+        },
+        "2561": {
+          "selection_hash": "02c1133c763ebc5539373ac0c5bf22176898faa03e04083f5e4b6a2aa1510ae4",
+          "selection_rank": 13,
+          "prompt_sha256": "8e9bc7b42facf3ec8fa07fe93179f269c3931fa99b9d24408b658ce626ba9fe4",
+          "prompt_bytes": 378,
+          "gold_answer_bool": false
+        },
+        "373": {
+          "selection_hash": "02f6e8f25070d94c83000bfbd2d285e7bbec1912746d7e2f8847151a9d7f5344",
+          "selection_rank": 14,
+          "prompt_sha256": "1553f31b297d35f141a6fa32470280bfbe8086e79c9a2402bf8d934778764634",
+          "prompt_bytes": 355,
+          "gold_answer_bool": false
+        }
+      },
+      "pass": true,
+      "note": "Recomputed from the pinned parquet: selection hash, rank, prompt SHA-256, prompt bytes and gold bool equal the stored pinned per-row constants."
+    },
+    {
+      "name": "provenance_card_copy_sha256",
+      "expected": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+      "observed": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+      "pass": true
+    },
+    {
+      "name": "zero_paid_calls_zero_spend_no_OUT_artifact",
+      "expected": {
+        "OUT_like_files": [],
+        "paid_calls_made": 0,
+        "spend_usd": 0.0
+      },
+      "observed": {
+        "OUT_like_files": [],
+        "paid_calls_made": 0,
+        "spend_usd": 0.0
+      },
+      "pass": true
+    },
+    {
+      "name": "no_model_weights_no_torch_downloaded",
+      "expected": {
+        "safetensors_files": []
+      },
+      "observed": {
+        "safetensors_files": [],
+        "count": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "no_failure_report_exists",
+      "expected": {
+        "failure_report_present": false
+      },
+      "observed": {
+        "failure_report_present": false
+      },
+      "pass": true
+    },
+    {
+      "name": "validation_confirms_no_staged_source",
+      "expected": {
+        "staged_source_found": false,
+        "staged_candidates": []
+      },
+      "observed": {
+        "staged_source_found": false,
+        "staged_candidates": [],
+        "staged_dirs_present": []
+      },
+      "pass": true
+    }
+  ],
+  "warnings": [],
+  "failure_details": [],
+  "outputs": {
+    "experiment_items.jsonl": {
+      "size_bytes": 54482,
+      "sha256": "121004172cbba0cb1ec245f657898874b6fabc731ebe34dbe7feae72ca4bfec1"
+    },
+    "variant_classes.json": {
+      "size_bytes": 7808,
+      "sha256": "ce9e562ce39ebb47bf3ea017936c6a28cec961fb091bd9bb99429aeb72b89830"
+    },
+    "full_data_out.json": {
+      "size_bytes": 156768,
+      "sha256": "91e6fba05227b48455de4285b9e0f1b8231ce168fb1752cb7dc6ed4fac3c5a98"
+    },
+    "mini_data_out.json": {
+      "size_bytes": 31065,
+      "sha256": "e7fec3902b3ea7b1b5b185ade8f59250cfb94da6b546745ece8a69b0a0965a86"
+    },
+    "preview_data_out.json": {
+      "size_bytes": 21288,
+      "sha256": "35816948caab34c6b73bdd06ec2a521efa1ea42e55bc0772dc41115610ad0778"
+    },
+    "schema/exp_sel_data_out.json": {
+      "size_bytes": 1564,
+      "sha256": "9050e879cd3d98ad62d4f4ae05599c29708805f1f02fe1cdee750fcdf0b31685"
+    },
+    "provenance/boolq_card_at_revision.md": {
+      "size_bytes": 6570,
+      "sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4"
+    }
+  },
+  "summary": {
+    "examples": 60,
+    "manifest_items": 60,
+    "distinct_prompts": 30,
+    "strata": {
+      "Yes": 15,
+      "No": 15
+    },
+    "gold_output_examples": {
+      "Yes": 30,
+      "No": 30
+    },
+    "max_prompt_bytes": 1263,
+    "variant_counts": {
+      "Yes": 6,
+      "No": 6
+    },
+    "table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+    "full_pool_fingerprint_sha256": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524",
+    "tokenizer_revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+    "checks_source": "build-time generation checks + post-build file/schema/loader recomputation"
+  }
+}

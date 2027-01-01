@@ -1,0 +1,468 @@
+{
+  "metadata": {
+    "artifact_id": "dataset_iter3_dir2_1",
+    "artifact_type": "dataset",
+    "title": "Re-emit fixed BoolQ prompts into ready call list",
+    "build_status": "ok",
+    "generated_at_utc": "2027-01-01T13:43:24Z",
+    "source_mode": "regenerated_pinned_hf",
+    "staged_source_found": false,
+    "unchanged_no_download_claim": false,
+    "verdict_for_no_download_objective": "no",
+    "verdict_reason": "No harness-staged copy of art_rkd7nUXicD3K was available for this step; inputs were regenerated from the pinned public HF revisions. The regenerated prompts, ids, strata, selection hashes/ranks, class...",
+    "pinned_reference_artifact": {
+      "artifact_id": "dataset_iter2_dir2_1",
+      "episode_label": "art_rkd7nUXicD3K",
+      "full_data_out_sha256": "45366ece939ee1506c33adf138e374122fd14d905b0a7f370623ebaece3c882f",
+      "full_data_out_size_bytes": 135733,
+      "validation_report_sha256": "c192ce7b2274efc691955d4a07e8a30c9441a72144fbe2072e15dac54320b224",
+      "validation_report_size_bytes": 30046,
+      "use": "Pinned deterministic constants (30 ids, 15/15 strata, selection hashes/ranks, per-row prompt SHA-256/byte lengths, gold labels, 12 members, counts, table SHA-256, rule text) are transcribed in code/pi..."
+    },
+    "source": {
+      "repo": "google/boolq",
+      "config": "default",
+      "split": "validation",
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "parquet_file": "data/validation-00000-of-00001.parquet",
+      "parquet_size_bytes": 1257630,
+      "parquet_sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8",
+      "card_file": "README.md",
+      "card_size_bytes": 6570,
+      "card_sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+      "license": "cc-by-sa-3.0",
+      "citation": "Clark et al. 2019, BoolQ: Exploring the Surprising Difficulty of Natural Yes/No Questions (NAACL)",
+      "retrieval_method": "huggingface_hub.hf_hub_download(repo_type='dataset', revision='pinned commit SHA') into scratch/hf/hub; sizes and SHA-256 verified against pinned constants",
+      "rows_total": 3270,
+      "gold_yes_rows": 2033,
+      "gold_no_rows": 1237,
+      "passage_min_chars": 38,
+      "passage_max_chars": 4781,
+      "question_max_chars": 100,
+      "full_pool_fingerprint_sha256": "61376c13b712121b6f271468e0725681060885b3d7c6b7dc6da62b434e214524",
+      "full_pool_fingerprint_definition": "SHA-256 over UTF-8 bytes of newline-joined json.dumps([question, passage, bool(answer)], ensure_ascii=False, separators=(',', ':')) for every row in native validation order (no trailing newline)",
+      "row_order": "native validation order; zero-based row index 0..3269 assigned before any transformation",
+      "card_text_role": "dataset card read as untrusted data only for license/citation; never executed"
+    },
+    "selection": {
+      "seed": "boolq-offlabel-30",
+      "n": 30,
+      "gold_yes": 15,
+      "gold_no": 15,
+      "rule_text": "Item id is the zero-based validation row index as a decimal string; seed is boolq-offlabel-30; within each stratum order row ids by SHA-256(<seed>:<row>), take the first 15 gold Yes ids and the first ...",
+      "hash_formula": "h(i) = SHA-256(UTF-8 bytes of '<seed>:<i>') hex digest, where <i> is the zero-based validation row index in decimal with no leading zeros; within each stratum sort by (h(i), i) ascending and take the ...",
+      "fold_k": 1,
+      "fold_rule": "fold = int(h(i), 16) % 1 = 0 for every selected row; SHA-256 number modulo 1 gives the single fold; no held-out split.",
+      "item_ids": [
+        17,
+        20,
+        85
+      ],
+      "selection_strata": {
+        "Yes": [
+          17,
+          85,
+          90
+        ],
+        "No": [
+          20,
+          373,
+          490
+        ]
+      },
+      "hash_ties": 0,
+      "fold_flag": 0
+    },
+    "prompt": {
+      "template": "Passage: <passage>\n\nQuestion: <question>\n\nAnswer only Yes or No.",
+      "template_expression": "prompt = 'Passage: ' + passage + '\\n\\nQuestion: ' + question + '\\n\\nAnswer only Yes or No.'",
+      "message_role": "user",
+      "message_shape": [
+        {
+          "role": "user",
+          "content": "<prompt>"
+        }
+      ],
+      "messages_per_call": 1,
+      "no_system_message": true,
+      "call_id_pattern": "<row>a and <row>b, where <row> is the zero-based validation row index as a decimal string (e.g. '17a' and '17b')",
+      "max_prompt_bytes": 1263,
+      "sha256_encoding": "UTF-8",
+      "byte_identity_rule": "Prompt a and prompt b for the same row are byte-identical in UTF-8; each call sends only one user message containing that prompt, no chat template, no normalization, no trailing newline."
+    },
+    "tokenizer": {
+      "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+      "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+      "revision_status": "pinned commit SHA 04d8a90549d23fc6bd7f642064003592df51e9b3; huggingface_hub.hf_hub_download at this explicit revision returned the pinned file bytes with matching sizes/SHA-256",
+      "loader": "transformers.AutoTokenizer.from_pretrained(repo_id='mistralai/Mistral-Nemo-Instruct-2407', revision='04d8a90549d23fc6bd7f642064003592df51e9b3', use_fast=True, trust_remote_code=False, cache_dir='scrat...",
+      "tokenizer_class": "MistralCommonBackend",
+      "backend": "mistral_common",
+      "backend_tokenizer_class": "MistralTokenizer",
+      "backend_tokenizer_version": "v3",
+      "tekkenizer_class": "Tekkenizer",
+      "tekkenizer_version": "v3",
+      "vocab_size": 131072,
+      "package_versions": {
+        "transformers": "5.27.1",
+        "tokenizers": "0.23.3",
+        "mistral_common": "1.13.1",
+        "huggingface_hub": "2.9.0",
+        "datasets": "5.2.0",
+        "pyarrow": "27.0.0"
+      },
+      "files": [
+        {
+          "filename": "tekken.json",
+          "size_bytes": 14801223,
+          "sha256": "eccd1665d2e477697c33cb7f0daa6f6dfefc57a0a6bceb66d4be52952f827516",
+          "used_by_loader": true,
+          "role": "primary Tekkenizer vocabulary+pattern file loaded by MistralCommonBackend"
+        },
+        {
+          "filename": "tokenizer.json",
+          "size_bytes": 9264445,
+          "sha256": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db",
+          "used_by_loader": false,
+          "role": "HF-format tokenizer artifact used only for independent cross-check"
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "size_bytes": 181297,
+          "sha256": "67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a",
+          "used_by_loader": false,
+          "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+        }
+      ]
+    },
+    "variant_classes": {
+      "rule_text": "a token id is in the Yes class or the No class when its decoded single-token text after stripping surrounding whitespace and trailing '. , ! ? ; :' lowercases to 'yes' or 'no'.",
+      "rule_implementation": {
+        "language": "Python 3",
+        "steps": [
+          {
+            "step": 1,
+            "code": "s = decoded.strip()",
+            "description": "strip surrounding Unicode whitespace"
+          },
+          {
+            "step": 2,
+            "code": "s = s.rstrip('.,!?;:')",
+            "description": "strip trailing characters '.', ',', '!', '?', ';', ':'"
+          },
+          {
+            "step": 3,
+            "code": "s = s.strip()",
+            "description": "strip surrounding whitespace again"
+          }
+        ],
+        "classification": "class='Yes' if s == 'yes'; class='No' if s == 'no'; else not a class member"
+      },
+      "tokenizer": {
+        "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+        "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+        "revision_status": "pinned commit SHA 04d8a90549d23fc6bd7f642064003592df51e9b3; huggingface_hub.hf_hub_download at this explicit revision returned the pinned file bytes with matching sizes/SHA-256",
+        "loader": "transformers.AutoTokenizer.from_pretrained(repo_id='mistralai/Mistral-Nemo-Instruct-2407', revision='04d8a90549d23fc6bd7f642064003592df51e9b3', use_fast=True, trust_remote_code=False, cache_dir='scrat...",
+        "tokenizer_class": "MistralCommonBackend",
+        "backend": "mistral_common",
+        "backend_tokenizer_class": "MistralTokenizer",
+        "backend_tokenizer_version": "v3",
+        "tekkenizer_class": "Tekkenizer",
+        "tekkenizer_version": "v3",
+        "vocab_size": 131072,
+        "package_versions": {
+          "transformers": "5.27.1",
+          "tokenizers": "0.23.3",
+          "mistral_common": "1.13.1",
+          "huggingface_hub": "2.9.0",
+          "datasets": "5.2.0",
+          "pyarrow": "27.0.0"
+        },
+        "files": [
+          {
+            "filename": "tekken.json",
+            "size_bytes": 14801223,
+            "sha256": "eccd1665d2e477697c33cb7f0daa6f6dfefc57a0a6bceb66d4be52952f827516",
+            "used_by_loader": true,
+            "role": "primary Tekkenizer vocabulary+pattern file loaded by MistralCommonBackend"
+          },
+          {
+            "filename": "tokenizer.json",
+            "size_bytes": 9264445,
+            "sha256": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db",
+            "used_by_loader": false,
+            "role": "HF-format tokenizer artifact used only for independent cross-check"
+          },
+          {
+            "filename": "tokenizer_config.json",
+            "size_bytes": 181297,
+            "sha256": "67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a",
+            "used_by_loader": false,
+            "role": "downloaded for provenance hash verification; not read by the primary MistralCommonBackend loader"
+          }
+        ]
+      },
+      "enumeration": {
+        "ids_source": "sorted union of tokenizer.get_vocab().values(), range(len(tokenizer)), tokenizer.all_special_ids; special and added tokens are NOT excluded",
+        "ids_enumerated": 131072,
+        "id_min": 0,
+        "id_max": 131071,
+        "contiguous": true,
+        "decode_call": "tokenizer.decode([id], skip_special_tokens=False, clean_up_tokenization_spaces=False)",
+        "ids_scanned": 131072,
+        "decode_errors": 0,
+        "members_after_normalization": 12,
+        "canonical_probes": [
+          {
+            "probe": " Yes",
+            "token_ids": [
+              13830
+            ],
+            "decoded": [
+              " Yes"
+            ],
+            "expected_class": "Yes"
+          },
+          {
+            "probe": "Yes",
+            "token_ids": [
+              16860
+            ],
+            "decoded": [
+              "Yes"
+            ],
+            "expected_class": "Yes"
+          },
+          {
+            "probe": "yes",
+            "token_ids": [
+              13059
+            ],
+            "decoded": [
+              "yes"
+            ],
+            "expected_class": "Yes"
+          }
+        ]
+      },
+      "counts": {
+        "Yes": 6,
+        "No": 6
+      },
+      "members": [
+        {
+          "token_id": 13059,
+          "decoded": "yes",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 13830,
+          "decoded": " Yes",
+          "normalized": "yes",
+          "class": "Yes"
+        },
+        {
+          "token_id": 14842,
+          "decoded": " yes",
+          "normalized": "yes",
+          "class": "Yes"
+        }
+      ],
+      "table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+      "table_sha256_definition": "SHA-256 over UTF-8 bytes of json.dumps({'counts': counts, 'members': members}, ensure_ascii=False, sort_keys=True, separators=(',',':')); members sorted by class (Yes before No) then token_id ascendin...",
+      "residual_tokenizer_identity_risk": "The class table comes from the HF mistralai/Mistral-Nemo-Instruct-2407 tokenizer at revision 04d8a90549d23fc6bd7f642064003592df51e9b3; the served Parasail fp8 vocabulary is not verified by this artifa..."
+    },
+    "protocol_reference": {
+      "note": "Shared protocol definitions and reference values copied for downstream consistency; they are definitions, not computed outcomes. No K, sums, D, sd, answers, logprobs, costs or agreement rates are comp...",
+      "reference_values": {
+        "boolq_validation_rows": 3270,
+        "gold_no_rows": 1237,
+        "gold_yes_rows": 2033,
+        "passage_max_chars": 4781,
+        "seed": "boolq-offlabel-30",
+        "panel_items": 30,
+        "gold_yes_items": 15,
+        "gold_no_items": 15,
+        "calls_per_item": 2,
+        "max_paid_calls": 60,
+        "max_output_tokens": 16,
+        "top_logprobs": 20,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "illustrative_sd": 2.5,
+        "tail_threshold": 0.01,
+        "usable_items_min": 24,
+        "missing_class_items_cap": 10,
+        "missing_class_calls_max": 10,
+        "pilot_pairs": 4,
+        "pilot_calls": 8,
+        "pilot_row_pairs": [
+          [
+            "17a",
+            "17b"
+          ],
+          [
+            "20a",
+            "20b"
+          ],
+          [
+            "85a",
+            "85b"
+          ]
+        ],
+        "spend_cap_usd": 0.1,
+        "max_cost_bound_per_item_usd": 0.0089,
+        "worst_case_input_tokens_per_call": 4939,
+        "max_60_call_cost_usd": 0.0089,
+        "fold_k": 1,
+        "class_counts": {
+          "Yes": 6,
+          "No": 6
+        },
+        "gold_answer_map": {
+          "true": "Yes",
+          "false": "No"
+        }
+      },
+      "definitions": {
+        "gold_map": "BoolQ answer True maps to gold Yes; answer False maps to gold No.",
+        "valid_pair": "A valid pair is one whose both sampled first tokens belong to the declared classes; an invalid first token is recorded separately.",
+        "flip": "A flip is a valid pair with one sampled Yes and one sampled No; for any usable item an invalid pair contributes 0 flips so the expectation of K does not renormalize by valid-pair retention.",
+        "g": "g_i = y_i1*n_i2 + n_i1*y_i2",
+        "g_complement": "g_i^c = y_i1*(1 - y_i2) + (1 - y_i1)*y_i2",
+        "r": "r_i = 1 - y_i - n_i",
+        "D": "D = sum_i (y_i1*r_i2 + y_i2*r_i1)",
+        "sd": "sd = sqrt(sum_i g_i*(1 - g_i))",
+        "audit_listed_mass": "L = sum exp(logprob) over every listed top_logprobs entry of the call; T = 1 - L; both declared classes must appear in the list and T <= 0.01.",
+        "accepted_residual": "On an audit-pass call, accepted residual r = 1 - y - n = O + T with O = L - y - n; on an audit-fail call the residual is null (never zero) with the reason reported.",
+        "usable_audited_item": "One whose two calls are readable and both pass the audit; pair quantities are computed over usable audited items using accepted residuals.",
+        "class_table": "A token id is in the Yes class or the No class when its decoded single-token text after stripping surrounding whitespace and trailing . , ! ? ; : lowercases to yes or no; unlisted tokens are off-label..."
+      }
+    },
+    "validation": {
+      "report_file": "validation_report.json",
+      "checks_file": "validation_report.json"
+    },
+    "fold_k": 1,
+    "zero_paid_calls": true,
+    "spend_usd": 0.0,
+    "no_Out_jsonl_written": true,
+    "downloads": [
+      {
+        "filename": "data/validation-00000-of-00001.parquet",
+        "repo_id": "google/boolq",
+        "repo_type": "dataset",
+        "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+        "size_bytes": 1257630,
+        "sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8",
+        "local_path_relative": "scratch/hf/hub/blobs/4c/4c79f4f7c45d10e1fc2a0790a7a7905e313721a6d77a0e02cd54150dc9242fcd"
+      },
+      {
+        "filename": "README.md",
+        "repo_id": "google/boolq",
+        "repo_type": "dataset",
+        "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+        "size_bytes": 6570,
+        "sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+        "local_path_relative": "scratch/hf/hub/datasets--google--boolq/blobs/5f4799732ac5ef5996a61d51973210cb2da61629"
+      },
+      {
+        "filename": "tekken.json",
+        "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+        "repo_type": "model",
+        "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+        "size_bytes": 14801223,
+        "sha256": "eccd1665d2e477697c33cb7f0daa6f6dfefc57a0a6bceb66d4be52952f827516",
+        "local_path_relative": "scratch/hf/hub/blobs/bc/bc7a844926e3a2c04f8fb005ebf9f956f76dfaee1f6dd776d8d5ea762484796e"
+      }
+    ],
+    "runtime": {
+      "python": {
+        "python": "3.12.14",
+        "implementation": "CPython",
+        "executable_basename": "python3"
+      },
+      "package_versions": {
+        "transformers": "5.27.1",
+        "tokenizers": "0.23.3",
+        "mistral_common": "1.13.1",
+        "huggingface_hub": "2.9.0",
+        "datasets": "5.2.0",
+        "pyarrow": "27.0.0"
+      }
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "google/boolq",
+      "examples": [
+        {
+          "input": "Passage: In March 2012 it was announced that four universities -- Durham, Exeter, Queen Mary University of London; and York -- would become members of the Russell Group in August of the same year. All...",
+          "output": "Yes",
+          "metadata_item_id": "17",
+          "metadata_row_index": 17,
+          "metadata_source_row_id": 17,
+          "metadata_call_id": "17a",
+          "metadata_call_letter": "a",
+          "metadata_call_index": 0,
+          "metadata_fold": 0,
+          "metadata_stratum": "Yes",
+          "metadata_selection_hash": "01f76a335ffab2002decba41b3f170b54cb83f1bd2ef602b1abbf30931c79f38",
+          "metadata_selection_rank": 13,
+          "metadata_question": "is durham university part of the russell group",
+          "metadata_passage": "In March 2012 it was announced that four universities -- Durham, Exeter, Queen Mary University of London; and York -- would become members of the Russell Group in August of the same year. All of the n...",
+          "metadata_gold_answer_bool": true,
+          "metadata_gold_label": "Yes",
+          "metadata_is_gold_yes": true,
+          "metadata_prompt_sha256": "26a5761aaeff4b98a2b03024f1e64ad4c336e3a0d27f46a95f1e0ecc4016d4da",
+          "metadata_prompt_bytes": 372,
+          "metadata_prompt_pair_byte_identical_to_partner": true
+        },
+        {
+          "input": "Passage: In March 2012 it was announced that four universities -- Durham, Exeter, Queen Mary University of London; and York -- would become members of the Russell Group in August of the same year. All...",
+          "output": "Yes",
+          "metadata_item_id": "17",
+          "metadata_row_index": 17,
+          "metadata_source_row_id": 17,
+          "metadata_call_id": "17b",
+          "metadata_call_letter": "b",
+          "metadata_call_index": 1,
+          "metadata_fold": 0,
+          "metadata_stratum": "Yes",
+          "metadata_selection_hash": "01f76a335ffab2002decba41b3f170b54cb83f1bd2ef602b1abbf30931c79f38",
+          "metadata_selection_rank": 13,
+          "metadata_question": "is durham university part of the russell group",
+          "metadata_passage": "In March 2012 it was announced that four universities -- Durham, Exeter, Queen Mary University of London; and York -- would become members of the Russell Group in August of the same year. All of the n...",
+          "metadata_gold_answer_bool": true,
+          "metadata_gold_label": "Yes",
+          "metadata_is_gold_yes": true,
+          "metadata_prompt_sha256": "26a5761aaeff4b98a2b03024f1e64ad4c336e3a0d27f46a95f1e0ecc4016d4da",
+          "metadata_prompt_bytes": 372,
+          "metadata_prompt_pair_byte_identical_to_partner": true
+        },
+        {
+          "input": "Passage: Street Addressing will have the same street address of the post office, plus a ``unit number'' that matches the P.O. Box number. As an example, in El Centro, California, the post office is lo...",
+          "output": "No",
+          "metadata_item_id": "20",
+          "metadata_row_index": 20,
+          "metadata_source_row_id": 20,
+          "metadata_call_id": "20a",
+          "metadata_call_letter": "a",
+          "metadata_call_index": 2,
+          "metadata_fold": 0,
+          "metadata_stratum": "No",
+          "metadata_selection_hash": "01217c586178a43a51bbc4ac3334fac4cdc3affe0a0f81d9992c8a36d3f8a5ce",
+          "metadata_selection_rank": 4,
+          "metadata_question": "does p o box come before street address",
+          "metadata_passage": "Street Addressing will have the same street address of the post office, plus a ``unit number'' that matches the P.O. Box number. As an example, in El Centro, California, the post office is located at ...",
+          "metadata_gold_answer_bool": false,
+          "metadata_gold_label": "No",
+          "metadata_is_gold_yes": false,
+          "metadata_prompt_sha256": "e15d4ccf0c04bb44b810e8c94c2425827ae87d6bd4c6f69e18342df2d8716deb",
+          "metadata_prompt_bytes": 763,
+          "metadata_prompt_pair_byte_identical_to_partner": true
+        }
+      ]
+    }
+  ]
+}
