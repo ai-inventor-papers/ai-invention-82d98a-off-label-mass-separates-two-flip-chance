@@ -270,7 +270,7 @@ The final regeneration run with a warm cache took about 5 seconds. The download 
 ### 4. Generate mini and preview
 
 ```bash
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py \
+python3 ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py \
   --format exp_sel_data_out --input full_data_out.json
 ```
 
@@ -278,7 +278,7 @@ python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_previe
 
 ```bash
 for f in full_data_out.json mini_data_out.json preview_data_out.json; do
-  python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py \
+  python3 ../../../tools/aii-json/scripts/aii_json_validate_schema.py \
     --format exp_sel_data_out --file "$f"
 done
 ```
@@ -287,8 +287,8 @@ done
 
 ```bash
 .venv/bin/python -I code/validate_artifact.py \
-  --skill-dir /ai-inventor/.claude/skills/aii-json \
-  --openrouter-script /ai-inventor/.claude/skills/aii-openrouter/scripts/aii_openrouter.py
+  --skill-dir ../../../tools/aii-json \
+  --openrouter-script ../../../tools/aii-openrouter/scripts/aii_openrouter.py
 ```
 
 This exits 0 with `overall_pass` true. No OpenRouter key is needed because no API call is made.

@@ -197,7 +197,7 @@
     {
       "order": 10,
       "step": "format mini and preview copies",
-      "command": "python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py --input full_method_out.json",
+      "command": "python3 ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py --input full_method_out.json",
       "writes": "mini_method_out.json, preview_method_out.json",
       "network": "none",
       "paid_calls": 0

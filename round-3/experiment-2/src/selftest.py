@@ -21,7 +21,7 @@ import core  # noqa: E402
 
 YES_IDS = [13059, 13830, 14842, 16860, 51935, 57445]
 NO_IDS = [1836, 2649, 3501, 4753, 14089, 16071]
-ORIGINAL_TOOL = Path("/ai-inventor/.claude/skills/aii-openrouter/scripts/aii_openrouter.py")
+ORIGINAL_TOOL = Path(__file__).resolve().parents[3] / "tools/aii-openrouter/scripts/aii_openrouter.py"
 
 TESTS = []
 

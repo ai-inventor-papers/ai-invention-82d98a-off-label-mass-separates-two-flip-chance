@@ -57,7 +57,7 @@ The script writes the call-ready manifest, class table, full dataset output, and
 ### 4. Generate mini and preview
 
 ```bash
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py \
+python3 ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py \
 --format exp_sel_data_out --input full_data_out.json
 ```
 
@@ -67,7 +67,7 @@ The formatter rewrites or keeps `full_data_out.json` and writes `mini_data_out.j
 
 ```bash
 for f in full_data_out.json mini_data_out.json preview_data_out.json; do
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py \
+python3 ../../../tools/aii-json/scripts/aii_json_validate_schema.py \
   --format exp_sel_data_out --file "$f"
 done
 ```
@@ -78,8 +78,8 @@ All three files print PASSED. The grouped dataset schema has top-level metadata 
 
 ```bash
 .venv/bin/python -I code/validate_artifact.py \
---skill-dir /ai-inventor/.claude/skills/aii-json \
---openrouter-script /ai-inventor/.claude/skills/aii-openrouter/scripts/aii_openrouter.py
+--skill-dir ../../../tools/aii-json \
+--openrouter-script ../../../tools/aii-openrouter/scripts/aii_openrouter.py
 ```
 
 The validator re-reads all outputs and runs the local schema copy on all three output files. That schema copy is `schema/exp_sel_data_out.json` (1,564 bytes, SHA-256 `9050e879cd3d98ad62d4f4ae05599c29708805f1f02fe1cdee750fcdf0b31685`). It imports the openrouter item loader locally with no network or key for the 60 manifest items. It independently recomputes the pool fingerprint, selection, and prompts from the downloaded parquet. It merges 37 build-time checks with 27 post-build checks and writes `validation_report.json`. The final validation took about 2 seconds and exited 0 with 64 of 64 checks passed, zero failed, zero warnings, and overall pass true. It never sends a POST request. On failure it writes the failure report JSON. No OpenRouter key is needed because no API call is made.

@@ -120,7 +120,7 @@ python3 results/recompute_headline.py
 Optional deliverable formatting (the full/mini/preview files are already present):
 
 ```bash
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py --input full_method_out.json
+python3 ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py --input full_method_out.json
 ```
 
 That helper writes `mini_method_out.json` and `preview_method_out.json` beside the full file. No paid calls are made by any of these post-run commands.
