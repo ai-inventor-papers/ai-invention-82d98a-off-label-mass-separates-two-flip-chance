@@ -1,0 +1,54 @@
+{
+  "type": "panel",
+  "panel_labels": false,
+  "title": "Questions asked twice, and the Yes and No answer counts",
+  "ncols": 1,
+  "panels": [
+    {
+      "type": "bar",
+      "title": "Questions whose two answers had the same first word",
+      "ylabel": "Questions out of 30",
+      "categories": [
+        "Same first word",
+        "Different first word"
+      ],
+      "series": [
+        {
+          "label": "Questions",
+          "values": [
+            29,
+            1
+          ]
+        }
+      ],
+      "annotate": true
+    },
+    {
+      "type": "bar",
+      "title": "Yes and No answers: actual answer counts and those expected from recorded chances",
+      "ylabel": "Answers out of 60 calls",
+      "categories": [
+        "Yes",
+        "No"
+      ],
+      "series": [
+        {
+          "label": "Actual answer counts",
+          "values": [
+            25,
+            35
+          ]
+        },
+        {
+          "label": "Expected from recorded chances",
+          "values": [
+            28.497187079583355,
+            31.474237081589404
+          ]
+        }
+      ],
+      "annotate": true,
+      "fmt": ".2f"
+    }
+  ]
+}

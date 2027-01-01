@@ -1,0 +1,179 @@
+{
+  "generated_at_utc": "2027-01-01T13:49:31Z",
+  "suite": "offline contract tests for paired first-token logprob flip-law experiment",
+  "network_calls": 0,
+  "paid_calls": 0,
+  "synthetic_only": true,
+  "note": "Synthetic fixtures live only in memory and in this report; they never enter OUT.jsonl or raw_calls.jsonl.",
+  "tests": [
+    {
+      "name": "i_normalization_classes",
+      "passed": true,
+      "detail": "8 canonical probes and 12 declared class ids map correctly"
+    },
+    {
+      "name": "i_provider_parser",
+      "passed": true,
+      "detail": "provider matcher accepts Parasail/parasail/Parasail fp8, rejects others"
+    },
+    {
+      "name": "ii_illustrative_arithmetic",
+      "passed": true,
+      "detail": "g=0.305 g_c=0.440 d=0.135 SD_D=0.341724"
+    },
+    {
+      "name": "item_builder_shape",
+      "passed": true,
+      "detail": "build_item has exact fixed fields and no forbidden keys"
+    },
+    {
+      "name": "iii_audit_normal_pass",
+      "passed": true,
+      "detail": "normal readable call passes audit; L,T,y,n,O,r consistent"
+    },
+    {
+      "name": "iii_audit_tail_above",
+      "passed": true,
+      "detail": "T>0.01 fails audit; r null; y/n/raw_r retained"
+    },
+    {
+      "name": "iii_audit_listed_mass_exceeds_one",
+      "passed": true,
+      "detail": "L>1 (T<-1e-9) fails listed_mass_exceeds_one"
+    },
+    {
+      "name": "iii_audit_missing_classes_null",
+      "passed": true,
+      "detail": "absent class is null (never 0) and triggers missing-class audit fail"
+    },
+    {
+      "name": "iii_audit_duplicate_token",
+      "passed": true,
+      "detail": "duplicate listed token string flagged and audit-failed"
+    },
+    {
+      "name": "iii_audit_malformed_logprob",
+      "passed": true,
+      "detail": "missing entry logprob -> malformed; L/T/O null; y/n retained"
+    },
+    {
+      "name": "iii_audit_logprob_above_zero",
+      "passed": true,
+      "detail": "positive logprob flagged logprob_above_zero"
+    },
+    {
+      "name": "iii_audit_sentinel",
+      "passed": true,
+      "detail": "sentinel -9999 counted, exp underflow treated as 0.0"
+    },
+    {
+      "name": "iii_sampled_token_absent",
+      "passed": true,
+      "detail": "sampled token not listed -> diagnostics false; audit unaffected"
+    },
+    {
+      "name": "iii_sampled_exp_mismatch",
+      "passed": true,
+      "detail": "same token with different reported probability -> exp-match failure diagnostic"
+    },
+    {
+      "name": "iii_bytes_only_decoding",
+      "passed": true,
+      "detail": "bytes-only token decoded to ' yes' -> Yes class and sampled match"
+    },
+    {
+      "name": "iii_unreadable_shapes",
+      "passed": true,
+      "detail": "absent logprobs / empty content / empty top list / failed call -> readable False with reason"
+    },
+    {
+      "name": "iii_provider_absent_none",
+      "passed": true,
+      "detail": "provider absent -> None; Mistral -> False"
+    },
+    {
+      "name": "iii_make_out_item_synthetic",
+      "passed": true,
+      "detail": "synthetic usable pair: outcome Yes+No, g/g_c/d identity, K/Ccomp/Eoff flags"
+    },
+    {
+      "name": "iii_pair_outcome_canonical",
+      "passed": true,
+      "detail": "canonical outcome order Yes < No < invalid"
+    },
+    {
+      "name": "iv_verdict_consistent",
+      "passed": true,
+      "detail": "consistent fixture: all five tests within 2 SD, z formulas hand-verified"
+    },
+    {
+      "name": "iv_verdict_contradicted_eoff",
+      "passed": true,
+      "detail": "Eoff=10 far from D=2.16, z=5.592 -> contradicted decisively"
+    },
+    {
+      "name": "iv_verdict_contradicted_invalid",
+      "passed": true,
+      "detail": "invalid tokens 0 far below sum r=4.8, z=-2.309 -> contradicted decisively"
+    },
+    {
+      "name": "iv_verdict_zero_spread_mismatch",
+      "passed": true,
+      "detail": "SD=0 with observed 1 vs expected 0 -> contradicted (zero_spread_mismatch)"
+    },
+    {
+      "name": "iv_verdict_no_difference",
+      "passed": true,
+      "detail": "off-label mass zero everywhere -> no difference; g^c == g"
+    },
+    {
+      "name": "iv_verdict_cannot_tell_23_usable_precedence",
+      "passed": true,
+      "detail": "cannot tell takes precedence over contradicted at 23 usable items"
+    },
+    {
+      "name": "iv_verdict_cannot_tell_structural",
+      "passed": true,
+      "detail": "provider/ok-true-unreadable/pilot-failed/zero-readable all -> cannot tell"
+    },
+    {
+      "name": "iv_missing_class_boundary",
+      "passed": true,
+      "detail": "missing-class boundary: 10 allowed -> consistent; 11 -> cannot tell"
+    },
+    {
+      "name": "iv_secondary_flip_check",
+      "passed": true,
+      "detail": "secondary K vs S_g consistent/departed/no-test/zero-spread-mismatch"
+    },
+    {
+      "name": "iv_wilson_ci_null_rates",
+      "passed": true,
+      "detail": "Wilson 95% CI hand-checked; None on n=0; empty auxiliary rates null"
+    },
+    {
+      "name": "iv_auxiliary_counts_rates",
+      "passed": true,
+      "detail": "auxiliary counts and Wilson rates on synthetic OUT rows"
+    },
+    {
+      "name": "pilot_gate_contract",
+      "passed": true,
+      "detail": "pilot gate passes all 8 good synthetic records; wrong provider/missing/unreadable fail"
+    },
+    {
+      "name": "v_logging_only_patch",
+      "passed": true,
+      "detail": "logged _paid_result equals original after removing 3 added keys; extras correct in both branches"
+    },
+    {
+      "name": "vi_dataset_invariants",
+      "passed": true,
+      "detail": "dataset invariants pass; tampered prompt copy and missing file fail verification"
+    }
+  ],
+  "total": 33,
+  "passed_count": 33,
+  "failed_count": 0,
+  "all_passed": true
+}

@@ -1,0 +1,627 @@
+{
+  "artifact": "gen_art_experiment_2",
+  "generated_at_utc": "2027-01-01T13:50:27Z",
+  "environment": {
+    "os": "Linux x86-64 cpu_basic (2 vCPU, 16 GB RAM, 100 GB disk quota, no GPU)",
+    "python": "3.12.14",
+    "dependencies": "Python standard library only (json, math, hashlib, time, pathlib, argparse, subprocess, re, os, platform); no torch/numpy/tokenizer load",
+    "network": "paid calls only through the run OpenRouter proxy; env OPENROUTER_BASE_URL and OPENROUTER_API_KEY needed and never printed; free budget command uses aii_openrouter_logged.py budget",
+    "downloads": "none in this pipeline; staged full_data_out.json is already in cwd",
+    "shared_cache_env": "HF_HOME/HF_HUB_CACHE/etc were not overridden or used"
+  },
+  "protocol": {
+    "model": "mistralai/mistral-nemo",
+    "provider_pin": {
+      "only": [
+        "parasail"
+      ],
+      "order": [
+        "parasail"
+      ],
+      "allow_fallbacks": false
+    },
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 16,
+    "logprobs": true,
+    "top_logprobs": 20,
+    "purpose": "two byte-identical calls per item; first-token top_logprobs readout",
+    "seed": null,
+    "penalties_sent": false,
+    "prompt_template": "Passage: <passage>\\n\\nQuestion: <question>\\n\\nAnswer only Yes or No.",
+    "class_rule": "strip whitespace, strip trailing '. , ! ? ; :', strip whitespace, lowercase equals yes/no; declared token ids Yes=[13059,13830,14842,16860,51935,57445], No=[1836,2649,3501,4753,14089,16071]",
+    "class_table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645",
+    "audit": {
+      "tail_threshold": 0.01,
+      "tail_min": -1e-09,
+      "usable_audited_item": "both calls readable and both audit pass",
+      "accepted_r": "max(0,1-y-n) if audit pass else null"
+    },
+    "tests": {
+      "z_limit": 2.0,
+      "near_zero_tolerance": 1e-06,
+      "zero_spread_epsilon": 1e-12,
+      "min_usable_items": 24,
+      "max_missing_class_readable_calls": 10
+    },
+    "verdict_precedence": "cannot tell > contradicted > no difference > consistent"
+  },
+  "dataset_provenance": {
+    "staged_artifact_id": "dataset_iter2_dir2_1",
+    "dataset": "google/boolq",
+    "config": "default",
+    "split": "validation",
+    "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+    "source_repo": "google/boolq",
+    "source_config": "default",
+    "source_split": "validation",
+    "source_revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+    "selection": {
+      "seed": "boolq-offlabel-30",
+      "n": 30,
+      "gold_yes": 15,
+      "gold_no": 15,
+      "rule_text": "Item id is the zero-based validation row index as a decimal string; seed is boolq-offlabel-30; within each stratum order row ids by SHA-256(<seed>:<row>), take the first 15 gold Yes ids and the first 15 gold No ids; N=30; fold k=1 (SHA-256 number modulo 1 gives the single fold, no held-out split)."
+    },
+    "variant_classes": {
+      "counts": {
+        "Yes": 6,
+        "No": 6
+      },
+      "rule_text": "a token id is in the Yes class or the No class when its decoded single-token text after stripping surrounding whitespace and trailing '. , ! ? ; :' lowercases to 'yes' or 'no'.",
+      "table_sha256": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645"
+    },
+    "n_items": 30,
+    "gold_yes_selected": 15,
+    "gold_no_selected": 15,
+    "item_ids": [
+      "17",
+      "20",
+      "85",
+      "90",
+      "104",
+      "175",
+      "373",
+      "444",
+      "490",
+      "638",
+      "730",
+      "794",
+      "897",
+      "901",
+      "993",
+      "1007",
+      "1199",
+      "1262",
+      "1349",
+      "1853",
+      "1950",
+      "2294",
+      "2298",
+      "2440",
+      "2561",
+      "2761",
+      "3072",
+      "3188",
+      "3191",
+      "3235"
+    ],
+    "pilot_item_ids": [
+      "17",
+      "20",
+      "85",
+      "90"
+    ],
+    "planned_call_ids_count": 60,
+    "max_prompt_bytes": 1263,
+    "tokenizer": {
+      "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+      "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3"
+    },
+    "dataset_file_sha256": "45366ece939ee1506c33adf138e374122fd14d905b0a7f370623ebaece3c882f",
+    "dataset_verification_passed": true,
+    "table_sha256_recomputed": "50b55c97cf96dda6c4d527b17f37bba9a9b54f6fd53579f0aa923c832664f645"
+  },
+  "commands": [
+    {
+      "order": 1,
+      "step": "offline contract tests",
+      "command": "python3 selftest.py",
+      "writes": "selftest_report.json",
+      "network": "none",
+      "paid_calls": 0
+    },
+    {
+      "order": 2,
+      "step": "dataset verification",
+      "command": "python3 -c \"import core; core.write_json(Path('dataset_check.json'), core.verify_dataset())\"",
+      "writes": "dataset_check.json",
+      "network": "none",
+      "paid_calls": 0,
+      "note": "method.py stage_dataset does this"
+    },
+    {
+      "order": 3,
+      "step": "free budget preflight",
+      "command": "python3 aii_openrouter_logged.py budget",
+      "writes": "preflight.json via method.py",
+      "network": "free proxy query",
+      "paid_calls": 0
+    },
+    {
+      "order": 4,
+      "step": "pilot (first 4 pairs = 8 calls, parallel 2, timeout 600 s)",
+      "command": "timeout 600 python3 run_calls.py pilot",
+      "writes": "raw_calls.jsonl (append), pilot_gate.json, phase_status_pilot.json",
+      "paid_calls": "up to 8"
+    },
+    {
+      "order": 5,
+      "step": "main batch only if pilot gate true (remaining 26 pairs = 52 calls, parallel 4, timeout 3600 s)",
+      "command": "timeout 3600 python3 run_calls.py rest",
+      "writes": "raw_calls.jsonl (append), phase_status_rest.json",
+      "paid_calls": "up to 52"
+    },
+    {
+      "order": 6,
+      "step": "analysis",
+      "command": "python3 analyze.py",
+      "writes": "OUT.jsonl, calibration_results.json",
+      "network": "none",
+      "paid_calls": 0
+    },
+    {
+      "order": 7,
+      "step": "independent verification",
+      "command": "python3 verify_outputs.py",
+      "writes": "checks_report.json",
+      "network": "none",
+      "paid_calls": 0
+    },
+    {
+      "order": 8,
+      "step": "orchestrated full run and final assembly",
+      "command": "python3 method.py",
+      "writes": "full_method_out.json (schema exp_gen_sol_out)",
+      "network": "same paid phases",
+      "note": "resume-safe; skips any id already in raw_calls.jsonl"
+    },
+    {
+      "order": 9,
+      "step": "independent raw-data re-derivation and placebo/shuffle controls",
+      "command": "python3 results/recompute_headline.py",
+      "writes": "results/recompute_headline.json",
+      "network": "none",
+      "paid_calls": 0
+    },
+    {
+      "order": 10,
+      "step": "format mini and preview copies",
+      "command": "python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py --input full_method_out.json",
+      "writes": "mini_method_out.json, preview_method_out.json",
+      "network": "none",
+      "paid_calls": 0
+    }
+  ],
+  "run_notes": [
+    "The paid batch ran once via method.py during the initial run: pilot 8 records then rest 52 records; later method.py invocations found all 60 planned ids already recorded and sent nothing, so raw_calls.jsonl has exactly one record per planned id.",
+    "Sampling at temperature 1.0 is not deterministic; exact reproduction from scratch requires deleting raw_calls.jsonl and OUT.jsonl before rerunning the paid phases. Archived raw_calls.jsonl makes the analysis reproducible without new paid calls.",
+    "No paid call was refused, failed or resent; planned call ids 60, raw records 60, unique ids 60.",
+    "Schema presentation adaptations are recorded under full_method_out.json metadata.deviations.",
+    "The independent raw-data recomputation (results/recompute_headline.py) matched all stored headline aggregates with 0 mismatches; fixed-seed placebo draws from recorded masses did not reproduce the marginal contradiction, and shuffled label pairing broke the pair-level K/complement consistency checks.",
+    "full_method_out.json has 60 call-level dataset examples (one per actual paid call) with non-empty string predict_first_token_class and predict_sampled_token fields formed only from saved records; OUT.jsonl still has 30 question-pair rows and metadata.results holds the full pair metrics. This schema presentation adaptation is recorded under metadata.deviations."
+  ],
+  "gates_and_results": {
+    "dataset_verification_passed": true,
+    "selftest_all_passed": true,
+    "selftest_total": 33,
+    "preflight_passed": true,
+    "pilot_gate": true,
+    "paid_records": 60,
+    "planned_records": 60,
+    "ok_true": 60,
+    "ok_false": 0,
+    "readable_calls": 60,
+    "audit_pass": 60,
+    "audit_fail": 0,
+    "provider_raw_values": [
+      "Parasail"
+    ],
+    "provider_pin_holds": true,
+    "usable_audited_items": 30,
+    "min_usable_items": 24,
+    "missing_class_readable_calls": 0,
+    "same_label_twice_count": 29,
+    "same_label_twice_rate": {
+      "n": 30,
+      "k": 29,
+      "p": 0.9666666666666667,
+      "z": 1.96,
+      "center": 0.9136920240177768,
+      "half": 0.08039953798736568,
+      "lo": 0.8332924860304112,
+      "hi": 0.9940915620051425
+    },
+    "same_first_token_twice_count": 29,
+    "same_answer_text_twice_count": 17,
+    "same_answer_text_twice_rate": {
+      "n": 30,
+      "k": 17,
+      "p": 0.5666666666666667,
+      "z": 1.96,
+      "center": 0.5590988605739681,
+      "half": 0.16712876511988078,
+      "lo": 0.3919700954540873,
+      "hi": 0.7262276256938489
+    },
+    "flip_count": 1,
+    "flip_rate": {
+      "n": 30,
+      "k": 1,
+      "p": 0.03333333333333333,
+      "z": 1.96,
+      "center": 0.08630797598222306,
+      "half": 0.08039953798736568,
+      "lo": 0.0059084379948573795,
+      "hi": 0.16670751396958874
+    },
+    "pair_level": {
+      "K": 1,
+      "S_g": 2.572935110335902,
+      "SD_g": 1.37566991278275,
+      "z_g": -1.1433957344855477,
+      "C_comp": 1,
+      "S_gc": 2.580123193066121,
+      "SD_gc": 1.3775367885464556,
+      "z_Ccomp": -1.1470642426424267,
+      "E_off": 0,
+      "D": 0.007188082730218638,
+      "SD_D": 0.08474327746105166,
+      "z_Eoff": -0.08482186369912716,
+      "identity_checks": {
+        "E_off_equals_C_comp_minus_K": true,
+        "max_abs_residual_g_c_minus_g_minus_d": 6.413055850251759e-17,
+        "identity_tolerance": 1e-08
+      }
+    },
+    "tests": [
+      {
+        "name": "yes_marginal",
+        "observed": 25.0,
+        "expected": 28.497187079583355,
+        "sd": 1.604308261899977,
+        "delta": -3.4971870795833553,
+        "z": -2.179872261856738,
+        "abs_z": 2.179872261856738,
+        "test_exists": true,
+        "status": "departure",
+        "departure_kind": "abs_z_gt_2"
+      },
+      {
+        "name": "no_marginal",
+        "observed": 35.0,
+        "expected": 31.474237081589404,
+        "sd": 1.608716631741507,
+        "delta": 3.525762918410596,
+        "z": 2.19166188055991,
+        "abs_z": 2.19166188055991,
+        "test_exists": true,
+        "status": "departure",
+        "departure_kind": "abs_z_gt_2"
+      },
+      {
+        "name": "invalid_audit_pass",
+        "observed": 0.0,
+        "expected": 0.02857583882724103,
+        "sd": 0.16896378506623186,
+        "delta": -0.02857583882724103,
+        "z": -0.16912404522684923,
+        "abs_z": 0.16912404522684923,
+        "test_exists": true,
+        "status": "within_2sd",
+        "departure_kind": null
+      },
+      {
+        "name": "offlabel_gap",
+        "observed": 0.0,
+        "expected": 0.007188082730218638,
+        "sd": 0.08474327746105166,
+        "delta": -0.007188082730218638,
+        "z": -0.08482186369912716,
+        "abs_z": 0.08482186369912716,
+        "test_exists": true,
+        "status": "within_2sd",
+        "departure_kind": null
+      },
+      {
+        "name": "complement",
+        "observed": 1.0,
+        "expected": 2.580123193066121,
+        "sd": 1.3775367885464556,
+        "delta": -1.5801231930661208,
+        "z": -1.1470642426424267,
+        "abs_z": 1.1470642426424267,
+        "test_exists": true,
+        "status": "within_2sd",
+        "departure_kind": null
+      }
+    ],
+    "verdict": "contradicted",
+    "verdict_reasons": [
+      "yes_marginal:abs_z_gt_2",
+      "no_marginal:abs_z_gt_2"
+    ],
+    "secondary_flip_check_verdict": "consistent",
+    "verifier_overall_pass": true,
+    "verifier_n_checks": 24,
+    "verifier_failed": 0,
+    "independent_recompute_published_mismatch_count": 0,
+    "independent_recompute_placebo_no_marginal_departure": true
+  },
+  "cost_ledger": {
+    "price_snapshot": {
+      "provider": "Parasail fp8",
+      "prompt_usd_per_million": 0.03,
+      "completion_usd_per_million": 0.03
+    },
+    "cap_usd": 0.1,
+    "recorded_cost_usd": 0.00028005,
+    "estimated_cost_usd": 0.00028005,
+    "recorded_under_cap": true,
+    "estimated_under_cap": true,
+    "usage_totals": {
+      "prompt_tokens": 9166.0,
+      "completion_tokens": 169.0
+    },
+    "conservative_worst_case_bound_60_calls_usd": 0.0023022,
+    "conservative_bound_basis": "60 calls x (max_prompt_bytes 1263 as token upper bound x $0.0300/M + 16 output tokens x $0.0300/M)",
+    "total_paid_calls": 60,
+    "per_call_cost_records": "calibration_results.json calls.per_call_costs and raw_calls.jsonl cost_usd",
+    "budget_preflight_initial_before_paid_calls": {
+      "spent_usd": 0.0,
+      "limit_usd": 7.0,
+      "remaining_usd": 7.0,
+      "pot": "test",
+      "source": "free budget preflight read before the first paid phase"
+    },
+    "budget_preflight_last_check_after_this_run": {
+      "spent_usd": 0.00028,
+      "limit_usd": 7.0,
+      "remaining_usd": 6.99972,
+      "passed": true,
+      "checked_at_utc": "2027-01-01T13:25:54Z"
+    },
+    "budget_preflight_passed_last_check": true
+  },
+  "files": [
+    {
+      "path": "full_data_out.json",
+      "bytes": 135733,
+      "sha256": "45366ece939ee1506c33adf138e374122fd14d905b0a7f370623ebaece3c882f",
+      "role": "staged input dataset artifact (30 fixed BoolQ rows and Yes/No class table)"
+    },
+    {
+      "path": "OUT.jsonl",
+      "bytes": 305176,
+      "sha256": "0b2742fc21e09f3874829e20a65d981048682fd9236e6ea4833e96f015e84643",
+      "role": "30 answer rows, both answers and costs per item, masses and audit flags"
+    },
+    {
+      "path": "raw_calls.jsonl",
+      "bytes": 184637,
+      "sha256": "0792b172704aca08bf7550ab9e128459524a5fa3061b0b3d56f8bbf774e30112",
+      "role": "60 raw paid call records with provider, logprobs list, usage and cost_usd"
+    },
+    {
+      "path": "calibration_results.json",
+      "bytes": 81898,
+      "sha256": "1541e979e41786cd04d3f22c0a3db2a66551b75a5952a4c3ede050162b9dfad6",
+      "role": "calibration aggregates, per-call masses, tests, verdict, secondary flip check, limitations, cost totals"
+    },
+    {
+      "path": "full_method_out.json",
+      "bytes": 373845,
+      "sha256": "367fe642d4dab4f88880e851cca013dcd6c13e8d00a9eaec5620ca99a4b839e4",
+      "role": "schema-valid complete output (metadata wrapper + 60 call-level prediction-bearing examples; full 30-pair metrics verbatim in metadata.results)"
+    },
+    {
+      "path": "mini_method_out.json",
+      "bytes": 133194,
+      "sha256": "ddcd901bf696ca8ca928c6cf7619b478b99e92ad26a4e1b893499f08a43f7750",
+      "role": "three-example mini copy of full_method_out.json (with non-empty predict fields)"
+    },
+    {
+      "path": "preview_method_out.json",
+      "bytes": 56578,
+      "sha256": "212980f1925ada04c31792e4a0143c58e21926407d03c618a6373da1e2eddafb",
+      "role": "three-example truncated preview copy of full_method_out.json (with non-empty predict fields)"
+    },
+    {
+      "path": "pilot_gate.json",
+      "bytes": 5028,
+      "sha256": "4747f6bf0dc7f8b825c16cb01c27b41a2af02b7d15fcc3f22868f202bb4585bb",
+      "role": "pilot gate and per-call diagnostics"
+    },
+    {
+      "path": "dataset_check.json",
+      "bytes": 4702,
+      "sha256": "d1747064412944dc36099b02b02e8bde0a75336b4f40bef86dc3eebcef22aa99",
+      "role": "dataset verification checks"
+    },
+    {
+      "path": "selftest_report.json",
+      "bytes": 5710,
+      "sha256": "e50c46528654d8e74d4139f871d9b48fecec2298922b19e2b076dadd3c0e954a",
+      "role": "offline contract test report"
+    },
+    {
+      "path": "checks_report.json",
+      "bytes": 2800,
+      "sha256": "719ffda258ccdf3d10dc207d3a8e7d3176b09d31d6b1aff352ab6a0c7434b947",
+      "role": "independent verifier checks report"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 615,
+      "sha256": "f7e6af795d97d13361a14da7e68d2fd93f848a8bdbbdf7f047914e2b115ddb84",
+      "role": "free budget preflight record"
+    },
+    {
+      "path": "phase_status_pilot.json",
+      "bytes": 622,
+      "sha256": "d248f8d1b291e26163a105bc91c2618ba33a659f792a85723346bda174a2d81e",
+      "role": "pilot phase resume status (nothing to send; records already present)"
+    },
+    {
+      "path": "phase_status_rest.json",
+      "bytes": 621,
+      "sha256": "0726ea3cb54be8e2729043ff93a9ee60f3466bd359a65e30067465606f7f11d5",
+      "role": "rest phase resume status (nothing to send; records already present)"
+    },
+    {
+      "path": "collection.json",
+      "bytes": 5849,
+      "sha256": "f54515f4e5a146bf007f42d5f098f59447fc8612659a0c9653ce43d6ffc131ba",
+      "role": "named collection of the 30 BoolQ items, each with two records"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 401,
+      "sha256": "f43e98503a42c4d650cc31da44e15c689d872713d27117c91ac5ddeab67bdb17",
+      "role": "project metadata; Python 3.12 and empty pinned dependency list"
+    },
+    {
+      "path": "reproducibility.md",
+      "bytes": 12908,
+      "sha256": "b16e162d7214e4429ee6be64eee9f2ac53133f4a9c268cda4ab906baebee3f6b",
+      "role": "complete Ubuntu reproduction instructions and expected values"
+    },
+    {
+      "path": "core.py",
+      "bytes": 36088,
+      "sha256": "a62e579069983ff0f4b0e3a2e1bf160e0af1b480ff95718c37a2bdc4245e4fc9",
+      "role": "shared constants, parsing, audit, item builder and verifier helpers"
+    },
+    {
+      "path": "aii_openrouter_logged.py",
+      "bytes": 41308,
+      "sha256": "c12be3d72e45144cb62c99d0566bddcb57c9d062e8a36ad7fcad2189b25049fd",
+      "role": "logging-only copy of the aii_openrouter.py tool (provider/logprobs/response_id added in _paid_result)"
+    },
+    {
+      "path": "run_calls.py",
+      "bytes": 11432,
+      "sha256": "ab7ca4299087e3e60bf5e81d2e7234431e887a4e63b2d14f58f61c240c0c259e",
+      "role": "paid call phases driver (pilot, rest) using aii_openrouter_logged.complete_many"
+    },
+    {
+      "path": "analyze.py",
+      "bytes": 50078,
+      "sha256": "1056c9ce97e6f6412dbdd259fc6a2fccc16636ba4e7ca656a9aab2f1927b8475",
+      "role": "OUT.jsonl writer and aggregate/test/verdict computation"
+    },
+    {
+      "path": "verify_outputs.py",
+      "bytes": 48212,
+      "sha256": "68c0fe33882215c666b81946b04086962b09107ced9082bfeec2b32ba0a0670e",
+      "role": "independent verification of OUT/raw/calibration/pilot gate/costs"
+    },
+    {
+      "path": "selftest.py",
+      "bytes": 47113,
+      "sha256": "83f2a89729f35955b89b1e8bcde030d00e9281871c435f925fc4cfb40763ecb7",
+      "role": "offline synthetic contract tests"
+    },
+    {
+      "path": "method.py",
+      "bytes": 41655,
+      "sha256": "4fb30284aae210099431a1accd5bcb6724d5f976d17e82b0f3c28e6ac37809bf",
+      "role": "end-to-end orchestrator and full_method_out.json assembler (call-level prediction-bearing examples from saved records)"
+    },
+    {
+      "path": "prose.json",
+      "bytes": 2241,
+      "sha256": "8a068f47ca8579ebb08aae57547750369e91643a39f670a87f02993a33f02207",
+      "role": "writer-supplied summary and limitation sentences used in metadata"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11910,
+      "sha256": "bc07836e3a98a12a2638cd218beba92b6e18b74e7d993a0061eff6c8f2d79502",
+      "role": "repository README written from run facts"
+    },
+    {
+      "path": ".aii/manifest.yaml",
+      "bytes": 12,
+      "sha256": "26d1c40ebd685d7627e65fdb4e05faf57c791bb4e7499e17ea12e2b560f40286",
+      "role": "storage decisions; entries empty because no heavy path exists"
+    },
+    {
+      "path": "results/recompute_headline.py",
+      "bytes": 41811,
+      "sha256": "e9e1f14ddd0b2cda62b72b267e98c4c77cc765997af456d00bc6eaced7b53d2c",
+      "role": "independent raw-data headline recomputation and placebo/shuffle controls"
+    },
+    {
+      "path": "results/recompute_headline.json",
+      "bytes": 10470,
+      "sha256": "9751f1fcf752228cb46aa244671bfc322c99326068b107a614c424b3ca77eecd",
+      "role": "independent recomputation output with published cross-check and placebo/shuffle controls"
+    },
+    {
+      "path": "card/figure.png",
+      "bytes": 124139,
+      "sha256": "e1ee5da45e32d6ff23c4dcbdee5cca2389223371244c04bfa8a33e1219e93c43",
+      "role": "slide figure of agreement and actual versus expected Yes/No counts"
+    },
+    {
+      "path": "card/figure_spec.json",
+      "bytes": 1152,
+      "sha256": "bad0b90a87ca73f1241a0dc490dad329fcbd60076dc54b39a5fae2c47945a3c5",
+      "role": "chart spec for card/figure.png"
+    },
+    {
+      "path": "logs/analyze.log",
+      "bytes": 670,
+      "sha256": "031544aa22d3c50c03240af70a8693201ad80be3dd217b8ce60d5f723917a662",
+      "role": "final phase/analysis/verify log"
+    },
+    {
+      "path": "logs/method_final.log",
+      "bytes": 431,
+      "sha256": "ce66795437ccea95649ba965b1dbc787b5cc7b530241ddfac2d10d24f56bad85",
+      "role": "final phase/analysis/verify log"
+    },
+    {
+      "path": "logs/pilot.log",
+      "bytes": 434,
+      "sha256": "1d1bdeaceee304e7836c406671d7b459a5ae87ab59281d4aa54e9d5b6111095c",
+      "role": "final phase/analysis/verify log"
+    },
+    {
+      "path": "logs/rest.log",
+      "bytes": 433,
+      "sha256": "c5b91003a0d2ab48e2bceb73a2afd53b737ed8ba5e10788645b644db59b1842f",
+      "role": "final phase/analysis/verify log"
+    },
+    {
+      "path": "logs/selftest.log",
+      "bytes": 208,
+      "sha256": "3f8b2a9eaacbfdf1e761f1f75c34a50b319cc3991d31367fc79de58c912c14f6",
+      "role": "final phase/analysis/verify log"
+    },
+    {
+      "path": "logs/verify.log",
+      "bytes": 231,
+      "sha256": "0e061a0c85e90a848c19138fc3cc5b9be984e7c4797242f9a513a9c42e134599",
+      "role": "final phase/analysis/verify log"
+    }
+  ],
+  "upload_ignore_regexes": [
+    "(^|/)scratch/",
+    "(^|/)__pycache__/",
+    "(^|/)\\.venv/",
+    "^\\.repl_agent\\.ptylog$",
+    "^\\.aii_claude_session\\.json$"
+  ]
+}

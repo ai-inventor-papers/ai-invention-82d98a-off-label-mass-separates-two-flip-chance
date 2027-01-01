@@ -1,0 +1,390 @@
+{
+  "generated_at_utc": "2027-01-01T13:50:13Z",
+  "method": "independent stdlib parse of raw_calls.jsonl + full_data_out.json; no core/analyze/verify imports",
+  "dataset": {
+    "n_items": 30,
+    "gold_yes": 15,
+    "gold_no": 15,
+    "prompt_copies_byte_identical": 30,
+    "max_prompt_bytes": 1263
+  },
+  "call_checks": {
+    "records_total": 60,
+    "unique_record_ids": 60,
+    "planned_ids": 60,
+    "missing_ids": [],
+    "unexpected_ids": [],
+    "ok_true": 60,
+    "ok_false": 0,
+    "provider_counts": {
+      "Parasail": 60
+    },
+    "provider_pin_holds": true,
+    "readable_call_count": 60,
+    "ok_true_without_readable_top_logprobs": 0,
+    "top_logprobs_count_distribution": {
+      "20": 60
+    },
+    "first_entry_is_sampled_count": 60,
+    "sampled_token_in_list_failures": 0,
+    "sampled_exp_match_failures": 0,
+    "audit_pass_count": 60,
+    "audit_fail_count": 0,
+    "audit_fail_reason_counts": {},
+    "missing_yes_class_calls": 0,
+    "missing_no_class_calls": 0,
+    "readable_calls_with_any_missing_class": 0,
+    "invalid_sampled_first_tokens": 0,
+    "sentinel_entries": 0,
+    "above_zero_logprob_entries": 0,
+    "duplicate_listed_tokens": 0,
+    "L_min": 0.9996386675696889,
+    "L_max": 0.9999951934540422,
+    "T_min": 4.8065459578028324e-06,
+    "T_max": 0.00036133243031111206,
+    "T_max_rounded_5dp": 0.00036,
+    "usable_audited_items": 30,
+    "unusable_audited_item_ids": [],
+    "audit_pass_call_ids": [
+      "1007a",
+      "1007b",
+      "104a",
+      "104b",
+      "1199a",
+      "1199b",
+      "1262a",
+      "1262b",
+      "1349a",
+      "1349b",
+      "175a",
+      "175b",
+      "17a",
+      "17b",
+      "1853a",
+      "1853b",
+      "1950a",
+      "1950b",
+      "20a",
+      "20b",
+      "2294a",
+      "2294b",
+      "2298a",
+      "2298b",
+      "2440a",
+      "2440b",
+      "2561a",
+      "2561b",
+      "2761a",
+      "2761b",
+      "3072a",
+      "3072b",
+      "3188a",
+      "3188b",
+      "3191a",
+      "3191b",
+      "3235a",
+      "3235b",
+      "373a",
+      "373b",
+      "444a",
+      "444b",
+      "490a",
+      "490b",
+      "638a",
+      "638b",
+      "730a",
+      "730b",
+      "794a",
+      "794b",
+      "85a",
+      "85b",
+      "897a",
+      "897b",
+      "901a",
+      "901b",
+      "90a",
+      "90b",
+      "993a",
+      "993b"
+    ]
+  },
+  "agreement": {
+    "same_label_count": 29,
+    "same_label_rate": 0.9666666666666667,
+    "same_label_wilson_95": {
+      "n": 30,
+      "k": 29,
+      "p": 0.9666666666666667,
+      "z": 1.96,
+      "center": 0.9136920240177768,
+      "half": 0.08039953798736568,
+      "lo": 0.8332924860304112,
+      "hi": 0.9940915620051425
+    },
+    "same_label_usable_count": 29,
+    "same_answer_text_count": 17,
+    "same_answer_text_rate": 0.5666666666666667,
+    "same_answer_text_wilson_95": {
+      "n": 30,
+      "k": 17,
+      "p": 0.5666666666666667,
+      "z": 1.96,
+      "center": 0.5590988605739681,
+      "half": 0.16712876511988078,
+      "lo": 0.3919700954540873,
+      "hi": 0.7262276256938489
+    },
+    "same_first_token_count": 29,
+    "valid_pairs": 30,
+    "flip_count": 1,
+    "flip_rate": 0.03333333333333333,
+    "flip_rate_wilson_95": {
+      "n": 30,
+      "k": 1,
+      "p": 0.03333333333333333,
+      "z": 1.96,
+      "center": 0.08630797598222306,
+      "half": 0.08039953798736568,
+      "lo": 0.0059084379948573795,
+      "hi": 0.16670751396958874
+    },
+    "pair_outcome_counts": {
+      "Yes+Yes": 12,
+      "No+No": 17,
+      "Yes+No": 1
+    },
+    "flip_item": {
+      "item_id": "2298",
+      "question": "can it rain if there are no clouds",
+      "gold_label": "Yes",
+      "sampled_class_a": "Yes",
+      "sampled_class_b": "No",
+      "answer_text_a": "Yes",
+      "answer_text_b": "No."
+    },
+    "extra_words_records": [
+      {
+        "call_id": "3072b",
+        "text": "No. The top sirloin is a specific part of the sirloin"
+      },
+      {
+        "call_id": "901b",
+        "text": "Yes, cows can get up after being tipped."
+      }
+    ],
+    "extra_words_call_ids": [
+      "3072b",
+      "901b"
+    ]
+  },
+  "marginal_results": {
+    "Yes": {
+      "n_calls": 60,
+      "C_Y": 25,
+      "E_Y": 28.497187079583355,
+      "SD_Y": 1.6043082618999773,
+      "z_Y": -2.1798722618567377,
+      "status": "departure"
+    },
+    "No": {
+      "n_calls": 60,
+      "C_N": 35,
+      "E_N": 31.474237081589404,
+      "SD_N": 1.608716631741507,
+      "z_N": 2.19166188055991,
+      "status": "departure"
+    },
+    "invalid_audit_pass": {
+      "n_calls": 60,
+      "C_I_A": 0,
+      "E_I_A": 0.02857583882724114,
+      "SD_I_A": 0.16896378506623222,
+      "z_I_A": -0.1691240452268495,
+      "status": "within_2sd"
+    }
+  },
+  "pair_results": {
+    "n_items": 30,
+    "K": 1,
+    "S_g": 2.5729351103359024,
+    "SD_g": 1.37566991278275,
+    "z_g": -1.143395734485548,
+    "K_status": "within_2sd",
+    "C_comp": 1,
+    "S_gc": 2.5801231930661213,
+    "SD_gc": 1.3775367885464553,
+    "z_Ccomp": -1.1470642426424273,
+    "C_comp_status": "within_2sd",
+    "E_off": 0,
+    "D": 0.007188082730218755,
+    "SD_D": 0.08474327746105233,
+    "z_Eoff": -0.08482186369912786,
+    "E_off_status": "within_2sd",
+    "identity_E_off_equals_C_comp_minus_K": true,
+    "max_abs_residual_gc_minus_g_minus_d": 6.413055850251759e-17,
+    "flip_item_ids": [
+      "2298"
+    ]
+  },
+  "verdict": {
+    "value": "contradicted",
+    "reasons": [
+      "yes_marginal:abs_z_gt_2",
+      "no_marginal:abs_z_gt_2"
+    ],
+    "tests": [
+      {
+        "observed": 25,
+        "expected": 28.497187079583355,
+        "sd": 1.6043082618999773,
+        "delta": -3.4971870795833553,
+        "z": -2.1798722618567377,
+        "status": "departure",
+        "name": "yes_marginal"
+      },
+      {
+        "observed": 35,
+        "expected": 31.474237081589404,
+        "sd": 1.608716631741507,
+        "delta": 3.525762918410596,
+        "z": 2.19166188055991,
+        "status": "departure",
+        "name": "no_marginal"
+      },
+      {
+        "observed": 0,
+        "expected": 0.02857583882724114,
+        "sd": 0.16896378506623222,
+        "delta": -0.02857583882724114,
+        "z": -0.1691240452268495,
+        "status": "within_2sd",
+        "name": "invalid_audit_pass"
+      },
+      {
+        "observed": 0,
+        "expected": 0.007188082730218755,
+        "sd": 0.08474327746105233,
+        "delta": -0.007188082730218755,
+        "z": -0.08482186369912786,
+        "status": "within_2sd",
+        "name": "offlabel_gap"
+      },
+      {
+        "observed": 1,
+        "expected": 2.5801231930661213,
+        "sd": 1.3775367885464553,
+        "delta": -1.5801231930661213,
+        "z": -1.1470642426424273,
+        "status": "within_2sd",
+        "name": "complement"
+      }
+    ],
+    "structural_checks": {
+      "pilot_gate_passed": true,
+      "provider_pin_holds": true,
+      "ok_true_without_readable_top_logprobs": 0,
+      "readable_calls_count": 60,
+      "usable_audited_items": 30,
+      "readable_calls_with_any_missing_class": 0
+    },
+    "decisive_Eoff_far_from_positive_D": false,
+    "decisive_invalid_far_below_sum_r": false,
+    "precedence": "cannot tell > contradicted > no difference > consistent"
+  },
+  "costs": {
+    "price_snapshot_usd_per_million": {
+      "prompt": 0.03,
+      "completion": 0.03
+    },
+    "total_paid_calls": 60,
+    "recorded_cost_usd_sum": 0.00028005,
+    "recorded_cost_usd_rounded": 0.00028005,
+    "estimated_cost_usd_sum": 0.00028005,
+    "estimated_cost_usd_rounded": 0.00028005,
+    "recorded_under_cap": true,
+    "estimated_under_cap": true,
+    "usage_totals": {
+      "prompt_tokens": 9166,
+      "completion_tokens": 169
+    },
+    "conservative_worst_case_bound_60_calls_usd": 0.0023022
+  },
+  "placebo_controls": {
+    "fixed_seed": 20270101,
+    "random_draw_from_recorded_masses": {
+      "what": "draw each sampled class from its own recorded y, n and accepted residual probabilities; an audit control, never used for OUT answers",
+      "counts": {
+        "C_Y": 28,
+        "C_N": 32,
+        "C_I_A": 0,
+        "K": 2,
+        "C_comp": 2,
+        "E_off": 0
+      },
+      "z": {
+        "yes_marginal": -0.3099074482073278,
+        "no_marginal": 0.32682133573855965,
+        "invalid_audit_pass": -0.1691240452268495,
+        "K_vs_S_g_secondary": -0.41647716869590506,
+        "complement": -0.42113081689691473,
+        "offlabel_gap": -0.08482186369912786
+      },
+      "departures": [],
+      "no_marginal_departure": true,
+      "contradiction_reproduced": false
+    },
+    "marginal_departure_over_seeds_1_to_200": {
+      "seeds_with_any_marginal_departure": 11,
+      "seeds_without_marginal_departure": 189,
+      "note": "the observed contradiction does not appear under the majority of independent placebo redraws"
+    },
+    "shuffled_actual_labels_across_call_slots": {
+      "what": "permute the 60 actual sampled Yes/No labels across call slots, keeping paired masses fixed; overall Yes/No totals are unchanged",
+      "K": 13,
+      "C_comp": 13,
+      "E_off": 0,
+      "z": {
+        "K_vs_S_g_secondary": 7.579627054990169,
+        "complement": 7.5641368663037225,
+        "offlabel_gap": -0.08482186369912786
+      },
+      "status": {
+        "K_vs_S_g_secondary": "departure",
+        "complement": "departure",
+        "offlabel_gap": "within_2sd"
+      },
+      "pair_level_departures": [
+        "K_vs_S_g_secondary",
+        "complement"
+      ],
+      "offlabel_gap_note": "E_off remains uninformative in this permutation because the actual sample contains zero invalid sampled tokens; it is not a sensitive off-label control"
+    }
+  },
+  "published_crosscheck": {
+    "compared_against": "calibration_results.json aggregate fields only after recomputation",
+    "mismatch_count": 0,
+    "mismatches": [],
+    "all_match": true
+  },
+  "headline_claims": {
+    "29_same_label_of_30": true,
+    "17_exact_text_of_30": true,
+    "1_flip_row_2298": true,
+    "two_extra_word_completions_rows_901b_3072b": true,
+    "all_60_calls_ok_true": true,
+    "all_60_provider_parasail": true,
+    "all_60_audit_pass": true,
+    "all_30_usable": true,
+    "all_have_20_top_entries": true,
+    "all_sampled_token_first": true,
+    "largest_tail_rounds_to_0_00036": true,
+    "no_invalid_sampled_tokens": true,
+    "no_missing_classes": true,
+    "yes_z_beyond_2": true,
+    "no_z_beyond_2": true,
+    "verdict_contradicted": true,
+    "recorded_cost_0_00028005": true,
+    "usage_9166_169": true,
+    "worst_bound_0_0023022": true
+  }
+}

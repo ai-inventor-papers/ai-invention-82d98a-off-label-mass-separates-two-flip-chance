@@ -1,0 +1,12 @@
+{
+  "summary": "Mistral-Nemo (mistralai/mistral-nemo on the Parasail fp8 quantised endpoint, routed through OpenRouter) was asked each of 30 real yes-or-no questions from the BoolQ validation set twice, with byte-identical prompts, temperature 1.0, and top_p 1.0. The 30 questions were a stratified draw of 15 gold-Yes and 15 gold-No items, and every call returned at most 16 tokens. All 60 planned calls succeeded, all on the pinned Parasail provider, and every call produced a 20-entry top-logprobs list whose largest unlisted tail mass was 0.00036. Of the 30 question pairs, 29 received the same first-token label (Yes or No) on both calls, a same-label rate of about 97 percent. One question flipped from Yes to No across its two calls. Two Poisson-binomial tests compared the observed counts of sampled Yes tokens and sampled No tokens against the recorded probability masses across all 60 calls, and both counts fell outside two standard deviations of their expected sums, so the verdict is contradicted. The total cost of the 60 calls was about $0.00028, far below the $0.10 cap.",
+  "limitations_text": [
+    "Only one model (Mistral-Nemo) on one quantisation (Parasail fp8) was tested, so the same-label rate and the marginal departure may not transfer to fp16 or other endpoints or providers.",
+    "The 30-item stratified sample (15 gold-Yes, 15 gold-No) does not match the BoolQ validation base rate of 62 percent Yes, so the results are not a dataset-wide estimate.",
+    "Thirty items with two calls each give limited statistical power, and a within-band result on this sample would be only weak confirmation of the null.",
+    "The protocol classifies each completion by its sampled first token only and does not verify that the full text up to 16 tokens contains nothing beyond Yes or No.",
+    "Treating the unlisted tail of the 20-entry logprobs list as the full-vocabulary tail depends on the Parasail runtime matching stock vLLM defaults, guarded only by the per-call tail audit, not by a vendor guarantee.",
+    "No calibration-of-correctness measure is computed because the predicted outcome is two-call agreement or disagreement, not answer correctness against BoolQ gold labels."
+  ],
+  "source": "writer_subagent"
+}

@@ -1,0 +1,136 @@
+{
+  "generated_at_utc": "2027-01-01T13:50:14Z",
+  "overall_pass": true,
+  "n_checks": 24,
+  "passed_count": 24,
+  "failed_count": 0,
+  "checks": [
+    {
+      "name": "dataset_invariants",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "out_jsonl_30_lines_dataset_order",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "out_item_fields_match_dataset",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "raw_records_unique_planned_le_60",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "out_uncalled_null_fields_and_item_costs",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "out_answer_texts_match_raw",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "out_readable_recompute_masses_within_1e9",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "out_audit_flags_consistent",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "out_pair_flags_and_identity",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "calibration_results_present",
+      "passed": true,
+      "detail": "loaded"
+    },
+    {
+      "name": "calibration_top_keys_present",
+      "passed": true,
+      "detail": "missing: "
+    },
+    {
+      "name": "audit_and_integrity_recompute_from_out",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "class_frequency_recompute",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "invalid_token_counts_recompute",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "usable_audited_recompute",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "pair_level_and_z_recompute",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "auxiliary_counts_and_rates_recompute",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "calls_block_and_provider_recompute",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "cost_totals_under_0.10_usd",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "pilot_gate_matches_recompute",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "verdict_category_matches_rule_recompute",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "secondary_flip_check_recompute",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "verdict_notes_diagnostics_present",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "raw_record_fields_sane",
+      "passed": true,
+      "detail": "ok"
+    }
+  ],
+  "files_checked": [
+    "OUT.jsonl",
+    "calibration_results.json",
+    "raw_calls.jsonl",
+    "full_data_out.json",
+    "pilot_gate.json"
+  ]
+}

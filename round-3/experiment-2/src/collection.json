@@ -1,0 +1,187 @@
+{
+  "name": "BoolQ validation stratified 30-question set for the repeated-sampling flip experiment",
+  "item_kind": "one BoolQ validation row: a passage and a yes-or-no question, asked twice under one prompt template",
+  "selection": "Stratified SHA-256 draw from google/boolq (config default, split validation, revision 35b264d03638db9f4ce671b711558bf7ff0f80d5) with seed boolq-offlabel-30: within each gold stratum (Yes and No separately), order zero-based validation row indices by SHA-256('<seed>:<decimal row index>') and take the first 15 gold Yes indices and the first 15 gold No indices; N=30; fold k=1.",
+  "items": [
+    {
+      "id": "17",
+      "title": "is durham university part of the russell group",
+      "address": "google/boolq:default:validation:row:17",
+      "records": 2
+    },
+    {
+      "id": "20",
+      "title": "does p o box come before street address",
+      "address": "google/boolq:default:validation:row:20",
+      "records": 2
+    },
+    {
+      "id": "85",
+      "title": "is a german shepard the same as an alsatian",
+      "address": "google/boolq:default:validation:row:85",
+      "records": 2
+    },
+    {
+      "id": "90",
+      "title": "is a tablespoon bigger than a dessert spoon",
+      "address": "google/boolq:default:validation:row:90",
+      "records": 2
+    },
+    {
+      "id": "104",
+      "title": "was there a draft in the revolutionary war",
+      "address": "google/boolq:default:validation:row:104",
+      "records": 2
+    },
+    {
+      "id": "175",
+      "title": "is the indian motorcycle made in united states",
+      "address": "google/boolq:default:validation:row:175",
+      "records": 2
+    },
+    {
+      "id": "373",
+      "title": "is san pedro laguna part of metro manila",
+      "address": "google/boolq:default:validation:row:373",
+      "records": 2
+    },
+    {
+      "id": "444",
+      "title": "can you grow olives in the united states",
+      "address": "google/boolq:default:validation:row:444",
+      "records": 2
+    },
+    {
+      "id": "490",
+      "title": "is picante sauce the same as taco sauce",
+      "address": "google/boolq:default:validation:row:490",
+      "records": 2
+    },
+    {
+      "id": "638",
+      "title": "has every mountain in the world been climbed",
+      "address": "google/boolq:default:validation:row:638",
+      "records": 2
+    },
+    {
+      "id": "730",
+      "title": "is there raw egg in egg drop soup",
+      "address": "google/boolq:default:validation:row:730",
+      "records": 2
+    },
+    {
+      "id": "794",
+      "title": "are driving laws the same in all states",
+      "address": "google/boolq:default:validation:row:794",
+      "records": 2
+    },
+    {
+      "id": "897",
+      "title": "can you vote as a permanent resident in canada",
+      "address": "google/boolq:default:validation:row:897",
+      "records": 2
+    },
+    {
+      "id": "901",
+      "title": "can a cow get up after being tipped",
+      "address": "google/boolq:default:validation:row:901",
+      "records": 2
+    },
+    {
+      "id": "993",
+      "title": "can you use a white background as a green screen",
+      "address": "google/boolq:default:validation:row:993",
+      "records": 2
+    },
+    {
+      "id": "1007",
+      "title": "has australia ever been in the world cup",
+      "address": "google/boolq:default:validation:row:1007",
+      "records": 2
+    },
+    {
+      "id": "1199",
+      "title": "did leonardo dicaprio win an academy award for the revenant",
+      "address": "google/boolq:default:validation:row:1199",
+      "records": 2
+    },
+    {
+      "id": "1262",
+      "title": "are maid of honour and chief bridesmaid the same",
+      "address": "google/boolq:default:validation:row:1262",
+      "records": 2
+    },
+    {
+      "id": "1349",
+      "title": "are electric charges carried by particles of matter",
+      "address": "google/boolq:default:validation:row:1349",
+      "records": 2
+    },
+    {
+      "id": "1853",
+      "title": "is it a requirement to own a gun in switzerland",
+      "address": "google/boolq:default:validation:row:1853",
+      "records": 2
+    },
+    {
+      "id": "1950",
+      "title": "was the movie bridge on the river kwai a true story",
+      "address": "google/boolq:default:validation:row:1950",
+      "records": 2
+    },
+    {
+      "id": "2294",
+      "title": "can you have a unanimous vote with an abstention",
+      "address": "google/boolq:default:validation:row:2294",
+      "records": 2
+    },
+    {
+      "id": "2298",
+      "title": "can it rain if there are no clouds",
+      "address": "google/boolq:default:validation:row:2298",
+      "records": 2
+    },
+    {
+      "id": "2440",
+      "title": "can you have a boy and a girl identical twins",
+      "address": "google/boolq:default:validation:row:2440",
+      "records": 2
+    },
+    {
+      "id": "2561",
+      "title": "is a ribeye steak the same as a delmonico steak",
+      "address": "google/boolq:default:validation:row:2561",
+      "records": 2
+    },
+    {
+      "id": "2761",
+      "title": "is there a third season of better call saul",
+      "address": "google/boolq:default:validation:row:2761",
+      "records": 2
+    },
+    {
+      "id": "3072",
+      "title": "is top sirloin steak the same as sirloin steak",
+      "address": "google/boolq:default:validation:row:3072",
+      "records": 2
+    },
+    {
+      "id": "3188",
+      "title": "is me to we a non profit organization",
+      "address": "google/boolq:default:validation:row:3188",
+      "records": 2
+    },
+    {
+      "id": "3191",
+      "title": "is canada dry ginger ale made in canada",
+      "address": "google/boolq:default:validation:row:3191",
+      "records": 2
+    },
+    {
+      "id": "3235",
+      "title": "is there season 3 witches of east end",
+      "address": "google/boolq:default:validation:row:3235",
+      "records": 2
+    }
+  ]
+}

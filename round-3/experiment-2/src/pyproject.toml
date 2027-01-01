@@ -1,0 +1,10 @@
+[project]
+name = "boolq-repeated-sampling-offlabel"
+version = "0.1.0"
+description = "Two-call BoolQ repeated-sampling off-label flip experiment"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+# The experiment uses only the Python 3.12 standard library. `uv pip freeze
+# --python .venv/bin/python` in the local virtual environment is empty, so the
+# pinned dependency list is intentionally empty.
