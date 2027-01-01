@@ -1,0 +1,20 @@
+{
+  "schema": "aii-collection-comparison.v1",
+  "collection": {
+    "name": "BoolQ validation stratified 30-question set for the repeated-sampling flip experiment",
+    "item_kind": "one BoolQ validation row: a passage and a yes-or-no question, asked twice under one prompt template",
+    "selection": "Stratified SHA-256 draw from google/boolq (config default, split validation, revision 35b264d03638db9f4ce671b711558bf7ff0f80d5) with seed boolq-offlabel-30: within each gold stratum (Yes and No separately), order zero-based validation row indices by SHA-256('<seed>:<decimal row index>') and take the first 15 gold Yes indices and the first 15 gold No indices; N=30; fold k=1.",
+    "item_count": 30,
+    "record_count": 60
+  },
+  "artifact": {
+    "artifact_id": "art_VkKmyIYKj1sY",
+    "artifact_name": "gen_art_experiment_2",
+    "iteration": 3,
+    "artifact_title": "Do stray tokens explain disagreements between repeated answers?",
+    "workspace": "."
+  },
+  "comparisons": [],
+  "matching": "Items are matched by id together with the same address or title, or by title alone; an item written under two different names can be missed.",
+  "claim_rule": "When shared_item_count is greater than 0, a sentence that calls these collections separate or independent is WRONG; the source files below support the shared items and shares."
+}
