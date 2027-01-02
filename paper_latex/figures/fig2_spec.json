@@ -1,0 +1,34 @@
+{
+ "type": "above_noise",
+ "title": "Observed versus expected marginal token counts",
+ "xlabel": "Count across 60 calls",
+ "chance_label": "Expected count ± 1 Poisson-binomial SD",
+ "categories": [
+  "Yes tokens: 28.5 ± 1.60 (z = −2.18)",
+  "No tokens: 31.5 ± 1.61 (z = +2.19)"
+ ],
+ "values": [
+  25,
+  35
+ ],
+ "chance": [
+  [
+   26.89287881768338,
+   30.101495341483332
+  ],
+  [
+   29.865520449847896,
+   33.08295371333091
+  ]
+ ],
+ "sort": false,
+ "xlim": [
+  20,
+  40
+ ],
+ "aspect": "16:9",
+ "color_map": {
+  "Observed": "#0173B2",
+  "Expected": "#949494"
+ }
+}

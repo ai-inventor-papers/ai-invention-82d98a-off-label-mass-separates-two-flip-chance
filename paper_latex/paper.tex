@@ -1,0 +1,205 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx, geometry, amsmath, hyperref, url, natbib, booktabs, longtable, xcolor, listings}
+\geometry{margin=1in}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\bibpunct{(}{)}{;}{a}{,}{,}
+
+\title{High self-agreement of a small language model on repeated yes-or-no questions at temperature one}
+\date{}
+
+\usepackage{url}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+When a language model answers a yes-or-no question, users need to know whether asking the same question again would give the same answer. For small, cheap models queried at high sampling temperature, this same-answer rate has not been measured directly. We posed 30 real yes-or-no questions from the BoolQ validation set to Mistral-Nemo, a small paid model, twice each in separate calls at temperature 1.0 with nucleus probability 1.0, and recorded the first-token label of every response. The model returned the same binary label on 29 of the 30 question pairs, a same-label rate of 97 percent with a Wilson 95 percent confidence interval of 83 to 99 percent. High first-token agreement held despite full sampling temperature, so a single call is likely to give a stable binary answer from this model. The test covers one model, one temperature, and 30 items, and the wide confidence interval means the true rate could be as low as 83 percent.
+\end{abstract}
+
+\section{A single call gives a stable binary answer from a small model}
+
+Small language models are used as binary classifiers in pipelines that label text, filter candidates, or flag content. A user who calls such a model once per item does not know whether a second call would flip the label. A label that flips on a repeated call is not a reliable decision, and running many samples to check adds cost and latency.
+
+Earlier studies have measured related quantities without answering this question directly.\linebreak[4] \citet{Swazinna2026} sampled repeated generations from six models across five benchmarks at temperatures from 0 to 1. Benchmark accuracy stayed nearly flat across temperatures 0 to 1, yet the share of prompts with inconsistent answers rose by an average of 48 percentage points. That result describes how instability grows with temperature, not the same-answer rate on a single repeated call. \citet{Dentella2023} tested three language models on grammaticality judgments, repeating each stimulus ten times, and found a significant instability of answers together with a 74.7\% yes-response bias across the three models. Their task was linguistic acceptability, not factual question answering, and their models were GPT-3 variants and ChatGPT, not a small open-weight model.
+
+We measured the same-answer rate directly. Thirty yes-or-no questions from the BoolQ validation set \citep{Clark2019} were drawn as a stratified sample of 15 gold-Yes and 15 gold-No items. Each question was posed twice with byte-identical prompts to Mistral-Nemo at temperature 1.0. Each call returned at most 16 tokens, and the first token was classified as Yes or No. All 60 calls produced a valid label.
+
+The model returned the same first-token label on 29 of 30 question pairs, a same-label rate of 97\%. The Wilson 95\% confidence interval for the same-label rate is 83\% to 99\%. Of the 29 agreeing pairs, 12 were Yes on both calls and 17 were No on both calls. One question flipped: ``can it rain if there are no clouds'' received Yes on the first call and No on the second.
+
+The wide confidence interval reflects the small sample: with 30 questions, the true same-label rate could be as low as 83\%. Only one model was tested (Mistral-Nemo in fp8 quantisation on Parasail), and only at temperature 1.0. Whether other small models or other temperatures produce similar agreement is not measured here. The result says that, on these 30 reading-comprehension questions at full sampling temperature, a second call to this model almost always returned the same binary label.
+\section{Related work}
+
+Several studies have examined how language models respond when the same question is asked more than once, but each measured a different quantity from the one we report here.
+
+\citet{Swazinna2026} sampled repeated generations from six models across five benchmarks at temperatures from 0 to 1 and also varied top-p. Benchmark accuracy stayed nearly flat across that range, yet the fraction of prompts whose answers changed rose by an average of 48 percentage points. They further showed that instability concentrates on lower-accuracy prompts and persists across temperatures rather than appearing only at high values. Their study traces how instability grows with temperature across a sweep of settings and predicts future instability from pre-generation features. The object of measurement is the accuracy-stability curve across a parameter grid, not the per-question same-answer rate at a fixed setting.
+
+\citet{Nowak2025} analyzed a plug-in estimator of self-consistency for binary prompts under a fixed compute budget B = mn, where m prompts are each called n times. The analysis bounds the estimation error and shows that the optimal allocation favors m and n each proportional to the square root of B. That work treats self-consistency as a population parameter to estimate efficiently, not as a raw observation on individual questions. It does not report the pairwise agreement rate on any dataset.
+
+\citet{Zollo2026} introduced a method that uses agreement between an anchor response and a single independent probe as a Bernoulli signal for confidence calibration. They observed that the conditional mean of this binary observation approximates the anchor's latent self-consistency. Across five tasks and nine reasoning models, binary agreement served as an intermediate quantity passed into a recalibration procedure that provided distribution-free calibration guarantees with respect to latent self-consistency. Agreement in that work is a tool for calibration, not the endpoint of measurement. The same-label fraction itself is not reported as a separate finding.
+
+\citet{Dentella2023} tested GPT-3 (text-davinci-002 and text-davinci-003) and ChatGPT on grammaticality judgments, repeating each stimulus ten times across eight linguistic phenomena with 800 judgments per model. They found a significant instability of answers and a yes-response bias: 74.7\% of all 2,400 responses were yes-responses. They also found no evidence that repetition helped the models converge on stable answers, whether accurate or inaccurate. Their task was linguistic acceptability rather than factual question answering, and their models were large proprietary systems rather than a small open-weight model. The ten-repetition design serves a different statistical purpose from a single pair, because it tests whether answers converge rather than whether two draws agree.
+
+\citet{Wightman2023} measured agreement across diverse prompt wordings on ten multiple-choice question-answering datasets with T0, FLAN-T5, and GPT-3. They used agreement among both human-written and automatically generated prompt paraphrases as a proxy for confidence. More prompts produced more calibrated confidence estimates than the log probability of the answer to a single prompt. The source of variation in their study is the prompt wording, not the sampling draw from a fixed prompt, so their agreement rate reflects prompt sensitivity rather than sampling noise.
+
+The quantity we measure is not whether two calls produce identical response text. Full response strings matched on only 17 of 30 pairs in our data: of the 13 that differed, 12 shared the same first-token label but diverged in later text, and one flipped from Yes to No. None of these five studies report the same first-token label rate on repeated calls to one binary prompt at a single temperature.
+\section{Method}
+
+\subsection{Questions}
+
+The source pool was the BoolQ validation set \citep{Clark2019}, which contains 3,270 yes-or-no reading-comprehension items. Of these, 2,033 carry the gold label Yes and 1,237 carry the gold label No. We drew a stratified sample of 30 items, 15 from each gold-label class. Within each class, rows were ranked by the SHA-256 value of the string formed by the fixed seed ``boolq-offlabel-30'', the character \texttt{:}, and the row's zero-based validation index. We kept the 15 rows with the lowest SHA-256 value in each class. The SHA-256 ranking removed manual choice of questions, though the draw depends on the row indices assigned by listing the validation set in its native file order. The sample is reproducible: the same seed and the same BoolQ version produce the same 30 row indices. Equal counts of gold-Yes and gold-No items kept label frequency balanced across sampled pairs.
+
+Each selected item consists of a Wikipedia passage and a question with a known binary answer. We formatted each item as a prompt from a fixed template. The template placed the passage first, followed by a blank line and the question. A second blank line preceded the closing instruction ``Answer only Yes or No.'' Each prompt was submitted as a single user turn with no system turn. The longest of the 30 prompts measured 1,263 bytes in UTF-8. A byte-level comparison confirmed that the two copies of each prompt were identical across all 30 pairs. Any difference between the two responses for a given question therefore came from the model's sampling draw, not from a difference in the input.
+
+\subsection{Calls}
+
+Each of the 30 questions was posed twice to Mistral-Nemo (\texttt{mistralai/mistral-nemo}), served by Parasail in fp8 quantisation and accessed through OpenRouter. Provider routing fixed every call to Parasail and allowed no other provider, so all responses came from the same served model. Generation used temperature 1.0 and nucleus probability 1.0. Temperature 1.0 left the next-token distribution unchanged, and nucleus probability 1.0 retained the full vocabulary at every step. The maximum number of output tokens was 16. No other sampling parameters were set. Presence penalty, frequency penalty, repetition penalty, top-k cutoff, minimum-probability cutoff and seed were all absent from every request. Each call also requested a list of 20 top log-probability entries at the first generated token position.
+
+The two calls for each question shared the same prompt, the same decoding configuration and the same provider. They were treated as independent samples from the model's output distribution under identical input. The byte-identical prompt ensured that the only difference between paired responses was the sampling draw. All 60 planned calls completed on the Parasail provider fixed throughout.
+
+\subsection{Classification}
+
+We classified the sampled first token of each call as Yes or No using a word-class table. The table was built before any model call by decoding all 131,072 entries in the Mistral-Nemo vocabulary. For each decoded string, surrounding whitespace was stripped. Trailing marks were then removed: the characters \texttt{.}, \texttt{,}, \texttt{!}, \texttt{?}, \texttt{;}, and \texttt{:}. Whitespace was stripped again, and the result was lowercased. A string equal to ``yes'' placed the token in the Yes class, and ``no'' placed it in the No class. The resulting table contained 12 entries: 6 Yes forms (such as ``Yes'', `` yes'' and ``YES'') and 6 No forms (such as ``No'', `` no'' and ``NO'').
+
+All 60 sampled first tokens fell into one of these two classes. No call produced a first token outside the table, so every call received one class label and no substitute rule was needed. The per-call label used only the sampled first token, but the same word-class rule was also applied to all listed top log-probability tokens to compute per-class probabilities. Later tokens in the response played no part in the label decision.
+
+For each call we also computed the per-class probability from the returned log-probability list. The Yes-class probability was the sum of the exponentials of the log-probabilities of all listed tokens in the Yes class. The No-class probability was the same sum over No-class tokens. These per-call class probabilities enter the analyses reported in the next section.
+
+\subsection{Log-probability coverage}
+
+The log-probability list returned by the API held 20 entries per call rather than the full 131,072-entry vocabulary. Some probability mass was therefore outside the list. We measured the tail mass outside the list for each call as one minus the sum of the exponentials of the log-probabilities of all 20 listed entries. On every call the sampled token appeared as the first entry in the returned list. No listed entry had a log-probability above zero, and no call contained a duplicate token in its list. These three properties held on all 60 calls.
+
+\begin{sloppypar}The following coverage readings assume that Parasail's serving runtime returns raw full-vocabulary log probabilities as standard vLLM does. Across all 60 calls, the smallest listed mass was 0.9996 and the largest exceeded 0.9999. The largest tail mass outside the list was 0.00036, so the 20-entry lists covered at least 99.96\% of the first-token probability distribution on every call. The per-class probability sums used in later analyses rest on these near-complete distributions. Because the tail mass was small on every call, the Yes-class and No-class probabilities account for nearly all of the model's first-token mass. The remaining mass outside the list carries no token identities, so the class sums cover listed entries only.\end{sloppypar}
+
+\subsection{Same-label rate}\label{sec:rate}
+
+The main measure of agreement was the same-label rate, defined as the fraction of the 30 question pairs where both calls produced the same first-token class. A pair counted as matching when both calls received Yes or both received No from the classification rule. Every other pair counted as a mismatch. The measure operated on class labels, not on raw token strings, so different surface forms such as ``Yes'' and `` yes'' counted as the same label. Each of the 30 questions contributed one pair, and the rate aggregated these 30 binary outcomes. The pair was the unit of analysis, not the individual call. The Introduction defined this measure, and the operational rule recorded here was used to compute it.
+
+\subsection{Cost}\label{sec:cost}
+
+The 60 calls used a total of 9,166 prompt tokens and 169 completion tokens. OpenRouter billed prompt and completion tokens at \$0.03 per million tokens. The recorded total cost was \$0.00028 for the full 60 calls. Prompt tokens dominated usage because each passage and question filled most of the context. Completions were short: the model returned answer tokens that together consumed only 169 tokens across 60 calls. The cost stayed far below the \$0.10 budget cap set for the experiment.
+\section{The model agreed on 29 pairs but sampled fewer Yes tokens than its probabilities predict}\label{sec:agreement}
+
+The model gave the same first-token label on 29 of the 30 question pairs, so pair-level agreement was near-perfect. Such stability would be expected if repeated draws on the same prompt came from nearly identical distributions. The per-call probabilities, though, did not predict the aggregate token counts. Across all 60 calls the model sampled fewer Yes tokens and more No tokens than the recorded probability masses predict. Near-perfect pairs therefore raise a second question: should their summed totals agree as closely as the individual pairs? This section covers the pair-level breakdown, the marginal departure, and the placebo control.
+
+\subsection{Pair-level breakdown}\label{sec:breakdown}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{figures/fig1_v0.pdf}
+  \caption{Thirty BoolQ questions were each asked twice at temperature 1.0. Twenty-nine pairs gave the same Yes/No answer and one flipped. Only 3 of 30 questions have a predicted flip chance above 0.30, and the single observed flip has a predicted chance of about 0.07.}
+  \label{fig:fig1}
+\end{figure}
+
+Of the 29 agreeing pairs, 12 were Yes-Yes and 17 were No-No, leaving the single flipped pair. The flipped pair is ``can it rain if there are no clouds'', which returned Yes on the first call and No on the second, with gold label Yes. On both calls the Yes-class probability exceeded 0.95, so the No token on the second call came from a small tail of the distribution. The flip was a low-probability sampling event, not a distribution shift between calls.
+
+The 30 questions split evenly into gold-Yes and gold-No halves. Because the flipped question is gold-Yes, all gold-No questions sit among the 29 agreeing pairs, and the 17 No-No pairs exceed the gold-No half by two. At least two gold-Yes questions therefore returned No on both calls, so the 12 Yes-Yes pairs fall short of the gold-Yes half by at least two.
+
+Full-text agreement was lower than label agreement: only 17 of the 30 pairs produced identical complete response strings even when the label matched. The remaining 12 agreeing pairs returned the same Yes or No label but differed in text after the first token. Both calls for one question returned Yes, but one continued with the words ``cows can get up after being tipped'' while the other stopped after the bare label. The same-label rate of 97\% measures only the first token, and a stricter measure requiring identical complete text gives a match rate of 57\% (17 of 30). The gap between these two rates comes entirely from variation in the text that follows the label.
+
+A trailing period is a separate token in the model's vocabulary, distinct from the label token itself. Of the 60 calls, 32 were bare-label replies that stopped after the label token. Another 26 ended in a trailing period as a second token, and only 2 carried extra words beyond the label. The two extra-word calls are the cow continuation above and a top sirloin elaboration attached to a No label. Most other differing pairs differ only in whether the label token carries a trailing period, so the exact-string gap mixes mark mismatches with those two passages. After the first token, each further token is drawn from the model's conditional distribution given prompt and emitted tokens, and sampling is stochastic. Two calls can share the first token and then pick different next tokens. Among the 28 calls that continued past the label, the period is the most probable next token in 23 and the end-of-sequence token leads in the other 5. The 2 extra-word responses attach to different labels (Yes for the cow continuation, No for the top sirloin), but within each pair the continuation does not change the answer class.
+
+A pipeline that uses only the first token as a binary classifier sees 97\% agreement, while a pipeline that compares full response text sees 57\% agreement. The lower rate matters only if downstream reads text after the label. As a classifier, 97\% measures reproducibility rather than accuracy against gold labels, with disagreement on only the single flipped pair.
+
+\subsection{The Poisson-binomial test}\label{sec:poisson}
+
+We used the Poisson-binomial distribution to test whether marginal counts match the model's probabilities. The Poisson-binomial distribution describes the total number of successes across independent Bernoulli trials that may have different success probabilities. Here each of the 60 calls is one trial, and the success probability is the Yes-class probability recorded on that call.
+
+Across the 60 calls the per-call Yes-class probability is not constant and ranges from near 0 to near 1. Most gold-Yes calls carry values close to 1, most gold-No calls close to 0, and a few sit mid-range. Because the per-call variance term, the product of the Yes-class probability and one minus that probability, peaks near 0.5 and vanishes at the ends, the variance terms vary widely. The expected Yes-token count is the sum of these 60 probabilities. The variance is the sum of the 60 per-call variance terms, and the standard deviation is its square root. These formulas use only per-call probabilities and the assumption that the 60 calls are independent, so no further distributional assumption is needed.
+
+A single call shows how the arithmetic works: take the first call on the flipped question, whose recorded Yes-class probability was 0.967. That call contributes 0.967 to the expected Yes-token count and its variance term to the total variance, namely 0.967 times 0.033, or about 0.032. A call near 1 leaves only a small chance of No, so it adds little variance despite its large mean contribution. Summing the per-call means over 60 calls gives the expected count of 28.50, and summing variance terms gives a total whose square root is 1.60. A call near 0 or near 1 contributes little variance, while a mid-range call contributes much more.
+
+The expected Yes-token count was 28.50, with a standard deviation of 1.60. The observed count was 25 Yes tokens, 3.50 fewer than expected, giving a z-score of -2.18. The expected No-token count was 31.47, with a standard deviation of 1.61. The observed count was 35, 3.53 more than expected, giving a z-score of +2.19. Both counts fell beyond two standard deviations of their Poisson-binomial expectations.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{figures/fig2_v0.pdf}
+  \caption{Observed Yes and No token counts (blue dots) against Poisson-binomial expected counts (grey bars spanning one standard deviation) across 60 calls. Yes fell to 25 versus expected 28.5 (z = -2.18); No rose to 35 versus expected 31.5 (z = +2.19). Both depart by more than two standard deviations from the model's own recorded probabilities.}
+  \label{fig:fig2}
+\end{figure}
+
+Figure~\ref{fig:fig2} shows expected counts as grey bars spanning one standard deviation and observed counts as blue dots. In the Yes group the dot at 25 sits below the bar centred at 28.50. In the No group the dot at 35 sits above the bar centred at 31.47. The z-score annotation in each row label gives the exact departure.
+
+\subsection{Why the two z-scores are one finding}\label{sec:zscores}
+
+The two z-scores are not independent findings, since every call produced either a Yes or a No token and the counts always sum to 60. A deficit of Yes tokens and a surplus of No tokens are the same event seen from two sides. The standard deviations are close (1.60 and 1.61), so the z-scores are nearly equal in magnitude and opposite in sign (-2.18 and +2.19). Together they report one departure, not two. Reporting both z-scores makes the symmetry explicit, but adding them as independent evidence would double-count the same constraint.
+
+The expected Yes count and the expected No count sum to 59.97, not 60.00. The remainder of 0.03 is the expected count of residual tokens across the 60 calls, comprising both listed off-label mass and the tail outside the list. Because the residual mass is small on every call, the Yes and No counts absorb nearly all of the 60 draws. A deficit in one therefore forces a nearly equal surplus in the other.
+
+\subsection{Placebo control}\label{sec:placebo}
+
+A placebo control checked how often recorded probability masses produce a departure this large under synthetic sampling. For each of 200 random seeds, each of the 60 calls drew a synthetic label from its own recorded Yes-class, No-class, and residual probabilities. The design holds the 60 per-call probabilities fixed and redraws only sampled labels, so seed differences reflect random draws alone. The Poisson-binomial z-scores were recomputed on synthetic draws, giving the frequency distribution implied by the model's own masses. This design asks whether chance sampling from reported probabilities can explain the observed departure, not whether those probabilities match gold. Of the 200 redraws, 11 showed a marginal departure, defined as an absolute z-score above 2 on either the Yes or the No count. The remaining 189 did not. The observed departure appears in about 5.5\% of placebo redraws. That rate places the observation in the tail of what these masses produce on their own, but not far into it. The 5.5\% rate is close to the nominal 5\% flagged by a threshold of two standard deviations under a well-calibrated distribution. The result does not by itself show that the probabilities are miscalibrated. It shows that the observed sample falls in the region where the model's own probabilities assign low density. The placebo uses the same per-call masses as the real data. If the probability masses were perfectly calibrated, the expected fraction of redraws beyond two standard deviations would be close to 5\%. The observed 5.5\% is consistent with that expectation. Whether the marginal departure reflects a real bias toward No tokens, or simply a draw from the tail of a correct distribution, cannot be settled from 60 calls. Because the placebo leaves masses unchanged, it would show a similar tail rate under bias or a correct distribution.
+
+\subsection{Pair-level flip count}\label{sec:flips}
+
+The predicted flip chance for each pair uses both the Yes-class and No-class probabilities on its two calls. Call the Yes-class probabilities y1 and y2 and the No-class probabilities n1 and n2. The flip chance is y1*n2 + n1*y2, the probability that one call in a pair samples Yes while the other samples No. Summing these 30 predicted flip chances gives an expected flip count of 2.57, with a standard deviation of 1.38. One pair flipped, giving a z-score of -1.14 within two standard deviations, consistent with the model's probabilities. The probabilities predict about 2 to 3 flipped pairs per average draw, and the observed 1 is below that range but within two standard deviations of the expected count (z = -1.14).
+
+The marginal departure and the pair-level result can coexist. The marginal test sums Yes tokens across all 60 calls regardless of which question produced each token, and the pair test counts how many of the 30 questions changed label. A shift of a few percentage points toward No on many calls accumulates across 60 calls and creates a marginal deficit of Yes tokens. That same shift rarely overturns a question's dominant label, since predicted flip chance on most questions was below 0.05 (Figure~\ref{fig:fig1}, right panel). A marginal departure can appear alongside a pair-level result within expectations whenever individual questions are strongly concentrated toward one label.
+
+The pair test and the marginal test answer different questions. The pair test asks whether the number of label changes across questions matches the per-pair probabilities. The marginal test asks whether the total count of Yes tokens matches the sum of per-call Yes probabilities. The first is a count over 30 pairs. The second is a count over 60 calls. A small per-call shift toward No would be invisible to the pair test when individual flip probabilities are already small.
+
+The difference becomes concrete in the observed totals. The marginal deficit was 3.50 Yes tokens. A double miss occurs when both calls in a pair draw No even though their recorded probabilities favour Yes. It removes two Yes tokens at the marginal level but leaves the pair at No-No, which is not a flip. A single tail draw instead produces a flip and removes one Yes token. Thus a marginal deficit of 3.50 tokens can arise from double misses and single tail draws without many flips. The flip count sees only draws separating two labels, while the marginal count sees every drawn token, including agreeing pairs after a miss. For a Yes-dominant pair with both recorded probabilities above 0.95, the predicted flip chance is small, and slight drift toward No leaves both draws likely Yes. Across all 30 pairs, the same drift lowers the sum of the 60 Bernoulli means and can accumulate into a deficit of several tokens. The pair-level test notices only when one call crosses into No while its partner stays Yes.
+\section{Why first-token agreement is high even at full temperature}\label{sec:high}
+
+On most questions the model assigned nearly all first-token probability to one label class, leaving little room for a different label on a second draw. Of the 60 calls, 42 returned a dominant-class probability above 0.95, and 53 returned one above 0.90. The lowest dominant-class probability in the entire set was 0.562, on one call of item 20. At the item level, 21 of the 30 question pairs had a dominant-class probability above 0.95 on both calls, and 26 had both calls above 0.90. When both calls in a pair concentrate more than 0.95 of their mass on one class, the minority class holds less than 0.05 on each call, and the predicted flip probability for that pair is below 0.10. A flip requires the minority class to be drawn on at least one of the two calls, so concentrated distributions leave little room for disagreement.
+
+A concrete example shows the arithmetic. On item 104, the Yes-class probability was 0.994 on the first call and 0.996 on the second. The flip probability is 0.994 times 0.004 plus 0.006 times 0.996, which gives 0.010. Over many independent draws of this pair, about one in 100 would produce a flip. Item 20 sits at the other end: its dominant-class probabilities were 0.562 and 0.592, giving a flip probability of 0.488. That single item accounts for nearly one fifth of the total expected flip count.
+
+The per-pair flip probability was below 0.05 on 17 of the 30 items and below 0.10 on 21 items. The nine items whose flip probability exceeded 0.10 accounted for 2.15 of the total 2.57 expected flips. The remaining 21 items contributed only 0.42 expected flips combined. The expected flip count across all 30 pairs was therefore concentrated in a minority of questions where the model's first-token distribution was not sharply peaked. The median flip probability lay between 0.022 and 0.026, so a typical question carried little risk of a label change.
+
+Temperature scaling divides logits (the raw scores before the softmax function) by the temperature before the softmax converts them into probabilities. At temperature 1.0, used throughout this experiment, the logits enter the softmax unchanged. The softmax exponentiates each logit and normalises the results, so a gap of several units between the top logit and the runner-up translates into a probability ratio that grows exponentially with that gap. When the logit for one label class already exceeds the logits of all other tokens by several units, the softmax assigns that class a probability close to 1 regardless of whether temperature is 1.0 or lower. Reducing the temperature below 1.0 would further concentrate the distribution, but on most of these questions the distribution was already concentrated at 1.0. Temperature scaling does not spread a distribution that is already peaked at one label class; only a temperature above 1.0 could move mass toward the minority class.
+
+The single flipped question, ``can it rain if there are no clouds'', illustrates a low-probability sampling event rather than a distributional shift. The Yes-class probability on the first call was 0.967 and on the second call was 0.958. Both values exceed 0.95, yet the second call sampled No. The per-pair flip probability for this question was 0.072. A flip on a pair with flip probability 0.072 is uncommon but not anomalous: in a set of 30 pairs, a question with this flip probability flips about once in every 14 independent draws of the full set. The flip came from a pair whose dominant class was strong on both calls, not from one of the nine items with flip probability above 0.10.
+
+The Poisson-binomial model, which sums the per-pair flip probabilities under the assumption that the 30 pairs are independent, predicted 2.57 flips with a standard deviation of 1.38. One pair flipped, giving a z-score of $-$1.14. The observed count sits within two standard deviations of the expected count. The model's own probabilities predicted about two to three flipped pairs per draw, and the observed one is below that range but consistent with it. The expected count is moderate because, although most pairs carry flip probabilities below 0.05, the nine pairs above 0.10 contribute most of the total, and even those probabilities do not exceed 0.49.
+
+The marginal departure reported in the previous section, where 25 Yes tokens were sampled against an expected 28.50, operates on a different counting unit from the pair-level flip count. The marginal test sums tokens across all 60 calls; the pair test counts label changes across 30 questions. A small per-call shift toward No can accumulate across 60 calls and produce a marginal deficit without flipping many pair-level labels. The pair-level flip count is consistent with the model's probabilities even though the marginal count is not, because the two tests have different sensitivity to small shifts on strongly concentrated questions.
+\section{Limitations}
+
+The same-label rate measures only whether both calls in a pair produced the same first-token class, Yes or No. Full response strings matched on only 17 of the 30 pairs, giving a full-text agreement rate of 57\%. The remaining 12 agreeing pairs returned the same label but differed in the tokens that followed it. Most differences were a trailing period present on one call and absent on the other, and two pairs carried extra words after the label. A downstream system that compares complete model output rather than just the first token sees lower reproducibility than the 97\% label agreement reported here.
+
+The experiment tested one model: Mistral-Nemo in fp8 quantisation, served by Parasail through OpenRouter. Other open-weight models of similar size, other quantisation formats, and other serving providers were not tested. The fp8 format changes the weight distribution relative to fp16 or full precision, and the effect of that change on first-token agreement is not known from these data.
+
+The 30-item sample produces a Wilson 95\% confidence interval for the same-label rate of 83\% to 99\%. At the lower end of this interval, about one in six repeated binary calls returns a different label. More items drawn from the same BoolQ validation pool narrow the interval, but the present sample does not fix the rate more precisely.
+
+Temperature was fixed at 1.0 throughout. Lower temperatures concentrate the first-token distribution and raise agreement, while temperatures above 1.0 spread the distribution. The agreement rate at the intermediate temperatures users commonly use, such as 0.3 or 0.7, is not measured here, and the shape of the agreement curve across temperatures remains open.
+
+\section*{Code availability}
+The code and the data of this paper are in the paper's code repository~\href{https://github.com/ai-inventor-papers/ai-invention-82d98a-off-label-mass-separates-two-flip-chance}{[code]}, and Appendix~\ref{app:code} links each result to the code path that produced it.
+
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Code for each result}\label{app:code}
+
+\begin{longtable}{l p{0.30\linewidth} l}
+\caption{Code path for each reported result.}\label{tab:code}\\
+\toprule
+Section & Result & Code folder \\
+\midrule
+\endfirsthead
+\caption[]{Code path for each reported result.}\\
+\toprule
+Section & Result & Code folder \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\S\ref{sec:rate} & Same-label rate of 29 of 30 pairs & \href{https://github.com/ai-inventor-papers/ai-invention-82d98a-off-label-mass-separates-two-flip-chance/tree/main/round-3/experiment-2/src}{\texttt{round-3/experiment-2/src}} \\
+\S\ref{sec:cost} & Recorded total call cost & \href{https://github.com/ai-inventor-papers/ai-invention-82d98a-off-label-mass-separates-two-flip-chance/tree/main/round-3/experiment-2/src}{\texttt{round-3/experiment-2/src}} \\
+\S\ref{sec:agreement} & Pair-level agreement and class counts & \href{https://github.com/ai-inventor-papers/ai-invention-82d98a-off-label-mass-separates-two-flip-chance/tree/main/round-3/experiment-2/src}{\texttt{round-3/experiment-2/src}} \\
+\S\ref{sec:breakdown} & Full response strings and trailing marks & \href{https://github.com/ai-inventor-papers/ai-invention-82d98a-off-label-mass-separates-two-flip-chance/tree/main/round-3/experiment-2/src}{\texttt{round-3/experiment-2/src}} \\
+\S\ref{sec:poisson} & Poisson-binomial token counts (Figure~\ref{fig:fig2}) & \href{https://github.com/ai-inventor-papers/ai-invention-82d98a-off-label-mass-separates-two-flip-chance/tree/main/round-3/experiment-2/src}{\texttt{round-3/experiment-2/src}} \\
+\S\ref{sec:zscores} & Marginal Yes deficit and No surplus & \href{https://github.com/ai-inventor-papers/ai-invention-82d98a-off-label-mass-separates-two-flip-chance/tree/main/round-3/experiment-2/src}{\texttt{round-3/experiment-2/src}} \\
+\S\ref{sec:placebo} & Placebo redraws of the recorded masses & \href{https://github.com/ai-inventor-papers/ai-invention-82d98a-off-label-mass-separates-two-flip-chance/tree/main/round-3/experiment-2/src}{\texttt{round-3/experiment-2/src}} \\
+\S\ref{sec:flips} & Pair-level flip count and expected flips & \href{https://github.com/ai-inventor-papers/ai-invention-82d98a-off-label-mass-separates-two-flip-chance/tree/main/round-3/experiment-2/src}{\texttt{round-3/experiment-2/src}} \\
+\S\ref{sec:high} & Predicted flip chances and item example (Figure~\ref{fig:fig1}) & \href{https://github.com/ai-inventor-papers/ai-invention-82d98a-off-label-mass-separates-two-flip-chance/tree/main/round-3/experiment-2/src}{\texttt{round-3/experiment-2/src}} \\
+\end{longtable}
+
+\end{document}
